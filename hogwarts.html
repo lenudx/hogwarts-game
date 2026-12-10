@@ -432,44 +432,171 @@ input[type=range]::-webkit-slider-thumb{background:#829783!important;box-shadow:
 }
 </style>
 
+
+<style id="hogwarts-layout-rebuild">
+:root{--paper:#f7f6f1;--paper-2:#fffefa;--ink:#303a32;--muted:#879087;--sage:#829783;--sage-dark:#617b66;--sage-pale:#e8eee6;--line:#e7e8df;--rose:#c8a5a0;--gold:#c6a86b}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper)!important;color:var(--ink)!important}
+body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--paper)!important}
+#app{height:100dvh;min-height:0;background:var(--paper);display:flex;flex-direction:column}
+.app-header{height:66px;min-height:66px;padding:0 clamp(18px,3vw,42px)!important;background:rgba(255,254,250,.94)!important;border-bottom:1px solid var(--line)!important;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 22px rgba(45,57,44,.035)!important;z-index:40}
+.brand-lockup{display:flex;align-items:center;gap:11px;color:var(--ink);letter-spacing:.16em}
+.brand-crest{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:var(--sage-pale);color:var(--sage-dark);font-size:20px}
+.brand-lockup strong{display:block;font-family:"Playfair Display",serif;font-size:14px;letter-spacing:.2em;font-weight:600}
+.brand-lockup small{display:block;font-size:8px;letter-spacing:.22em;color:#a2a99e;margin-top:3px}
+.header-context{font-size:11px;letter-spacing:.08em;color:#929b90;display:flex;align-items:center;gap:8px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#91aa8f;box-shadow:0 0 0 4px #edf2e9}
+.header-actions{display:flex;gap:8px}
+.header-action{border:1px solid var(--line)!important;background:#fffefa!important;border-radius:999px!important;padding:9px 14px!important;color:#637665!important;font-size:12px!important;box-shadow:none!important}
+.app-main{flex:1;min-height:0;display:flex;overflow:hidden;position:relative}
+#sidebar{width:276px!important;flex:0 0 276px;background:#fffefa!important;border-right:1px solid var(--line)!important;box-shadow:none!important;padding:22px 17px 18px!important;overflow-y:auto;z-index:45}
+#sidebar.hidden{transform:translateX(-105%);position:absolute;top:0;bottom:0;left:0}
+.side-heading{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.22em;color:#a0a89e;margin:0 4px 15px}
+.side-close{font-size:24px!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#cc-sidebar-body{margin-bottom:16px}
+.side-nav{border-top:1px solid var(--line);padding-top:16px;margin-top:15px}
+.side-nav-label{font-size:9px;letter-spacing:.16em;color:#a0a89e;margin:0 7px 9px}
+.side-nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0!important;background:transparent!important;border-radius:11px!important;padding:11px 10px!important;color:#59665b!important;box-shadow:none!important;font-size:12px}
+.side-nav button:hover{background:#f1f4ed!important;color:var(--sage-dark)!important}
+.side-nav button span{font-size:16px;width:22px;text-align:center}
+.side-nav button i{font-style:normal;margin-left:auto;color:#b1b9ad}
+.side-footnote{font-size:8px;letter-spacing:.13em;color:#b8beb4;text-align:center;margin-top:22px}
+#sidebar-scrim{display:none}
+#main-content{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--paper)!important;position:relative}
+.workspace-topline{height:48px;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,42px);border-bottom:1px solid rgba(224,227,216,.7);background:rgba(255,254,250,.52)}
+.workspace-kicker{font-size:9px;letter-spacing:.2em;color:#a2aa9e}
+.workspace-settings{display:none!important}
+.mobile-profile-trigger{display:none!important}
+#welcome-guide{position:relative;flex-shrink:0;margin:22px auto 2px;width:min(100% - 56px,1040px);padding:24px 27px 20px;background:linear-gradient(120deg,#edf2e9,#f8f4ee 75%);border:1px solid #e4e9df;border-radius:18px;box-shadow:0 10px 30px rgba(66,82,65,.045)}
+.welcome-copy .eyebrow{font-size:9px;letter-spacing:.22em;color:#839681}
+.welcome-copy h1{font-family:"Playfair Display","Noto Serif SC",serif;font-size:clamp(20px,2.3vw,28px);font-weight:500;letter-spacing:.04em;color:#354338;margin:9px 0 7px}
+.welcome-copy p{font-size:12px;color:#879187;line-height:1.8;max-width:650px}
+.welcome-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:19px}
+.welcome-actions button{display:grid;grid-template-columns:30px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:left;padding:12px 13px!important;border:1px solid rgba(213,222,208,.9)!important;background:rgba(255,255,255,.65)!important;border-radius:12px!important;box-shadow:none!important}
+.welcome-actions button>span{grid-row:1/3;font-size:20px;color:var(--sage)}
+.welcome-actions b{font-size:11px;color:#526453;font-weight:600}
+.welcome-actions small{font-size:9px;color:#9ba398;margin-top:3px}
+.guide-dismiss{position:absolute;right:15px;top:13px;border:0!important;background:transparent!important;box-shadow:none!important;color:#a3aa9f!important;font-size:10px!important;padding:4px!important}
+#welcome-guide.is-dismissed{display:none}
+#story{width:min(100%,1080px);margin:0 auto;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,42px)!important;filter:brightness(var(--app-brightness)) contrast(var(--app-contrast)) blur(var(--app-blur))}
+.msg{max-width:min(82%,780px)!important;line-height:1.85!important}
+.msg.assistant{background:#fffefa!important;border:1px solid #e9e9e1!important;border-radius:5px 17px 17px 17px!important;padding:17px 20px!important;color:#485349!important;box-shadow:0 7px 22px rgba(55,68,53,.035)!important}
+.msg.user{background:#e7eee4!important;border:1px solid #dce6d8!important;border-radius:17px 5px 17px 17px!important;color:#4d624f!important}
+.msg.system{background:#f0f0e9!important;border:1px solid #e8e8df!important;color:#91988e!important}
+#options{width:min(100%,1080px);margin:0 auto;max-height:150px;padding:0 clamp(16px,3vw,42px) 10px!important}
+#options button{background:#fffefa!important;border:1px solid #e4e8df!important;color:#667867!important}
+#input-bar{width:min(100%,1080px);margin:0 auto;padding:12px clamp(16px,3vw,42px) 18px!important;background:transparent!important;border-top:1px solid #e8e9e1!important;align-items:center!important;position:relative}
+#user-input{background:#fffefa!important;border:1px solid #e1e5dc!important;border-radius:15px!important;min-height:48px!important;padding:14px 16px!important;box-shadow:none!important;color:#39463b!important}
+#user-input:focus{border-color:#a8b9a5!important;box-shadow:0 0 0 3px rgba(130,151,131,.1)!important}
+#send-btn{height:46px!important;border:0!important;border-radius:13px!important;background:#829783!important;color:#fff!important;box-shadow:0 5px 14px rgba(105,130,107,.18)!important;padding:0 22px!important}
+.input-spark{color:#9bad97;font-size:17px}
+.mobile-tabbar{display:none}
+.modal{background:rgba(35,45,36,.38)!important;backdrop-filter:blur(8px)!important}
+.modal-box{background:#fffefa!important;border:1px solid #e7e8df!important;border-radius:19px!important;box-shadow:0 24px 70px rgba(35,45,36,.16)!important}
+#cc-sidebar-body .card,#cc-sidebar-body .cc-card{border-radius:13px!important}
+@media(min-width:821px){
+ #sidebar{position:relative!important;transform:none!important;left:auto!important;top:auto!important;bottom:auto!important}
+ #sidebar.hidden{transform:none!important}
+ #sidebar-scrim{display:none!important}
+ #main-content{padding-bottom:0}
+}
+@media(max-width:820px){
+ .app-header{height:58px;min-height:58px;padding:0 15px!important}
+ .header-context{display:none}
+ .header-action{padding:8px 11px!important}
+ .header-action span{display:none}
+ .app-main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ #sidebar{position:absolute!important;top:0;bottom:0;left:0;width:min(86vw,320px)!important;max-width:320px;transform:translateX(-105%)!important;transition:transform .28s ease!important;box-shadow:14px 0 40px rgba(42,54,42,.12)!important;z-index:60;padding:18px 15px!important}
+ #sidebar:not(.hidden){transform:translateX(0)!important}
+ #sidebar-scrim{display:block;position:absolute;inset:0;background:rgba(37,48,38,.28);border:0;border-radius:0;opacity:0;pointer-events:none;z-index:55;transition:opacity .2s}
+ body.sidebar-open #sidebar-scrim{opacity:1;pointer-events:auto}
+ .workspace-topline{height:42px;min-height:42px;padding:0 15px}
+ .workspace-kicker{font-size:8px;letter-spacing:.15em}
+ .mobile-profile-trigger{display:inline-flex!important;align-items:center;gap:6px;border:0!important;background:transparent!important;box-shadow:none!important;color:#758675!important;padding:5px 0!important;font-size:11px!important}
+ #welcome-guide{width:calc(100% - 26px);margin:12px auto 0;padding:18px 16px 16px;border-radius:15px}
+ .welcome-copy h1{font-size:21px;margin:7px 0 5px}
+ .welcome-copy p{font-size:11px;line-height:1.7;padding-right:10px}
+ .welcome-actions{gap:7px;margin-top:14px}
+ .welcome-actions button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 9px!important;min-height:82px}
+ .welcome-actions button>span{font-size:18px}
+ .welcome-actions b{font-size:10px}
+ .welcome-actions small{font-size:8px;line-height:1.4}
+ .guide-dismiss{top:8px;right:9px;font-size:9px!important}
+ #story{padding:15px 14px!important}
+ .msg{max-width:94%!important;font-size:13px!important}
+ #options{padding:0 14px 8px!important}
+ #input-bar{padding:9px 12px max(10px,env(safe-area-inset-bottom))!important;gap:7px}
+ #user-input{min-height:44px!important;max-height:110px;padding:11px 13px!important;font-size:13px!important}
+ #send-btn{height:43px!important;padding:0 16px!important;min-width:60px}
+ .input-spark{display:none}
+ .mobile-tabbar{position:fixed;z-index:50;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));padding:5px 9px env(safe-area-inset-bottom);display:flex;justify-content:space-around;align-items:center;background:rgba(255,254,250,.96);border-top:1px solid #e7e8df;backdrop-filter:blur(18px)}
+ .mobile-tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0!important;background:transparent!important;box-shadow:none!important;color:#9ba397!important;padding:4px 2px!important;border-radius:10px!important}
+ .mobile-tabbar button span{font-size:19px;line-height:1.1}
+ .mobile-tabbar button small{font-size:9px;letter-spacing:.05em}
+ .mobile-tabbar button.active{color:#6f8b72!important;background:#eef3eb!important}
+ .modal{padding:10px!important}
+ .modal-box{max-height:94dvh!important;border-radius:16px!important}
+}
+@media(max-width:380px){
+ .welcome-actions button{padding:9px 7px!important}
+ .welcome-actions small{font-size:7px}
+ .brand-lockup strong{font-size:12px}
+ .brand-lockup small{font-size:7px}
+}
+</style>
 </head>
 <body>
 
 <div id="app">
-  <header>
-  <div class="header-left">
-    <button class="only-mobile" onclick="window.toggleSidebar()">☰</button>
-    <button class="only-mobile" onclick="window.openModal('modal-forum')" title="学院论坛">📢</button>
-    <button class="only-mobile" onclick="window.openModal('modal-shop')" title="交易">🛒</button>
-    <button class="only-mobile" onclick="window.openModal('modal-reputation')" title="学院风评">🏆</button>
-    <button class="only-mobile" onclick="window.openModal('modal-map')" title="活点地图">🗺️</button>
-  </div>
-  
-<div style="flex:1; display:flex; justify-content:center; align-items:center; min-width: 0;">
-  <button class="primary pet-header-btn" onclick="window.openModal('modal-pet')">
-    🐾 <span class="pet-text">我的宠物</span>
-  </button>
-</div>
-  
-  <div class="header-right">
-    <button onclick="window.openModal('modal-settings')">⚙</button>
-  </div>
-</header>
-
-  <main>
+  <header class="app-header">
+    <div class="brand-lockup"><span class="brand-crest">✦</span><span><strong>HOGWARTS</strong><small>THE WIZARDING JOURNAL</small></span></div>
+    <div class="header-context"><span class="live-dot"></span><span>你的魔法旅程正在继续</span></div>
+    <div class="header-actions">
+      <button class="header-action" onclick="window.openModal('modal-pet')" aria-label="宠物">🐾 <span>宠物</span></button>
+      <button class="header-action" onclick="window.openModal('modal-settings')" aria-label="设置">⚙ <span>设置</span></button>
+    </div>
+  </header>
+  <main class="app-main">
     <aside id="sidebar" class="hidden">
-  <div id="cc-sidebar-body"></div>
-</aside>
-
-    <div id="main-content">
+      <div class="side-heading"><span>YOUR WIZARD</span><button onclick="window.toggleSidebar()" class="side-close only-mobile" aria-label="关闭">×</button></div>
+      <div id="cc-sidebar-body"></div>
+      <div class="side-nav">
+        <div class="side-nav-label">探索魔法世界</div>
+        <button onclick="window.openModal('modal-map')"><span>🗺️</span> 活点地图 <i>→</i></button>
+        <button onclick="window.openModal('modal-forum')"><span>📜</span> 学院论坛 <i>→</i></button>
+        <button onclick="window.openModal('modal-shop')"><span>🛍️</span> 巫师商店 <i>→</i></button>
+        <button onclick="window.openModal('modal-reputation')"><span>🏆</span> 学院声望 <i>→</i></button>
+        <button onclick="window.openModal('modal-pet')"><span>🐾</span> 宠物伙伴 <i>→</i></button>
+      </div>
+      <div class="side-footnote">MAGIC IS IN THE DETAILS · 1991—1998</div>
+    </aside>
+    <button id="sidebar-scrim" onclick="window.toggleSidebar()" aria-label="关闭导航"></button>
+    <section id="main-content">
+      <div class="workspace-topline"><button class="mobile-profile-trigger" onclick="window.toggleSidebar()">☰ <span>角色档案</span></button><div class="workspace-kicker">THE GREAT HALL · ROLEPLAY</div><button class="workspace-settings" onclick="window.openModal('modal-settings')">⚙</button></div>
+      <section id="welcome-guide" class="welcome-guide">
+        <div class="welcome-copy"><span class="eyebrow">WELCOME TO HOGWARTS</span><h1>故事，从你的下一步开始。</h1><p>在这里书写行动、结识同伴、探索城堡。你不需要记住所有入口，常用功能都为你整理好了。</p></div>
+        <div class="welcome-actions">
+          <button onclick="window.openCreateModal()"><span>✧</span><b>角色档案</b><small>创建或编辑你的巫师身份</small></button>
+          <button onclick="window.openModal('modal-map')"><span>⌖</span><b>探索城堡</b><small>查看地点与秘密</small></button>
+          <button onclick="window.openModal('modal-forum')"><span>✉</span><b>学院生活</b><small>论坛、商店与声望</small></button>
+        </div>
+        <button class="guide-dismiss" onclick="window.dismissWelcomeGuide()">收起指引 ×</button>
+      </section>
       <div id="story"></div>
       <div id="options"></div>
       <div id="input-bar">
-        <textarea id="user-input" rows="1" placeholder="你想做什么？（Enter 发送 / Shift+Enter 换行）"></textarea>
-        <button class="primary" id="send-btn" onclick="window.onSend()">发送</button>
+        <span class="input-spark">✦</span>
+        <textarea id="user-input" rows="1" placeholder="写下你的行动……（Enter 发送 / Shift+Enter 换行）"></textarea>
+        <button class="primary" id="send-btn" onclick="window.onSend()">发送 <span>↗</span></button>
       </div>
-    </div>
+    </section>
   </main>
+  <nav class="mobile-tabbar" aria-label="主导航">
+    <button class="active" onclick="window.scrollToStory()"><span>✧</span><small>故事</small></button>
+    <button onclick="window.toggleSidebar()"><span>♙</span><small>角色</small></button>
+    <button onclick="window.openModal('modal-map')"><span>⌖</span><small>地图</small></button>
+    <button onclick="window.openModal('modal-forum')"><span>▤</span><small>学院</small></button>
+    <button onclick="window.openModal('modal-settings')"><span>⚙</span><small>更多</small></button>
+  </nav>
 </div>
 <div class="msg-menu-overlay" id="msg-menu-overlay" onclick="if(event.target===this) window.hideMesMenu()">
   <div class="msg-menu-box" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()">
@@ -3819,6 +3946,26 @@ window.onerror = function(msg, url, line, col, error) {
   console.error("发生错误: " + msg + "\n行号: " + line);
   return false;
 };
+</script>
+
+<script id="hogwarts-layout-navigation">
+window.dismissWelcomeGuide = function(){const el=document.getElementById('welcome-guide');if(el)el.classList.add('is-dismissed');try{localStorage.setItem('hp_ui_guide_dismissed_v2','1')}catch(e){}};
+window.scrollToStory = function(){const el=document.getElementById('story');if(el)el.scrollTo({top:el.scrollHeight,behavior:'smooth'});document.querySelectorAll('.mobile-tabbar button').forEach((b,i)=>b.classList.toggle('active',i===0));};
+(function(){
+ const guide=document.getElementById('welcome-guide');
+ try{if(guide&&localStorage.getItem('hp_ui_guide_dismissed_v2')==='1')guide.classList.add('is-dismissed')}catch(e){}
+ const originalToggle=window.toggleSidebar;
+ window.toggleSidebar=function(){
+   const side=document.getElementById('sidebar');if(!side)return;
+   side.classList.toggle('hidden');
+   const open=!side.classList.contains('hidden');
+   document.body.classList.toggle('sidebar-open',open);
+ };
+ document.addEventListener('click',function(e){
+   const tab=e.target.closest('.mobile-tabbar button');if(!tab)return;
+   document.querySelectorAll('.mobile-tabbar button').forEach(b=>b.classList.toggle('active',b===tab));
+ });
+})();
 </script>
 </body>
 </html>
