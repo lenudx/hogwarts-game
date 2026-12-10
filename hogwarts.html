@@ -617,6 +617,73 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 }
 @media(max-width:380px){#map-locations{grid-template-columns:1fr!important}}
 </style>
+
+<style id="hogwarts-interactive-artwork">
+/* Illustrated atlas — the SVG above is a real, scalable in-page artwork; controls remain live HTML. */
+#modal-map .map-experience{width:min(1060px,96vw)!important;max-width:1060px!important;background:#f4eedf!important;border:1px solid #c9b995!important;border-radius:24px!important;overflow:hidden!important;box-shadow:0 30px 100px rgba(34,39,29,.28)!important}
+#modal-map .map-head{display:flex!important;align-items:center!important;justify-content:space-between!important;background:#fbf8ef!important;border-bottom:1px solid #e2d7bf!important;padding:18px 25px!important}
+.map-overline,.map-kicker,.shop-kicker,.cup-kicker{display:block;font-size:9px;letter-spacing:.2em;color:#9b865d;font-family:Arial,sans-serif;font-weight:700}
+#modal-map .map-head h3{margin:5px 0 0!important;color:#435747!important;font:600 23px "Noto Serif SC",serif!important;letter-spacing:.08em}
+#modal-map .map-head button{background:#eae3d3!important;color:#56634f!important;border:1px solid #d7cbb1!important;border-radius:10px!important;padding:10px 15px!important}
+#modal-map .map-body{background:#f4eedf!important;padding:20px 24px 24px!important;color:#4d584a!important}
+.map-hero{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:center;padding:8px 0 20px;border-bottom:1px solid #dcd0b7}
+.map-hero-copy h4{font:600 22px/1.5 "Noto Serif SC",serif;color:#475a49;margin:10px 0 6px}
+.map-hero-copy p{font-size:12px;line-height:1.8;color:#8a8876;margin:0}
+.map-legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:10px;color:#817b68}
+.map-legend span{display:flex;align-items:center;gap:5px}.map-legend i{width:7px;height:7px;border-radius:50%;display:inline-block}.map-legend .safe{background:#81977c}.map-legend .watch{background:#b99a61}.map-legend .risk{background:#ad7669}
+.map-art{position:relative;min-width:0}.map-art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 9px 12px rgba(88,70,43,.12));border-radius:15px}.map-art-caption{position:absolute;right:12px;bottom:10px;font-size:8px;letter-spacing:.18em;color:#6e684f}
+.map-toolbar{display:flex;justify-content:space-between;align-items:end;margin:20px 0 11px}.map-toolbar strong{display:block;font:600 16px "Noto Serif SC",serif;color:#465747;margin-top:5px}#map-result-count{font-size:10px;color:#99917e}
+#map-tabs.map-tabs{display:flex!important;gap:7px!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding:2px 0 13px!important;margin:0 0 12px!important;border-bottom:1px solid #ded4bf;justify-content:flex-start!important;scrollbar-width:thin}
+#map-tabs.map-tabs button{flex:0 0 auto!important;border:1px solid #d9ceb8!important;background:#fbf8ef!important;color:#777965!important;border-radius:999px!important;padding:8px 14px!important;font-size:11px!important;white-space:nowrap}
+#map-tabs.map-tabs button.active{background:#536b56!important;color:#fff!important;border-color:#536b56!important;box-shadow:0 4px 12px rgba(64,86,65,.16)}
+#map-locations.map-locations{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.map-location-card{display:grid!important;grid-template-columns:24px 30px minmax(0,1fr) 14px!important;align-items:center!important;gap:9px!important;text-align:left!important;min-width:0!important;padding:13px 12px!important;background:#fcfaf3!important;border:1px solid #e0d7c5!important;border-radius:13px!important;color:#4b5849!important;box-shadow:0 3px 10px rgba(69,61,42,.035)!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+.map-location-card:active{transform:scale(.98)}.map-location-card:hover{border-color:#a9b39a!important;box-shadow:0 8px 18px rgba(69,86,66,.1)!important}
+.map-location-index{font:10px Georgia,serif;color:#b3a485}.map-location-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#edf0e7;color:#71856d;font-size:16px}
+.map-location-card.medium .map-location-icon{background:#f3ecdc;color:#a98b56}.map-location-card.high .map-location-icon{background:#f3e7e2;color:#a66f63}
+.map-location-text{min-width:0}.map-location-text strong{display:block;font:600 12px/1.5 "Noto Serif SC",serif;overflow-wrap:anywhere}.map-location-text small{display:block;margin-top:3px;font-size:9px;color:#99927f}.map-location-arrow{color:#a89b7e;font-size:14px}
+.map-footnote{margin-top:15px;padding-top:12px;border-top:1px solid #ded4bf;color:#968b72;font-size:10px;line-height:1.7}
+.map-detail-card{grid-column:1/-1;background:#fcfaf3;border:1px solid #d8cbb1;border-radius:17px;padding:20px;box-shadow:0 8px 24px rgba(70,63,45,.07);animation:fadeIn .25s}
+.map-back{border:0!important;background:transparent!important;color:#8a8b78!important;font-size:11px!important;padding:0 0 14px!important}.map-detail-top{display:flex;align-items:center;gap:12px}.map-detail-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:#e9eee5;color:#617960;font-size:22px}.map-detail-top h4{font:600 20px "Noto Serif SC",serif;color:#435747;margin:4px 0}.map-risk{margin-left:auto;padding:6px 9px;border-radius:999px;font-size:10px;background:#edf1e9;color:#71856d}.map-risk.medium{background:#f3eddf;color:#a18450}.map-risk.high{background:#f4e9e5;color:#a66f63}.map-detail-card>p{font-size:13px;line-height:1.9;color:#747b6d;margin:17px 0}.map-detail-meta{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:10px;color:#8a8b78}.map-detail-meta strong{color:#596b56}.map-danger-track{grid-column:1/-1;height:7px;background:#e9e7dc;border-radius:99px;overflow:hidden}.map-danger-track i{display:block;height:100%;background:#81977c;border-radius:99px}.map-danger-track i.medium{background:#b99a61}.map-danger-track i.high{background:#ad7669}.map-night-warning{margin-top:14px;padding:11px 13px;border-radius:10px;background:#f4e9e2;color:#9a675a;font-size:11px;line-height:1.6}.map-detail-actions{display:flex;gap:9px;margin-top:18px}.map-enter,.map-back-secondary{flex:1;border-radius:10px!important;padding:12px!important;font-size:12px!important}.map-enter{background:#657f67!important;color:#fff!important;border:1px solid #657f67!important}.map-back-secondary{background:#f1eee5!important;color:#6f7968!important;border:1px solid #ded7c8!important}
+.map-empty{grid-column:1/-1;padding:28px;text-align:center;color:#9b927e;font-size:12px}
+/* Shop catalogue */
+#modal-shop .modal-box{width:min(900px,96vw)!important;max-width:900px!important;border-radius:22px!important;overflow:hidden!important}
+#modal-shop .modal-head{background:#fbf8ef!important;border-bottom:1px solid #e5ddcd!important;padding:17px 22px!important}
+#modal-shop .modal-head h3{font:600 22px "Noto Serif SC",serif!important;color:#485d4a!important}
+#modal-shop .modal-head button.primary{background:#657f67!important;border-radius:10px!important;padding:9px 13px!important}
+#modal-shop .modal-body{background:#f6f3eb!important;padding:20px!important}
+.shop-showcase{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(120deg,#e8eee5,#f0eadb);border:1px solid #dce3d6}
+.shop-showcase h4{font:600 20px "Noto Serif SC",serif;color:#435747;margin:7px 0}.shop-showcase p{font-size:11px;color:#7d8879;margin:0;line-height:1.7}.shop-wallet{min-width:130px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.8);text-align:right}.shop-wallet small,.shop-wallet span{display:block;font-size:9px;color:#929582}.shop-wallet strong{display:block;font:600 18px Georgia,serif;color:#947b4f;margin:4px 0}.shop-wallet span{font-size:10px}
+.shop-catalogue-head{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px}.shop-catalogue-head strong{display:block;font:600 17px "Noto Serif SC",serif;color:#465747;margin-top:4px}.shop-catalogue-head>span{font-size:10px;color:#99927f}
+.shop-category{margin:0 0 22px}.shop-category-title{display:flex;align-items:center;gap:10px;margin-bottom:10px}.shop-category-mark{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#e9eee5;color:#73886f;font-size:17px}.shop-category-title strong{display:block;font:600 13px "Noto Serif SC",serif;color:#4d5d4b}.shop-category-title small{display:block;font-size:9px;color:#9a9787;margin-top:3px}.shop-category-title i{height:1px;background:#e1ddcf;flex:1;margin-left:8px}
+.shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.shop-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;background:#fffefa;border:1px solid #e8e4d9;border-radius:14px;min-width:0;box-shadow:0 3px 12px rgba(60,65,49,.035)}
+.shop-item-art{min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:10px;background:radial-gradient(circle at 50% 35%,#f8f4e7,#e9ecdf);color:#8b956f}.shop-item-art span{font:30px Georgia,serif}.shop-item-art small{font:8px Georgia,serif;letter-spacing:.14em;color:#a49b82}
+.shop-item-copy{min-width:0;display:flex;flex-direction:column}.shop-item-copy>strong{font:600 13px/1.5 "Noto Serif SC",serif;color:#465346}.shop-item-copy p{font-size:10px;line-height:1.65;color:#929486;margin:4px 0 10px}.shop-item-bottom{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:auto}.shop-price{font:600 11px Georgia,serif;color:#a18450}.shop-item-bottom button{border:0!important;border-radius:8px!important;background:#718873!important;color:#fff!important;padding:8px 10px!important;font-size:10px!important;white-space:nowrap}.shop-item-bottom button span{margin-left:4px}
+#modal-reputation .modal-box{width:min(820px,96vw)!important;max-width:820px!important;border-radius:22px!important;overflow:hidden!important}
+#modal-reputation .modal-head{background:#fbf8ef!important;border-bottom:1px solid #e5ddcd!important;padding:17px 22px!important}
+#modal-reputation .modal-head h3{font:600 22px "Noto Serif SC",serif!important;color:#485d4a!important}
+#modal-reputation .modal-body{background:#f6f3eb!important;padding:20px!important}
+.cup-hero{position:relative;overflow:hidden;padding:22px;border-radius:17px;background:linear-gradient(120deg,#e8eee5 0%,#f0eadb 100%);border:1px solid #dce3d6;text-align:center}
+.cup-hero:after{content:"✧";position:absolute;right:24px;top:25px;font:90px Georgia,serif;color:rgba(155,135,91,.12)}
+.cup-hero-top{display:flex;justify-content:space-between;align-items:center}.cup-live{font-size:9px;color:#7b8d76}.cup-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#88a184;margin-right:5px}
+.cup-trophy{font-size:38px;margin:15px 0 3px}.cup-hero h4{font:600 21px "Noto Serif SC",serif;color:#485d4a;margin:6px 0}.cup-hero p{font-size:11px;color:#818879;margin:0}.cup-leader{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px auto 0;padding:10px 14px;max-width:420px;border-radius:11px;background:rgba(255,255,255,.65)}.cup-leader small{font-size:9px;color:#929582}.cup-leader strong{font:600 13px "Noto Serif SC",serif;color:#536b56}.cup-leader span{font:600 12px Georgia,serif;color:#a18450}
+.cup-section{margin-top:18px;padding:17px;border:1px solid #e6e1d5;border-radius:15px;background:#fffefa}.cup-section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:13px}.cup-section-heading h5{font:600 15px "Noto Serif SC",serif;color:#4c5d4d;margin:4px 0 0}.cup-section-heading>span{font-size:9px;color:#999482}
+.cup-ranking{display:grid;gap:8px}.cup-house{display:grid;grid-template-columns:26px 36px minmax(0,1fr) 54px;align-items:center;gap:10px;padding:11px;border:1px solid #eee9df;border-radius:12px;background:#fcfaf5}.cup-house.is-yours{border-color:#aab99f;background:#f4f7f0}.cup-rank{font:12px Georgia,serif;color:#aaa087}.cup-crest{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#f1ece1;font-size:19px}.cup-house-info{min-width:0}.cup-house-info>strong{font:600 12px "Noto Serif SC",serif;color:#4d584b}.cup-house-info em{font-style:normal;font-size:9px;color:#758b71;margin-left:5px}.cup-house-info>small{display:block;font-size:9px;color:#999482;margin:3px 0 7px}.cup-track{height:6px;background:#eeece4;border-radius:99px;overflow:hidden}.cup-track i{display:block;height:100%;border-radius:99px;background:#8da184}.cup-house.scarlet .cup-crest{background:#f3e6e1}.cup-house.emerald .cup-crest{background:#e6eee6}.cup-house.blue .cup-crest{background:#e7edf0}.cup-house.gold .cup-crest{background:#f3eddf}.cup-score{text-align:right}.cup-score strong{display:block;font:600 16px Georgia,serif;color:#566b56}.cup-score small{font-size:8px;color:#a29b88;letter-spacing:.12em}
+.cup-note{margin:12px 0 0;font-size:10px;line-height:1.7;color:#969382}.reputation-section{padding-bottom:19px}.rep-meter+.rep-meter{margin-top:14px}.rep-meter-head{display:flex;justify-content:space-between;font-size:11px;color:#7c8475;margin-bottom:6px}.rep-meter-head strong{font:600 13px Georgia,serif;color:#596d57}.rep-track{height:9px;border-radius:99px;background:#eeece4;overflow:hidden}.rep-track i{display:block;height:100%;border-radius:99px}.rep-track i.good{background:#8ba185}.rep-track i.evil{background:#b98578}
+.cup-footer-card{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:14px;padding:16px 18px;border-radius:14px;background:#e9eee5;border:1px solid #dce4d7}.cup-footer-card strong{display:block;font:600 14px "Noto Serif SC",serif;color:#4d604e;margin-top:4px}.cup-footer-card p{font-size:10px;color:#899183;margin:4px 0 0}.cup-settle{background:#637e66!important;color:white!important;border:0!important;border-radius:9px!important;padding:11px 14px!important;font-size:11px!important;white-space:nowrap}.cup-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cup-facts>div{padding:12px;border-radius:10px;background:#f7f5ee}.cup-facts small{display:block;font-size:9px;color:#9a9787;margin-bottom:5px}.cup-facts strong{font-size:11px;color:#596957}.cup-buffs{grid-column:1/-1}.cup-buffs strong span{display:inline-block;padding:5px 8px;margin:2px;border-radius:7px;background:#e9eee5;color:#61765f;font-size:10px}.cup-opinion-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #f0ede5;font-size:11px;color:#777d6e}.cup-opinion-row strong{font-weight:500;color:#7d8a75;text-align:right}
+@media(max-width:820px){
+ #modal-map .map-experience,#modal-shop .modal-box,#modal-reputation .modal-box{width:100%!important;max-width:none!important;border-radius:20px!important}
+ #modal-map .map-body,#modal-shop .modal-body,#modal-reputation .modal-body{padding:13px!important}
+ .map-hero{grid-template-columns:1fr;gap:12px;padding-bottom:15px}.map-hero-copy h4{font-size:18px}.map-legend{margin-top:12px}.map-art svg{max-height:190px}.map-art-caption{font-size:7px}
+ #map-locations.map-locations{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .map-location-card{grid-template-columns:18px 25px minmax(0,1fr) 10px!important;gap:6px!important;padding:10px 8px!important}.map-location-index{font-size:9px}.map-location-icon{width:25px;height:25px;font-size:14px}.map-location-text strong{font-size:11px}.map-location-text small{font-size:8px}
+ .shop-showcase{padding:15px;gap:9px}.shop-showcase h4{font-size:17px}.shop-showcase p{font-size:10px}.shop-wallet{min-width:105px;padding:10px}.shop-wallet strong{font-size:15px}.shop-grid{grid-template-columns:1fr;gap:8px}.shop-item{grid-template-columns:64px minmax(0,1fr);padding:10px}.shop-item-art{min-height:88px}
+ .cup-hero{padding:17px}.cup-hero h4{font-size:18px}.cup-section{padding:13px}.cup-house{grid-template-columns:20px 30px minmax(0,1fr) 44px;gap:7px;padding:9px}.cup-crest{width:29px;height:29px;font-size:16px}.cup-house-info>strong{font-size:11px}.cup-score strong{font-size:14px}.cup-leader{gap:6px;padding:9px}.cup-leader small{font-size:8px}.cup-footer-card{align-items:flex-start;flex-direction:column}.cup-settle{width:100%}
+}
+@media(max-width:380px){#map-locations.map-locations{grid-template-columns:1fr!important}.map-detail-top{flex-wrap:wrap}.map-risk{margin-left:0}.shop-showcase{flex-direction:column;align-items:stretch}.shop-wallet{text-align:left}.cup-facts{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 
@@ -732,19 +799,40 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 </div>
 
 <div class="modal" id="modal-map">
-  <div class="modal-box" style="max-width:600px; background: #111a2e; border: 1px solid #d4af37;">
-    <div class="modal-head" style="background: rgba(212,175,55,0.1); border-bottom: 1px solid rgba(212,175,55,0.3);">
-      <h3 style="color: #d4af37; font-family: 'Cinzel', serif;">🗺️ 活点地图</h3>
-      <div style="display:flex;gap:6px;">
-        <button onclick="window.closeModal('modal-map')" style="background:#222; border:1px solid #555;">关闭</button>
-      </div>
+  <div class="modal-box map-experience">
+    <div class="modal-head map-head">
+      <div><span class="map-overline">THE MARAUDER'S ATLAS · HOGWARTS</span><h3>✦ 活点地图</h3></div>
+      <button onclick="window.closeModal('modal-map')">收起地图</button>
     </div>
-    <div class="modal-body" style="background: radial-gradient(circle at 50% 30%, #1a2333 0%, #0a0f1c 100%); padding: 14px; overflow-y: auto;">
-      <div style="text-align:center; font-size:11px; color:#d4af37; margin-bottom:10px; letter-spacing:2px;">
-        月亮脸、虫尾巴、大脚板、尖头叉子先生们，荣幸地呈现
-      </div>
-      <div id="map-tabs" style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:12px; justify-content:center;"></div>
-      <div id="map-locations" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    <div class="modal-body map-body">
+      <section class="map-hero">
+        <div class="map-hero-copy"><span class="map-kicker">A GUIDE TO THE GROUNDS</span><h4>城堡从不只有一条路。</h4><p>点亮一处地点，看看石墙之后藏着什么。</p><div class="map-legend"><span><i class="safe"></i> 安全区域</span><span><i class="watch"></i> 留意巡逻</span><span><i class="risk"></i> 危险区域</span></div></div>
+        <div class="map-art" role="img" aria-label="霍格沃茨城堡、黑湖与禁林的羊皮纸地图插画">
+          <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="parchment" x2="0" y2="1"><stop stop-color="#eee3c9"/><stop offset="1" stop-color="#d8c7a4"/></linearGradient><linearGradient id="lake" x2="0" y2="1"><stop stop-color="#9ba99a"/><stop offset="1" stop-color="#71877d"/></linearGradient><filter id="inkshadow"><feGaussianBlur stdDeviation="2"/></filter></defs>
+            <rect x="2" y="2" width="716" height="326" rx="15" fill="url(#parchment)" stroke="#9e8c69" stroke-width="2"/>
+            <path d="M18 35 Q120 10 220 34 T420 28 T700 35 M20 296 Q150 270 270 298 T500 290 T700 300" fill="none" stroke="#b5a17a" stroke-dasharray="3 7" opacity=".65"/>
+            <path d="M60 244 Q115 206 160 234 T260 234 Q330 200 380 226 T500 224 Q570 195 665 225" fill="none" stroke="#aa9874" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M75 255 Q130 238 195 258 Q260 275 330 251 Q390 235 460 258 Q540 279 650 250 L650 300 L75 300Z" fill="url(#lake)" opacity=".85"/>
+            <path d="M92 272 Q155 260 220 277 T350 272 T500 276 T635 268" fill="none" stroke="#e8e0c9" stroke-width="2" opacity=".8"/>
+            <g fill="#7b6b4c" stroke="#68583f" stroke-width="2">
+              <path d="M250 216V136H280V112H295V136H318V93H340V136H360V117H378V136H400V102H421V136H446V216Z"/>
+              <path d="M236 145L265 123L294 145M308 139L329 70L350 139M365 145L389 111L414 145M425 145L444 125L462 145" fill="#9c8964"/>
+              <path d="M272 216V172H294V216M326 216V164H348V216M382 216V165H404V216M430 216V174H448V216" fill="#d6c39e"/>
+            </g>
+            <g fill="#66583f"><path d="M329 70V50L340 37L351 50V70Z"/><path d="M400 102V81L410 68L421 81V102Z"/><path d="M250 136V117L265 101L280 117V136Z"/></g>
+            <g stroke="#74836d" stroke-width="3" fill="#89977d"><path d="M85 210l-12-35 12-24 12 24-12 35m30 7l-13-40 13-27 13 27-13 40m490 4l-13-40 13-27 13 27-13 40m31 2l-12-35 12-24 12 24-12 35"/></g>
+            <g fill="#806d4b" font-family="serif" font-size="14" letter-spacing="2"><text x="360" y="24" text-anchor="middle">HOGWARTS CASTLE</text><text x="142" y="288" text-anchor="middle">BLACK LAKE</text><text x="585" y="185" text-anchor="middle">FORBIDDEN FOREST</text></g>
+            <g fill="#a18450"><circle cx="340" cy="145" r="5"/><circle cx="185" cy="226" r="4"/><circle cx="560" cy="211" r="4"/></g>
+            <g transform="translate(642 55)" stroke="#786847" fill="none" stroke-width="2"><circle r="25"/><path d="M0-20V20M-20 0H20M0-20L-5-7L0-11L5-7Z" fill="#786847"/><text x="0" y="-32" text-anchor="middle" fill="#786847" stroke="none" font-size="11">N</text></g>
+          </svg>
+          <span class="map-art-caption">THE GROUNDS · EST. 993</span>
+        </div>
+      </section>
+      <div class="map-toolbar"><div><span class="map-kicker">EXPLORE BY AREA</span><strong>选择区域</strong></div><span id="map-result-count"></span></div>
+      <div id="map-tabs" class="map-tabs"></div>
+      <div id="map-locations" class="map-locations"></div>
+      <div class="map-footnote">✦ 地图会随你的探索逐渐展开。夜间前往危险地点，请留意管理员巡逻。</div>
     </div>
   </div>
 </div>
@@ -1785,32 +1873,32 @@ if (!gameState.shops || !gameState.shops.honeydukes) {
 window.renderShop = () => {
   const box = $('shop-body');
   if (!box) return;
-
   const currentDate = (gameState.time || '').split('·')[0].trim();
   if (gameState.lastShopRefreshDate !== currentDate) {
     gameState.shopRefreshCount = 5;
     gameState.lastShopRefreshDate = currentDate;
     LS.set('hp_state', gameState);
   }
-
-  let html = `<div style="text-align:right;font-size:11px;color:var(--text-dim);margin-bottom:10px;">今日剩余刷新次数：${gameState.shopRefreshCount} 次</div>`;
-
-  SHOP_DATA.forEach(s => {
-    const items = gameState.shops[s.key] || [];
-    if (items.length === 0) return;
-    html += `<div style="font-family:'Cinzel',serif;font-size:12px;color:var(--accent-cyan);margin:12px 0 6px;">${s.shop}</div>`;
-    html += items.map((it, idx) => `
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="flex:1;">
-          <div style="font-size:13px;color:var(--text-main);font-weight:600;">${esc(it.name)}</div>
-          <div style="font-size:11px;color:var(--text-dim);margin-top:2px;">${esc(it.desc)}</div>
-          <div style="font-size:11px;color:var(--accent-blue);margin-top:4px;">💰 ${it.priceText}</div>
-        </div>
-        <button class="primary" style="padding:6px 12px;font-size:11px;flex-shrink:0;" onclick="window.buyItem('${s.key}','${it.name}')">购买</button>
-      </div>
-    `).join('');
+  const totalItems = SHOP_DATA.reduce((n, shop) => n + (gameState.shops[shop.key] || []).length, 0);
+  let html = `
+    <section class="shop-showcase">
+      <div><span class="shop-kicker">HOGSMEADE · MARKET DAY</span><h4>把一点魔法带回身边。</h4><p>从蜂蜜公爵的甜食，到课堂上用得着的小物件。</p></div>
+      <div class="shop-wallet"><small>YOUR PURSE</small><strong>✧ ${gameState.stats.galleons} G</strong><span>今日可刷新 ${gameState.shopRefreshCount} 次</span></div>
+    </section>
+    <div class="shop-catalogue-head"><div><span class="shop-kicker">THE MARKET</span><strong>今日商品</strong></div><span>${totalItems} 件在售</span></div>`;
+  SHOP_DATA.forEach((shop, shopIndex) => {
+    const items = gameState.shops[shop.key] || [];
+    if (!items.length) return;
+    html += `<section class="shop-category"><div class="shop-category-title"><span class="shop-category-mark">${['✧','◈','❋','✦'][shopIndex % 4]}</span><div><strong>${esc(shop.shop)}</strong><small>精选商品 · ${items.length} 件</small></div><i></i></div><div class="shop-grid">`;
+    html += items.map((item, idx) => {
+      const icon = /糖|巧克力|蜂蜜|茶|啤酒|点心/.test(item.name) ? '♧' : /宠物|猫头鹰|猫|鼠/.test(item.name) ? '♧' : /书|课本|卷轴/.test(item.name) ? '▤' : /魔杖|望远镜|水晶|塔罗/.test(item.name) ? '✧' : '◈';
+      return `<article class="shop-item">
+        <div class="shop-item-art"><span>${icon}</span><small>NO. ${String(idx + 1).padStart(2,'0')}</small></div>
+        <div class="shop-item-copy"><strong>${esc(item.name)}</strong><p>${esc(item.desc)}</p><div class="shop-item-bottom"><span class="shop-price">✦ ${esc(item.priceText)}</span><button onclick="window.buyItem('${shop.key}','${String(item.name).replace(/'/g,"\\\\'")}')">收入囊中 <span>↗</span></button></div></div>
+      </article>`;
+    }).join('');
+    html += '</div></section>';
   });
-
   box.innerHTML = html;
 };
 
@@ -1874,55 +1962,51 @@ window.renderReputation = () => {
   if (!box) return;
   const rep = gameState.houseCup.reputation;
   const total = rep.good + rep.evil || 1;
-
   const houseScores = Object.entries(gameState.houseCup).filter(([k]) => ['gryffindor','slytherin','ravenclaw','hufflepuff'].includes(k));
   const houseNames = { gryffindor: '格兰芬多', slytherin: '斯莱特林', ravenclaw: '拉文克劳', hufflepuff: '赫奇帕奇' };
-
+  const houseMeta = {
+    gryffindor:{crest:'🦁',tone:'scarlet',motto:'勇气与胆识'},
+    slytherin:{crest:'🐍',tone:'emerald',motto:'野心与机敏'},
+    ravenclaw:{crest:'🦅',tone:'blue',motto:'智慧与求知'},
+    hufflepuff:{crest:'🦡',tone:'gold',motto:'忠诚与勤勉'}
+  };
+  const sorted = [...houseScores].sort((a,b)=>b[1]-a[1]);
+  const leader = sorted[0];
+  const maxScore = Math.max(100,...houseScores.map(([,v])=>Number(v)||0));
   box.innerHTML = `
-    <div class="cc-sec open">
-      <div class="cc-sec-head"><h4>⚖️ 美名 / 恶名</h4></div>
-      <div class="cc-sec-body">
-        <div class="bar-row"><div class="bar-label"><span>美名</span><span>${rep.good}</span></div><div class="bar" style="background:rgba(74,157,122,0.2);"><i style="width:${(rep.good/total*100)}%;background:#4a9d7a;"></i></div></div>
-        <div class="bar-row"><div class="bar-label"><span>恶名</span><span>${rep.evil}</span></div><div class="bar" style="background:rgba(181,84,74,0.2);"><i style="width:${(rep.evil/total*100)}%;background:#b5544a;"></i></div></div>
-        <div style="font-size:11px;color:var(--text-dim);margin-top:8px;">做好事加美名，做坏事加恶名。部分NPC会根据风评改变态度。</div>
-      </div>
-    </div>
-
-    <div class="cc-sec open">
-      <div class="cc-sec-head"><h4>🏆 学院杯分数</h4></div>
-      <div class="cc-sec-body">
-        ${houseScores.map(([k,v]) => `
-          <div class="bar-row"><div class="bar-label"><span>${houseNames[k]} ${gameState.houseCup.ourHouse === houseNames[k] ? '（你的学院）' : ''}</span><span>${v} 分</span></div><div class="bar" style="background:rgba(92,156,255,0.2);"><i style="width:${Math.min(v,100)}%;background:#5c9cff;"></i></div></div>
-        `).join('')}
-        <div style="font-size:11px;color:var(--text-dim);margin-top:8px;">加分：课堂表现、魁地奇、帮助他人。减分：违纪、夜游、打架。</div>
-      </div>
-    </div>
-
-    <div class="cc-sec open">
-      <div class="cc-sec-head"><h4>🏅 历届冠军 & Buff</h4></div>
-      <div class="cc-sec-body">
-        <div class="cc-row"><div class="cc-k">当前冠军</div><div class="cc-v">${gameState.houseCup.champion || '暂无（学年末结算）'}</div></div>
-        <div class="cc-row"><div class="cc-k">你的学院</div><div class="cc-v">${gameState.houseCup.ourHouse || '未定'}</div></div>
-        <div class="cc-row" style="flex-direction:column;align-items:stretch;">
-          <div class="cc-k" style="margin-bottom:4px;">当前 Buff</div>
-          <div class="cc-v">${gameState.houseCup.buffs.length ? gameState.houseCup.buffs.map(b => `<span class="tag">${esc(b)}</span>`).join('') : '无'}</div>
-        </div>
-        <button class="primary" style="width:100%;margin-top:8px;padding:8px;font-size:12px;" onclick="window.processYearEnd()">📅 模拟学年末结算</button>
-      </div>
-    </div>
-
-    <div class="cc-sec open">
-      <div class="cc-sec-head"><h4>👀 其他学院的看法</h4></div>
-      <div class="cc-sec-body">
-        ${houseScores.filter(([k]) => houseNames[k] !== gameState.houseCup.ourHouse).map(([k,v]) => {
-          let attitude = '中立';
-          if (v > 60) attitude = '敬畏（你们学院很强）';
-          if (v < 30) attitude = '轻视（你们学院很弱）';
-          return `<div class="cc-row"><div class="cc-k">${houseNames[k]}</div><div class="cc-v">${attitude}</div></div>`;
-        }).join('')}
-      </div>
-    </div>
-  `;
+    <section class="cup-hero">
+      <div class="cup-hero-top"><span class="cup-kicker">THE HOUSE CUP · SCHOOL YEAR</span><span class="cup-live"><i></i> 积分实时记录</span></div>
+      <div class="cup-trophy">🏆</div>
+      <h4>荣耀属于每一次选择。</h4>
+      <p>课堂、友谊与冒险，都会成为学院杯的一部分。</p>
+      <div class="cup-leader"><small>当前积分领先</small><strong>${leader ? houseMeta[leader[0]].crest+' '+houseNames[leader[0]] : '尚未产生领先学院'}</strong><span>${leader ? leader[1]+' 分' : '0 分'}</span></div>
+    </section>
+    <section class="cup-section">
+      <div class="cup-section-heading"><div><span class="cup-kicker">HOUSE STANDING</span><h5>四大学院积分榜</h5></div><span>本学年</span></div>
+      <div class="cup-ranking">${sorted.map(([key,value],index)=>{const meta=houseMeta[key];return `
+        <article class="cup-house ${meta.tone} ${gameState.houseCup.ourHouse===houseNames[key]?'is-yours':''}">
+          <div class="cup-rank">${String(index+1).padStart(2,'0')}</div><div class="cup-crest">${meta.crest}</div>
+          <div class="cup-house-info"><strong>${houseNames[key]} ${gameState.houseCup.ourHouse===houseNames[key]?'<em>你的学院</em>':''}</strong><small>${meta.motto}</small><div class="cup-track"><i style="width:${Math.max(0,Math.min(100,(Number(value)||0)/maxScore*100))}%"></i></div></div>
+          <div class="cup-score"><strong>${value}</strong><small>PTS</small></div>
+        </article>`;}).join('')}</div>
+      <p class="cup-note">加分：课堂表现、魁地奇、帮助他人。减分：违纪、夜游、打架。</p>
+    </section>
+    <section class="cup-section reputation-section">
+      <div class="cup-section-heading"><div><span class="cup-kicker">YOUR REPUTATION</span><h5>你的名声</h5></div><span>影响部分 NPC 的态度</span></div>
+      <div class="rep-meter"><div class="rep-meter-head"><span>✧ 美名</span><strong>${rep.good}</strong></div><div class="rep-track"><i class="good" style="width:${rep.good/total*100}%"></i></div></div>
+      <div class="rep-meter"><div class="rep-meter-head"><span>◇ 恶名</span><strong>${rep.evil}</strong></div><div class="rep-track"><i class="evil" style="width:${rep.evil/total*100}%"></i></div></div>
+    </section>
+    <section class="cup-footer-card">
+      <div><span class="cup-kicker">YEAR-END CEREMONY</span><strong>学年末结算</strong><p>根据当前积分公布学院杯冠军，并记录荣誉。</p></div>
+      <button class="cup-settle" onclick="window.processYearEnd()">举行结算 <span>↗</span></button>
+    </section>
+    <section class="cup-section cup-history">
+      <div class="cup-section-heading"><div><span class="cup-kicker">HONOURS & BUFFS</span><h5>学院荣誉档案</h5></div></div>
+      <div class="cup-facts"><div><small>当前冠军</small><strong>${esc(gameState.houseCup.champion || '暂无 · 学年末结算')}</strong></div><div><small>你的学院</small><strong>${esc(gameState.houseCup.ourHouse || '尚未分院')}</strong></div><div class="cup-buffs"><small>当前 Buff</small><strong>${gameState.houseCup.buffs.length ? gameState.houseCup.buffs.map(b=>'<span>'+esc(b)+'</span>').join('') : '暂无'}</strong></div></div>
+    </section>
+    <section class="cup-section cup-opinion"><div class="cup-section-heading"><div><span class="cup-kicker">CROSS-HOUSE OPINION</span><h5>其他学院的看法</h5></div></div>
+      ${houseScores.filter(([k])=>houseNames[k]!==gameState.houseCup.ourHouse).map(([k,v])=>{let attitude='中立';if(v>60)attitude='敬畏 · 你们学院很强';if(v<30)attitude='轻视 · 你们学院较弱';return '<div class="cup-opinion-row"><span>'+houseMeta[k].crest+' '+houseNames[k]+'</span><strong>'+attitude+'</strong></div>';}).join('')}
+    </section>`;
 };
 
 window.processYearEnd = () => {
@@ -2034,64 +2118,44 @@ window.renderMap = () => {
   const tabsBox = $('map-tabs');
   const locBox = $('map-locations');
   if (!tabsBox || !locBox) return;
-
   const tabs = ['全部', '城堡内', '学院', '教室', '塔楼', '地牢', '场地', '禁林内', '密道', '霍格莫德'];
-  tabsBox.innerHTML = tabs.map(t => `<button onclick="window.switchMapTab('${t}')" style="padding:6px 12px; font-size:11px; border-radius:20px; border:1px solid ${currentMapTab === t ? '#d4af37' : '#333'}; background:${currentMapTab === t ? 'rgba(212,175,55,0.2)' : 'transparent'}; color:${currentMapTab === t ? '#d4af37' : '#888'};">${t}</button>`).join('');
-
   const filtered = MAP_LOCATIONS.filter(loc => currentMapTab === '全部' || loc.type === currentMapTab);
-  locBox.innerHTML = filtered.map(loc => {
-    let color = '#4a9d7a'; // 绿
-    if (loc.danger >= 20) color = '#b5544a'; // 红
-    else if (loc.danger >= 10) color = '#d4af37'; // 黄
-    else if (loc.danger >= 5) color = '#7a8dae'; // 蓝
-    return `
-      <div style="flex: 1 0 calc(50% - 6px); min-width: 120px; padding: 10px; background: rgba(30,42,69,0.5); border: 1px solid ${color}55; border-radius: 8px; cursor: pointer; transition: 0.2s;" onclick="window.openLocationDetail('${loc.name}')">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="width:8px;height:8px;border-radius:50%;background:${color};box-shadow:0 0 8px ${color};"></span>
-          <span style="font-size:12px; color:#e0e6f0;">${loc.name}</span>
-        </div>
-        <div style="font-size:10px; color:#7a8dae; margin-top:4px;">${loc.type}</div>
-      </div>
-    `;
-  }).join('');
+  tabsBox.innerHTML = tabs.map(t => `<button class="${currentMapTab===t?'active':''}" onclick="window.switchMapTab('${t}')">${t}</button>`).join('');
+  const count = $('map-result-count');
+  if(count) count.textContent = `${filtered.length} 处地点`;
+  locBox.innerHTML = filtered.map((loc,index) => {
+    const risk = loc.danger >= 15 ? 'high' : loc.danger >= 5 ? 'medium' : 'low';
+    const riskLabel = risk === 'high' ? '高危' : risk === 'medium' ? '留意' : '安全';
+    const icon = loc.type === '霍格莫德' ? '⌂' : loc.type === '禁林内' ? '♧' : loc.type === '地牢' ? '⌖' : loc.type === '学院' ? '✧' : '♜';
+    return `<button class="map-location-card ${risk}" onclick="window.openLocationDetail('${loc.name}')">
+      <span class="map-location-index">${String(index+1).padStart(2,'0')}</span><span class="map-location-icon">${icon}</span>
+      <span class="map-location-text"><strong>${esc(loc.name)}</strong><small>${esc(loc.type)} · ${riskLabel}</small></span><span class="map-location-arrow">↗</span>
+    </button>`;
+  }).join('') || '<div class="map-empty">这个区域暂时没有可标记的地点。</div>';
 };
-
 window.switchMapTab = (t) => { currentMapTab = t; window.renderMap(); };
 
 window.openLocationDetail = (name) => {
   const loc = MAP_LOCATIONS.find(l => l.name === name);
   if (!loc) return;
-  
-  // 夜游判定
   const timeStr = gameState.time || '';
-  const hourMatch = timeStr.match(/·\s*(\d{1,2})/);
-  let isNight = false;
-  let hour = 0;
-  if (hourMatch) {
-    hour = parseInt(hourMatch[1]);
-    if (hour >= 22 || hour < 4) isNight = true;
-  }
-  
-  let alertMsg = '';
-  if (isNight && loc.danger > 0) {
-    alertMsg = `<div style="margin-top:8px; font-size:11px; color:#f87171;">⚠ 现在是夜游时间（22:00-04:00），前往此地可能会被管理员或费尔奇抓到，导致扣分！</div>`;
-  }
-
+  const hourMatch = timeStr.match(/·\\s*(\\d{1,2})/);
+  const hour = hourMatch ? parseInt(hourMatch[1]) : 0;
+  const isNight = hour >= 22 || hour < 4;
+  const risk = loc.danger >= 15 ? 'high' : loc.danger >= 5 ? 'medium' : 'low';
+  const riskLabel = risk === 'high' ? '高危区域' : risk === 'medium' ? '需谨慎' : '相对安全';
+  const alertMsg = isNight && loc.danger > 0 ? '<div class="map-night-warning">☾ 夜间巡逻时段（22:00–04:00）：前往此地可能被管理员发现并扣分。</div>' : '';
   const detailBox = $('map-locations');
   detailBox.innerHTML = `
-    <div style="width:100%; background: rgba(13,20,36,0.95); border: 1px solid #d4af37; border-radius: 8px; padding: 14px; animation: fadeIn 0.3s;">
-      <div style="font-size:16px; color:#d4af37; font-weight:600; margin-bottom:6px;">${loc.name}</div>
-      <div style="font-size:11px; color:#7a8dae; margin-bottom:8px;">${loc.type} · 危险等级：${loc.danger}/25</div>
-      <div style="font-size:13px; line-height:1.6; color:#e0e6f0; margin-bottom:12px;">${loc.desc}</div>
+    <section class="map-detail-card">
+      <button class="map-back" onclick="window.renderMap()">← 返回地点列表</button>
+      <div class="map-detail-top"><span class="map-detail-icon">✦</span><div><span class="map-kicker">${esc(loc.type)} · LOCATION FILE</span><h4>${esc(loc.name)}</h4></div><span class="map-risk ${risk}">${riskLabel}</span></div>
+      <p>${esc(loc.desc)}</p>
+      <div class="map-detail-meta"><span>危险指数</span><strong>${loc.danger} / 25</strong><div class="map-danger-track"><i class="${risk}" style="width:${Math.min(100,loc.danger/25*100)}%"></i></div></div>
       ${alertMsg}
-      <div style="display:flex; gap:6px; margin-top:12px;">
-        <button class="primary" style="flex:1; padding:10px;" onclick="window.enterDungeon('${loc.name}')">进入副本探索</button>
-        <button style="flex:1; padding:10px;" onclick="window.renderMap()">返回地图</button>
-      </div>
-    </div>
-  `;
+      <div class="map-detail-actions"><button class="map-enter" onclick="window.enterDungeon('${loc.name}')">进入探索 <span>↗</span></button><button class="map-back-secondary" onclick="window.renderMap()">继续查看地图</button></div>
+    </section>`;
 };
-
 window.enterDungeon = (name) => {
   if (dungeonState.active) return alert('你已经在副本中了！请先完成当前副本。');
   const loc = MAP_LOCATIONS.find(l => l.name === name);
