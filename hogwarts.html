@@ -543,6 +543,80 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
  .brand-lockup small{font-size:7px}
 }
 </style>
+
+<style id="hogwarts-feature-redesign">
+/* A quieter, archival map language */
+#modal-map .modal-box{max-width:900px!important;width:min(94vw,900px)!important;background:#f5f0e4!important;border:1px solid #cdbf9f!important;border-radius:22px!important;box-shadow:0 28px 90px rgba(35,39,29,.25)!important}
+#modal-map .modal-head{background:#f8f4e9!important;border-bottom:1px solid #dfd4bd!important;padding:19px 23px!important}
+#modal-map .modal-head h3{color:#4d5d4b!important;font-family:"Playfair Display","Noto Serif SC",serif!important;font-size:21px!important;letter-spacing:.06em}
+#modal-map .modal-head button{background:#e9e2d2!important;color:#59634f!important;border:1px solid #d8cdb5!important;border-radius:10px!important;padding:9px 15px!important}
+#modal-map .modal-body{background:radial-gradient(ellipse at 50% 0%,#f9f5e9 0%,#eee7d7 100%)!important;padding:20px!important;color:#51594c!important}
+#modal-map .modal-body>div:first-child{font-family:"Noto Serif SC",serif!important;font-size:12px!important;letter-spacing:.12em!important;color:#8b7953!important;padding:5px 0 15px;border-bottom:1px solid #dcd1b9;margin-bottom:14px!important}
+#map-tabs{justify-content:flex-start!important;gap:7px!important;padding:0 0 13px;border-bottom:1px solid #ded4c0;margin-bottom:16px!important}
+#map-tabs button{border:1px solid #d7cbb2!important;background:rgba(255,253,246,.72)!important;color:#777966!important;border-radius:999px!important;padding:8px 14px!important;font-size:11px!important;transition:all .18s ease}
+#map-tabs button[style*="212175"],#map-tabs button[style*="gold"]{background:#718873!important;color:#fff!important;border-color:#718873!important}
+#map-locations{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important}
+#map-locations>div:not([style*="width: 100%"]){min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:76px;padding:13px 14px!important;background:rgba(255,253,247,.82)!important;border:1px solid #ded5c2!important;border-radius:13px!important;box-shadow:0 3px 12px rgba(76,69,48,.045)!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+#map-locations>div:not([style*="width: 100%"]):active{transform:scale(.98)}
+#map-locations>div:not([style*="width: 100%"]):hover{border-color:#9eaa91!important;box-shadow:0 7px 18px rgba(76,90,66,.1)!important}
+#map-locations>div:not([style*="width: 100%"]) span:first-child{width:7px!important;height:7px!important;box-shadow:none!important;background:#91a28b!important;flex:none}
+#map-locations>div:not([style*="width: 100%"]) span:last-child{font-family:"Noto Serif SC",serif!important;font-size:13px!important;color:#4b584b!important;line-height:1.5}
+#map-locations>div:not([style*="width: 100%"]) div:last-child{font-size:10px!important;color:#9b927f!important;margin:5px 0 0 13px!important;letter-spacing:.04em}
+#map-locations>div[style*="width: 100%"]{grid-column:1/-1!important;width:100%!important;background:#fffdf7!important;border:1px solid #d8cbb1!important;border-radius:17px!important;padding:20px!important;color:#4d554a!important;box-shadow:0 10px 30px rgba(70,63,45,.08)!important}
+#map-locations>div[style*="width: 100%"] div{color:#65745e!important}
+#map-locations>div[style*="width: 100%"] button{border-radius:10px!important;padding:11px!important}
+#map-locations>div[style*="width: 100%"] button:first-child{background:#788e78!important;color:white!important;border:0!important}
+#map-locations>div[style*="width: 100%"] button:last-child{background:#f1eee5!important;color:#697361!important;border:1px solid #ddd5c5!important}
+/* Shop: curated catalogue */
+#modal-shop .modal-box,#modal-reputation .modal-box{width:min(94vw,760px)!important;max-width:760px!important;border-radius:21px!important;overflow:hidden}
+#modal-shop .modal-head,#modal-reputation .modal-head{padding:18px 22px!important;background:#fbfaf5!important;border-bottom:1px solid #e8e6dc!important}
+#modal-shop .modal-head h3,#modal-reputation .modal-head h3{font-family:"Playfair Display","Noto Serif SC",serif!important;color:#526653!important;font-size:20px!important}
+#modal-shop .modal-head button,#modal-reputation .modal-head button{border-radius:10px!important}
+#modal-shop .modal-body,#modal-reputation .modal-body{padding:19px!important;background:#f8f7f1!important}
+#shop-body>div:first-child{text-align:left!important;padding:12px 15px!important;background:#edf1e9!important;border:1px solid #dfe7da!important;border-radius:12px!important;color:#687b68!important;font-size:11px!important;letter-spacing:.04em}
+#shop-body>div:first-child:before{content:"今日市集 · ";font-weight:700;color:#536b56}
+#shop-body>div[style*="Cinzel"]{font-family:"Noto Serif SC",serif!important;font-size:14px!important;color:#657b65!important;letter-spacing:.08em!important;margin:22px 2px 10px!important;padding-bottom:8px;border-bottom:1px solid #e2e5da}
+#shop-body .card{position:relative;gap:14px!important;padding:16px!important;margin:0 0 10px!important;background:#fffefa!important;border:1px solid #e8e7de!important;border-radius:15px!important;box-shadow:0 4px 14px rgba(56,68,53,.035)!important}
+#shop-body .card>div:first-child>div:first-child{font-family:"Noto Serif SC",serif!important;font-size:14px!important;color:#3f4b40!important}
+#shop-body .card>div:first-child>div:nth-child(2){font-size:11px!important;line-height:1.65!important;color:#899187!important;margin-top:5px!important}
+#shop-body .card>div:first-child>div:nth-child(3){display:inline-block!important;margin-top:9px!important;padding:4px 9px!important;background:#f5f0e4!important;border-radius:7px!important;color:#a18450!important;font-size:11px!important}
+#shop-body .card button{min-width:68px!important;border-radius:10px!important;background:#788f79!important;color:#fff!important;padding:9px 13px!important;box-shadow:none!important}
+#shop-body .card button:active{transform:scale(.97)}
+/* Reputation and House Cup: editorial score board */
+#reputation-body .cc-sec{overflow:hidden;margin:0 0 13px!important;border:1px solid #e5e5db!important;border-radius:15px!important;background:#fffefa!important;box-shadow:0 4px 15px rgba(56,68,53,.03)!important}
+#reputation-body .cc-sec-head{padding:14px 17px!important;background:#f4f5ef!important;border-bottom:1px solid #e9e9e1!important}
+#reputation-body .cc-sec-head h4{font-family:"Noto Serif SC",serif!important;font-size:14px!important;color:#526653!important}
+#reputation-body .cc-sec-body{padding:16px 17px!important}
+#reputation-body .bar-row{margin:0 0 13px!important}
+#reputation-body .bar-label{font-size:12px!important;color:#657166!important;margin-bottom:6px!important}
+#reputation-body .bar{height:9px!important;border-radius:99px!important;background:#eeeee7!important;overflow:hidden}
+#reputation-body .bar i{border-radius:99px!important;background:#8ca38a!important}
+#reputation-body .cc-row{padding:11px 0!important;border-bottom:1px solid #eeeee7!important}
+#reputation-body .cc-k{font-size:11px!important;color:#92998e!important}
+#reputation-body .cc-v{font-size:13px!important;color:#465348!important}
+#reputation-body .tag{background:#edf1e9!important;color:#617761!important;border-radius:8px!important;padding:5px 9px!important}
+#reputation-body button.primary{border-radius:10px!important;background:#788f79!important;color:white!important}
+/* Intro: a letter from the castle */
+#intro-anim{background:radial-gradient(ellipse at 50% 42%,#fbfaf4 0%,#eef0e9 58%,#e6e9e0 100%)!important;color:#445346!important}
+#intro-text-wrap{width:min(88vw,720px)!important}
+#intro-text{font-family:"Noto Serif SC","Playfair Display",serif!important;font-size:clamp(19px,3vw,27px)!important;line-height:2.25!important;letter-spacing:.1em!important;color:#435347!important;text-shadow:none!important}
+#intro-skip{color:#879482!important;background:rgba(255,255,255,.45)!important;border:1px solid #e2e6dc!important;border-radius:999px!important;padding:9px 15px!important}
+#intro-enter{border:1px solid #9bad98!important;border-radius:999px!important;background:#788f79!important;color:#fff!important;padding:12px 28px!important;letter-spacing:.2em!important;box-shadow:0 8px 24px rgba(91,117,91,.15)!important}
+@media(max-width:820px){
+ #modal-map .modal-box,#modal-shop .modal-box,#modal-reputation .modal-box{width:100%!important;max-width:none!important;border-radius:19px!important}
+ #modal-map .modal-body{padding:14px!important}
+ #map-tabs{overflow-x:auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;padding-bottom:12px}
+ #map-tabs button{flex:0 0 auto!important;white-space:nowrap}
+ #map-locations{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #map-locations>div:not([style*="width: 100%"]){min-height:70px;padding:11px!important}
+ #map-locations>div:not([style*="width: 100%"]) span:last-child{font-size:12px!important}
+ #modal-shop .modal-body,#modal-reputation .modal-body{padding:13px!important}
+ #shop-body .card{padding:13px!important;gap:9px!important}
+ #shop-body .card button{min-width:58px!important;padding:9px 10px!important}
+ #intro-text{font-size:19px!important;line-height:2.15!important;letter-spacing:.07em!important}
+}
+@media(max-width:380px){#map-locations{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
 
@@ -3117,21 +3191,21 @@ window.importBeautifyJSON = (event) => {
 
 // ==================== 开场迷幻文字动画 ====================
 const INTRO_SCRIPT = [
-  { t: '孩子。', pause: 900 },
-  { t: '睁开眼睛吧。', pause: 1400 },
-  { t: '\n把手放在胸口，', pause: 900 },
-  { t: '听听那颗还在跳的心。', pause: 1600 },
-  { t: '\n\n塔罗说——', pause: 1000 },
-  { t: '你是来赴一场约的。', pause: 1500 },
-  { t: '\n命运的三张牌早已翻面：', pause: 1100 },
-  { t: '过去已成灰，', pause: 800 },
-  { t: '未来尚未至，', pause: 800 },
-  { t: '而现在——', pause: 1400 },
-  { t: '\n\n现在，是你的。', pause: 2000 },
-  { t: '\n\n选择你的时代。', pause: 1000 },
-  { t: '选择你的身份。', pause: 1000 },
-  { t: '选择你要成为的那个人。', pause: 2000 },
-  { t: '\n\n然后，睁开眼。', pause: 1500 }
+  { t: '亲爱的旅人，', pause: 900 },
+  { t: '霍格沃茨的钟声，', pause: 850 },
+  { t: '已经为你敲响。', pause: 1500 },
+  { t: '\n壁炉里的火焰仍在燃烧，', pause: 900 },
+  { t: '长廊尽头的画像悄声交谈，', pause: 900 },
+  { t: '而某扇从未被记载的门，', pause: 850 },
+  { t: '正等待着你的名字。', pause: 1700 },
+  { t: '\n这里没有被写好的命运。', pause: 1100 },
+  { t: '你可以成为任何人，', pause: 850 },
+  { t: '走向任何时代，', pause: 850 },
+  { t: '让每一次相遇都生出新的故事。', pause: 1700 },
+  { t: '\n请收好你的魔杖。', pause: 900 },
+  { t: '猫头鹰已经送来入学信。', pause: 1400 },
+  { t: '\n现在，选择你的年代与身份。', pause: 1200 },
+  { t: '霍格沃茨，欢迎你回家。', pause: 1700 }
 ];
 
 let introAnimTimers = [];
