@@ -2139,7 +2139,7 @@ window.openLocationDetail = (name) => {
   const loc = MAP_LOCATIONS.find(l => l.name === name);
   if (!loc) return;
   const timeStr = gameState.time || '';
-  const hourMatch = timeStr.match(/·\\s*(\\d{1,2})/);
+  const hourMatch = timeStr.match(/·\s*(\d{1,2})/);
   const hour = hourMatch ? parseInt(hourMatch[1]) : 0;
   const isNight = hour >= 22 || hour < 4;
   const risk = loc.danger >= 15 ? 'high' : loc.danger >= 5 ? 'medium' : 'low';
