@@ -1002,6 +1002,8 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 .parchment-swatch{background:linear-gradient(135deg,#eee2cd 0 48%,#80563d 49% 100%)}
 .midnight-swatch{background:linear-gradient(135deg,#171e31 0 48%,#a99bd8 49% 100%)}
 .rose-swatch{background:linear-gradient(135deg,#f2e9ed 0 48%,#98677f 49% 100%)}
+.skyblue-swatch{background:linear-gradient(135deg,#f5fbff 0 46%,#78a9d8 47% 100%)}
+.deepsea-swatch{background:linear-gradient(135deg,#101d32 0 46%,#56a5ad 47% 100%)}
 .beautify-control{margin:13px 0}.beautify-control>label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-main);margin-bottom:7px}.beautify-control label strong{font-size:11px;color:var(--accent-blue)}
 .beautify-control input[type=range]{width:100%;accent-color:var(--accent-blue)}
 .beautify-range-note{display:flex;justify-content:space-between;font-size:9px;color:var(--text-dim);margin-top:3px}
@@ -1118,6 +1120,20 @@ html[data-hp-theme="midnight"] input,html[data-hp-theme="midnight"] textarea,htm
 @media(max-width:680px){.music-deck{grid-template-columns:1fr;gap:13px;padding:17px}.music-art{width:148px}.music-info{text-align:center;margin:10px 0 14px}.music-status-line{justify-content:center}.music-add-grid{grid-template-columns:1fr}.music-studio-head h3{font-size:24px}.music-library,.music-add-panel{padding:14px}.music-controls{margin:14px 0}.music-art-caption{margin-top:9px}}
 @media(prefers-reduced-motion:reduce){.music-art{animation:none!important}}
 html.hp-reduce-motion .music-art{animation:none!important}
+html[data-hp-theme="skyblue"]{color-scheme:light}
+html[data-hp-theme="deepsea"]{color-scheme:dark}
+html[data-hp-theme="skyblue"] #app [class*="card"],html[data-hp-theme="skyblue"] #app [class*="panel"],html[data-hp-theme="skyblue"] #app [class*="box"]{border-color:var(--border-dim)}
+html[data-hp-theme="deepsea"] #app [class*="card"],html[data-hp-theme="deepsea"] #app [class*="panel"],html[data-hp-theme="deepsea"] #app [class*="box"]{border-color:var(--border-dim)}
+html[data-hp-theme="deepsea"] #app button:not(.primary),html[data-hp-theme="deepsea"] .modal button:not(.primary){background:var(--hp-card);color:var(--text-main);border-color:var(--border-dim)}
+html[data-hp-theme="deepsea"] #app input,html[data-hp-theme="deepsea"] #app textarea,html[data-hp-theme="deepsea"] #app select{color-scheme:dark}
+html[data-hp-theme="deepsea"] #app input[type="checkbox"],html[data-hp-theme="deepsea"] #app input[type="radio"]{accent-color:var(--hp-accent)}
+html[data-hp-theme="skyblue"] .theme-choice.selected{background:#edf6ff!important;box-shadow:0 0 0 2px rgba(91,143,189,.14)}
+html[data-hp-theme="deepsea"] .theme-choice.selected{background:#20384b!important;box-shadow:0 0 0 2px rgba(101,174,180,.18)}
+#app table{color:var(--text-main);border-color:var(--border-dim)}
+#app th{background:var(--hp-surface);color:var(--text-main);border-color:var(--border-dim)}
+#app td{border-color:var(--border-dim)}
+#app .empty-state,#app .muted,#app small{color:var(--text-dim)}
+#app button:focus-visible,#app input:focus-visible,#app textarea:focus-visible,#app select:focus-visible{outline-color:var(--hp-accent-soft)}
 </style>
 <style id="hogwarts-netease-player">
 .music-embed-wrap{grid-column:1/-1;width:100%;min-width:0;padding:14px;border:1px solid var(--border-dim);border-radius:15px;background:var(--hp-surface)}
@@ -1832,6 +1848,8 @@ html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight
             <button type="button" class="theme-choice" data-theme-choice="rose" onclick="window.setBeautifyTheme('rose')"><i class="theme-swatch rose-swatch"></i><b>雾粉玫瑰</b><small>柔粉 · 雅致</small></button>
             <button type="button" class="theme-choice" data-theme-choice="daylight" onclick="window.setBeautifyTheme('daylight')"><i class="theme-swatch daylight-swatch"></i><b>晴日温室</b><small>日光 · 清新</small></button>
             <button type="button" class="theme-choice" data-theme-choice="starlight" onclick="window.setBeautifyTheme('starlight')"><i class="theme-swatch starlight-swatch"></i><b>星夜天文塔</b><small>夜色 · 香槟金</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="skyblue" onclick="window.setBeautifyTheme('skyblue')"><i class="theme-swatch skyblue-swatch"></i><b>晴空蓝白</b><small>日间 · 冰川蓝与云朵白</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="deepsea" onclick="window.setBeautifyTheme('deepsea')"><i class="theme-swatch deepsea-swatch"></i><b>深海月影</b><small>夜间 · 墨蓝与月光银</small></button>
           </div>
         </div>
         <div class="beautify-block"><div class="beautify-heading"><b>阅读体验</b><small>READING</small></div>
@@ -4353,6 +4371,10 @@ const BEAUTIFY_WALLPAPERS = {
   daylight:'https://cdn.tangra.link/images/VerdantLibrary.webp',
   starlight:'https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg'
 };
+const BEAUTIFY_GRADIENT_BACKDROPS = {
+  skyblue:'radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.98) 0%,rgba(255,255,255,0) 42%),linear-gradient(145deg,#e7f3ff 0%,#f7fbff 48%,#e8f1fb 100%)',
+  deepsea:'radial-gradient(ellipse at 82% 10%,rgba(69,111,145,.24) 0%,rgba(69,111,145,0) 38%),radial-gradient(ellipse at 12% 88%,rgba(38,117,128,.18) 0%,rgba(38,117,128,0) 42%),linear-gradient(145deg,#0b1425 0%,#14243a 52%,#101d30 100%)'
+};
 const BEAUTIFY_WALLPAPER_OVERLAYS = {
   sage:'linear-gradient(135deg,rgba(18,38,25,.34),rgba(28,43,30,.18))',
   parchment:'linear-gradient(135deg,rgba(54,34,17,.42),rgba(91,61,33,.18))',
@@ -4363,9 +4385,13 @@ const BEAUTIFY_WALLPAPER_OVERLAYS = {
 };
 window.applyBeautifyWallpaper = (customUrl) => {
   const key=document.documentElement.dataset.hpTheme||beautifySettings.theme||'sage';
-  const url=customUrl||BEAUTIFY_WALLPAPERS[key]||BEAUTIFY_WALLPAPERS.sage;
-  const overlay=customUrl?'linear-gradient(135deg,rgba(20,25,22,.30),rgba(20,25,22,.18))':(BEAUTIFY_WALLPAPER_OVERLAYS[key]||BEAUTIFY_WALLPAPER_OVERLAYS.sage);
-  document.body.style.setProperty('background-image',overlay+',url("'+String(url).replace(/"/g,'%22')+'")','important');
+  if(!customUrl && BEAUTIFY_GRADIENT_BACKDROPS[key]){
+    document.body.style.setProperty('background-image',BEAUTIFY_GRADIENT_BACKDROPS[key],'important');
+  }else{
+    const url=customUrl||BEAUTIFY_WALLPAPERS[key]||BEAUTIFY_WALLPAPERS.sage;
+    const overlay=customUrl?'linear-gradient(135deg,rgba(20,25,22,.30),rgba(20,25,22,.18))':(BEAUTIFY_WALLPAPER_OVERLAYS[key]||BEAUTIFY_WALLPAPER_OVERLAYS.sage);
+    document.body.style.setProperty('background-image',overlay+',url("'+String(url).replace(/"/g,'%22')+'")','important');
+  }
   document.body.style.setProperty('background-size','cover','important');
   document.body.style.setProperty('background-position','center center','important');
   document.body.style.setProperty('background-repeat','no-repeat','important');
@@ -4377,7 +4403,9 @@ const BEAUTIFY_THEMES = {
   midnight:{bg:'#171e31',mid:'#202a42',light:'#293650',border:'#3b4964',text:'#e9e8f3',dim:'#a7aec4',accent:'#a99bd8',accent2:'#6f8fc1',surface:'#202a42',card:'#27334e',input:'#1a243a',shadow:'rgba(0,0,0,.32)'},
   rose:{bg:'#f2e9ed',mid:'#fff8fa',light:'#eadce3',border:'#dfcbd5',text:'#493b46',dim:'#917f8b',accent:'#98677f',accent2:'#c49aaa',surface:'#fff8fa',card:'#fffdfd',input:'#f5edf1',shadow:'rgba(99,58,79,.12)'},
   daylight:{bg:'#eaf2ed',mid:'#f8fcf8',light:'#dce9df',border:'#cbdccf',text:'#30483a',dim:'#718879',accent:'#527d62',accent2:'#a6c4a8',surface:'#f7fbf7',card:'#ffffff',input:'#edf5ef',shadow:'rgba(39,79,53,.12)'},
-  starlight:{bg:'#111827',mid:'#1a2438',light:'#25324a',border:'#394760',text:'#edf0f7',dim:'#aab5c8',accent:'#d6b878',accent2:'#8298bb',surface:'#192338',card:'#202d45',input:'#151f32',shadow:'rgba(0,0,0,.42)'}
+  starlight:{bg:'#111827',mid:'#1a2438',light:'#25324a',border:'#394760',text:'#edf0f7',dim:'#aab5c8',accent:'#d6b878',accent2:'#8298bb',surface:'#192338',card:'#202d45',input:'#151f32',shadow:'rgba(0,0,0,.42)'},
+  skyblue:{bg:'#eaf4fc',mid:'#f8fcff',light:'#dceaf7',border:'#cbdceb',text:'#263c53',dim:'#71869b',accent:'#5b8fbd',accent2:'#a8c8e5',surface:'#f7fbff',card:'#ffffff',input:'#edf5fc',shadow:'rgba(47,91,132,.12)'},
+  deepsea:{bg:'#0d192b',mid:'#15243a',light:'#20344d',border:'#344b63',text:'#e5edf5',dim:'#9aafc1',accent:'#65aeb4',accent2:'#91c7c8',surface:'#14243a',card:'#1b2d43',input:'#102137',shadow:'rgba(0,0,0,.38)'}
 };
 window.applyBeautifyTheme = (key) => {
   const activeKey=BEAUTIFY_THEMES[key]?key:'sage';
