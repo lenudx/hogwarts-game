@@ -32,6 +32,9 @@
     {id:'breakfast',name:'煎蛋与烤面包',icon:'🍳',price:1,desc:'简单温暖的早餐。'}
   ];
   let activeTab = 'rooms';
+  const homeStyle=document.createElement('style');
+  homeStyle.textContent='.ph-owned-homes{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 2px}.ph-owned-homes>b{font-size:12px;color:var(--text-dim);margin-right:4px}.ph-property-detail{display:grid;gap:6px;margin:10px 0;padding:10px 12px;background:rgba(120,110,90,.07);border-radius:10px}.ph-property-detail p{font-size:11px;line-height:1.65;color:var(--text-dim)}.ph-property-detail b{color:var(--text-main)}.ph-house-image small{display:block;max-width:680px;margin-top:8px;color:#fff;line-height:1.6;font-size:11px}#ph-partner-select{min-width:0;flex:1;padding:9px;border:1px solid var(--border-dim);border-radius:9px;background:var(--bg-mid);color:var(--text-main)}';
+  if(!document.getElementById('personal-home-extra-style')){homeStyle.id='personal-home-extra-style';document.head.appendChild(homeStyle);}
   const $ = id => document.getElementById(id);
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const save = () => { if (typeof LS !== 'undefined') LS.set('hp_state', gameState); };
@@ -58,7 +61,8 @@
     if (typeof h.owned !== 'boolean') h.owned = h.houses.length > 0;
     h.owned = h.houses.length > 0;
     const active=h.houses.find(x=>x.id===h.activeHouseId)||h.houses[0];
-    if(active){h.activeHouseId=active.id;h.locationId=active.locationId;h.address=active.address||((LOCATIONS.find(p=>p.id===active.locationId)||{}).address||'');}
+    if(active){if(!Array.isArray(active.furniture))active.furniture=Array.isArray(h.furniture)?h.furniture.slice():[];h.activeHouseId=active.id;h.locationId=active.locationId;h.address=active.address||((LOCATIONS.find(p=>p.id===active.locationId)||{}).address||'');}
+    if(h.partner && Number((gameState.relations||{})[h.partner])<800)h.partner='';
     return h;
   }
   function gold(){ return Math.max(0,Number(gameState.stats && gameState.stats.galleons)||0); }
