@@ -84,7 +84,7 @@
   };
   function renderMarket(box){
     const cards=LOCATIONS.map((p)=>'<article class="ph-property-card"><div class="ph-plan-wrap"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph-plan-fallback\')"><span class="ph-plan-label">FLOOR PLAN · 户型参考</span></div><div class="ph-property-copy"><div class="ph-property-top"><span>'+esc(p.tag)+'</span><b>'+p.price+' G</b></div><h4>'+esc(p.name)+'</h4><p class="ph-address">⌖ '+esc(p.address)+'</p><p>'+esc(p.desc)+'</p><div class="ph-property-spec"><span>⌂ '+esc(p.size)+'</span><span>▦ '+esc(p.rooms)+'</span></div><a href="'+p.source+'" target="_blank" rel="noopener noreferrer">查看平面图来源 ↗</a><button class="ph-primary" onclick="window.buyPersonalHome(\''+p.id+'\')" '+(gold()<p.price?'disabled':'')+'>购买住宅 · '+p.price+' 加隆</button></div></article>').join('');
-    box.innerHTML='<section class="ph-market-hero"><div><span class="ph-eyebrow">THE WIZARDING RESIDENCE · PROPERTY OFFICE</span><h2>挑选你的下一处住所</h2><p>房产独立持有，买下新住宅不会出售或覆盖已有住宅。可随时切换名下房产。</p></div><div class="ph-wallet"><small>可用余额</small><strong>🪙 '+goldText()+'</strong></div></section><div class="ph-section-heading"><div><h3>待售住宅</h3><small>SELECT YOUR ADDRESS</small></div><span>3 个房源</span></div><div class="ph-property-grid">'+cards+'</div><p class="ph-market-note">平面图为真实住宅设计图参考，游戏内房屋按对应户型与房间数量进行魔法世界化呈现。</p>';
+    return '<section class="ph-market-hero"><div><span class="ph-eyebrow">THE WIZARDING RESIDENCE · PROPERTY OFFICE</span><h2>挑选你的下一处住所</h2><p>房产独立持有，买下新住宅不会出售或覆盖已有住宅。可随时切换名下房产。</p></div><div class="ph-wallet"><small>可用余额</small><strong>🪙 '+goldText()+'</strong></div></section><div class="ph-section-heading"><div><h3>待售住宅</h3><small>SELECT YOUR ADDRESS</small></div><span>3 个房源</span></div><div class="ph-property-grid">'+cards+'</div><p class="ph-market-note">平面图为真实住宅设计图参考，游戏内房屋按对应户型与房间数量进行魔法世界化呈现。</p>';
   }
   window.buyPersonalHome = function(id){
     const p=LOCATIONS.find(x=>x.id===id); if(!p)return;
@@ -150,6 +150,13 @@
     if(!eligiblePartners().includes(name))return alert('该角色对玩家的好感尚未达到 800。');
     const h=ensure();h.partner=name;save();window.renderPersonalHome();
   };
+  window.addHomeChild=function(){
+    const input=$('ph-child-name'),name=input&&input.value.trim();if(!name)return alert('先为孩子填写名字。');
+    const h=ensure(),affinity=Number((gameState.relations||{})[h.partner])||0;
+    if(!h.partner||affinity<1000)return alert('只有伴侣好感达到 1000，才能迎接孩子。');
+    if(h.children.includes(name))return alert('这位家庭成员已经登记。');
+    h.children.push(name);save();window.renderPersonalHome();
+  };
   function homeContext(){
     const h=ensure(),p=LOCATIONS.find(x=>x.id===h.locationId)||LOCATIONS[0];
     const currentHome=h.houses.find(x=>x.id===h.activeHouseId)||h;
@@ -203,5 +210,4 @@
     const h=ensure();sendHomeAction('玩家刚刚做了「'+(h.lastMeal||'一顿家常饭')+'」，准备邀请'+([h.partner].concat(h.children).filter(Boolean).join('、')||'家人')+'一起吃饭。请描写家人如何回应、餐桌上的自然交流。');
   };
   window.addEventListener('DOMContentLoaded',function(){window.renderPersonalHomeNav();});
-})()  window.saveHomePartner=function(){return window.selectHomePartner();};
-;
+})();
