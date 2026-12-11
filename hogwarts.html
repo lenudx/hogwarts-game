@@ -1497,6 +1497,10 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 @media(max-width:560px){.vn-graph-row{grid-template-columns:1fr;gap:2px}}
 </style>
 <style id="hp-terminal-fullscreen-v2">
+#modal-personal-terminal [hidden]{display:none!important}
+#modal-personal-terminal .hp-terminal-custom-api label{display:block;margin:13px 0;font-size:11px;color:#71806f}
+#modal-personal-terminal .hp-terminal-custom-api input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #e1e8df;border-radius:9px;background:#fafbf8;color:#334638}
+
 #modal-personal-terminal.hp-terminal-modal{position:fixed!important;inset:0!important;z-index:5000!important;display:none!important;padding:0!important;margin:0!important;background:#111b19!important;backdrop-filter:none!important}
 #modal-personal-terminal.hp-terminal-modal.show{display:block!important}
 #modal-personal-terminal .hp-terminal-box{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#f7f6f1!important;color:#26332d!important;box-shadow:none!important}
@@ -1634,7 +1638,7 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 </div>
 <div class="modal hp-terminal-modal" id="modal-personal-terminal">
   <div class="modal-box hp-terminal-box">
-    <header class="hp-terminal-head"><button class="hp-terminal-back" id="hp-terminal-back" onclick="window.backTerminalToContacts()" aria-label="返回联系人">‹ <span>返回</span></button><div class="hp-terminal-brand"><small>WIZARDING NETWORK · PRIVATE LINE</small><h3>角色个人终端</h3></div><div class="hp-terminal-head-actions"><button onclick="window.openTerminalSettings()" aria-label="通讯设置">⚙</button><button onclick="window.closePersonalTerminal()" aria-label="退出终端">×</button></div></header>
+    <header class="hp-terminal-head"><button class="hp-terminal-back" id="hp-terminal-back" onclick="window.handleTerminalBack()" aria-label="退出或返回联系人">× <span>退出</span></button><div class="hp-terminal-brand"><small>WIZARDING NETWORK · PRIVATE LINE</small><h3>角色个人终端</h3></div><div class="hp-terminal-head-actions"><button onclick="window.openTerminalSettings()" aria-label="通讯设置">⚙</button><button onclick="window.closePersonalTerminal()" aria-label="退出终端">×</button></div></header>
     <section class="hp-terminal-directory" id="hp-terminal-directory"><div class="hp-terminal-directory-title"><div><small>YOUR CONNECTIONS</small><h2>消息</h2><p>已交换联系方式的角色会出现在这里。</p></div><span id="hp-terminal-contact-count">0 位联系人</span></div><div class="hp-terminal-search"><span>⌕</span><input id="hp-terminal-search" placeholder="搜索联系人…" oninput="window.renderPersonalTerminal()"></div><div id="hp-terminal-contact-list" class="hp-terminal-contact-list"></div><div class="hp-terminal-directory-note">好感度达到 200 后，即可向角色提出交换联系方式。</div></section>
     <section class="hp-terminal-conversation" id="hp-terminal-conversation" hidden><div id="hp-terminal-chat-head" class="hp-terminal-chat-head"></div><div id="hp-terminal-messages" class="hp-terminal-messages"></div><div class="hp-terminal-compose" id="hp-terminal-compose"><button class="hp-terminal-attach" type="button" onclick="window.terminalInsertEmoji('✦')" aria-label="插入符号">✦</button><textarea id="hp-terminal-input" rows="1" maxlength="4000" placeholder="发送消息…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();window.sendTerminalMessage();}"></textarea><button id="hp-terminal-send" onclick="window.sendTerminalMessage()" disabled>发送 ↗</button></div><div class="hp-terminal-compose-hint">ENTER 发送 · SHIFT + ENTER 换行</div></section>
     <div class="hp-terminal-settings" id="hp-terminal-settings" hidden><div class="hp-terminal-settings-card"><div class="hp-terminal-settings-title"><div><small>CONNECTION PREFERENCES</small><h3>终端 API 设置</h3></div><button onclick="window.closeTerminalSettings()">×</button></div><label class="hp-terminal-api-toggle"><input id="hp-terminal-use-global" type="checkbox" onchange="window.toggleTerminalApiFields()"> <span><b>使用大局 API</b><small>跟随游戏设置中的当前 API 配置</small></span></label><div id="hp-terminal-custom-api"><label>API 地址<input id="hp-terminal-api-url" type="url" placeholder="https://api.example.com/v1/chat/completions"></label><label>API Key<input id="hp-terminal-api-key" type="password" autocomplete="off" placeholder="单独的 API Key"></label><label>模型名称<input id="hp-terminal-api-model" placeholder="例如 gpt-4o-mini"></label><label>温度<input id="hp-terminal-api-temp" type="number" min="0" max="2" step="0.1" value="0.9"></label></div><p class="hp-terminal-api-note" id="hp-terminal-api-status"></p><div class="hp-terminal-settings-actions"><button onclick="window.closeTerminalSettings()">取消</button><button class="primary" onclick="window.saveTerminalApiSettings()">保存设置</button></div></div></div>
@@ -4336,6 +4340,11 @@ window.openPersonalTerminal=()=>{
   modal.classList.add('show');document.body.style.overflow='hidden';
   window.backTerminalToContacts();window.renderPersonalTerminal();
 };
+window.handleTerminalBack=()=>{
+  const chat=$('hp-terminal-conversation');
+  if(chat&&!chat.hidden){window.backTerminalToContacts();return;}
+  window.closePersonalTerminal();
+};
 window.closePersonalTerminal=()=>{
   const modal=$('modal-personal-terminal');if(modal)modal.classList.remove('show');
   document.body.style.overflow='';
@@ -4343,7 +4352,7 @@ window.closePersonalTerminal=()=>{
 };
 window.backTerminalToContacts=()=>{
   const dir=$('hp-terminal-directory'),chat=$('hp-terminal-conversation'),back=$('hp-terminal-back'),settings=$('hp-terminal-settings');
-  if(dir)dir.hidden=false;if(chat)chat.hidden=true;if(back)back.style.visibility='hidden';if(settings)settings.hidden=true;
+  if(dir)dir.hidden=false;if(chat)chat.hidden=true;if(back){back.style.visibility='visible';back.innerHTML='× <span>退出</span>';back.setAttribute('aria-label','退出终端');}if(settings)settings.hidden=true;
   const t=ensureTerminalState();t.active='';LS.set('hp_state',gameState);window.renderPersonalTerminal();
 };
 window.renderPersonalTerminal=()=>{
@@ -4368,7 +4377,7 @@ window.selectTerminalContact=name=>{
   }
   t.active=name;LS.set('hp_state',gameState);
   const dir=$('hp-terminal-directory'),chat=$('hp-terminal-conversation'),back=$('hp-terminal-back');
-  if(dir)dir.hidden=true;if(chat)chat.hidden=false;if(back)back.style.visibility='visible';
+  if(dir)dir.hidden=true;if(chat)chat.hidden=false;if(back){back.style.visibility='visible';back.innerHTML='‹ <span>联系人</span>';back.setAttribute('aria-label','返回联系人列表');}
   window.renderTerminalChat(name);
 };
 function renderTerminalChat(name){
@@ -4405,7 +4414,7 @@ window.toggleTerminalApiFields=()=>{
 };
 window.saveTerminalApiSettings=()=>{
   const t=ensureTerminalState(),use=!!(($('hp-terminal-use-global')||{}).checked);
-  t.api={useGlobal:use,url:(($('hp-terminal-api-url')||{}).value||'').trim(),key:(($('hp-terminal-api-key')||{}).value||'').trim(),model:(($('hp-terminal-api-model')||{}).value||'').trim(),temperature:Math.max(0,Math.min(2,Number(($('hp-terminal-api-temp')||{}).value)||.9))};
+  t.api={useGlobal:use,url:(($('hp-terminal-api-url')||{}).value||'').trim(),key:(($('hp-terminal-api-key')||{}).value||'').trim(),model:(($('hp-terminal-api-model')||{}).value||'').trim(),temperature:Math.max(0,Math.min(2,Number.isFinite(parseFloat(($('hp-terminal-api-temp')||{}).value))?parseFloat(($('hp-terminal-api-temp')||{}).value):.9))};
   LS.set('hp_state',gameState);window.closeTerminalSettings();
 };
 function getTerminalApiProfile(){
