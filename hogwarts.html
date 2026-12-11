@@ -5826,5 +5826,102 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
 })();
 </script>
 
+
+<style id="hp-license-gate-style">
+#hp-license-gate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 0%,rgba(128,104,65,.22),transparent 55%),rgba(12,13,16,.97);backdrop-filter:blur(16px);color:#e9e2d4;font-family:Georgia,"Noto Serif SC",serif}
+#hp-license-gate[hidden]{display:none!important}#hp-license-gate .lg-card{width:min(440px,100%);max-height:92vh;overflow:auto;border:1px solid rgba(195,164,111,.4);border-radius:18px;padding:28px;background:linear-gradient(145deg,rgba(42,39,34,.98),rgba(22,24,27,.99));box-shadow:0 25px 90px #000a}
+#hp-license-gate .lg-mark{text-align:center;color:#c8a96e;font-size:11px;letter-spacing:4px}#hp-license-gate h2{text-align:center;font-size:24px;font-weight:500;letter-spacing:2px;margin:12px 0 7px}#hp-license-gate .lg-sub{text-align:center;color:#b7ad9d;font-size:12px;line-height:1.8;margin-bottom:20px}
+#hp-license-gate .lg-tabs{display:flex;gap:8px;margin-bottom:16px}#hp-license-gate button,#hp-license-gate input{font:inherit}#hp-license-gate .lg-tabs button{flex:1;background:transparent;border:1px solid #66583e;color:#cbbd9f;border-radius:9px;padding:10px;cursor:pointer}#hp-license-gate .lg-tabs button.active{background:#8d7143;color:#fff;border-color:#b89a63}
+#hp-license-gate label{display:block;font-size:11px;color:#c9b993;margin:12px 0 6px}#hp-license-gate input{width:100%;box-sizing:border-box;background:#17191c;border:1px solid #5b5549;border-radius:9px;color:#f3eee4;padding:12px;outline:none}#hp-license-gate input:focus{border-color:#c6a66b}
+#hp-license-gate .lg-primary{width:100%;margin-top:16px;padding:12px;border:0;border-radius:9px;background:linear-gradient(110deg,#a88a56,#80623a);color:white;cursor:pointer;font-size:14px}#hp-license-gate .lg-secondary{width:100%;margin-top:9px;padding:10px;border:1px solid #5b5549;border-radius:9px;background:transparent;color:#c8bda9;cursor:pointer}
+#hp-license-gate .lg-status{min-height:22px;margin-top:12px;text-align:center;font-size:12px;color:#c9b993;line-height:1.6}#hp-license-gate .lg-status.error{color:#e5a09a}#hp-license-gate .lg-account{font-size:12px;text-align:center;color:#c5b99f;line-height:1.8}
+</style>
+<div id="hp-license-gate" hidden>
+ <section class="lg-card">
+  <div class="lg-mark">HOGWARTS · PRIVATE ACCESS</div>
+  <h2>霍格沃茨魔法世界</h2>
+  <p class="lg-sub">请登录你的游戏账号。永久买断授权将绑定账号，日后更换设备也可继续使用。</p>
+  <div id="hp-lg-auth">
+   <div class="lg-tabs"><button type="button" id="hp-lg-tab-login" class="active">登录</button><button type="button" id="hp-lg-tab-signup">注册</button></div>
+   <div id="hp-lg-name-wrap" hidden><label for="hp-lg-name">巫师称呼</label><input id="hp-lg-name" maxlength="80" placeholder="你的名字"></div>
+   <label for="hp-lg-email">邮箱</label><input id="hp-lg-email" type="email" autocomplete="email" placeholder="name@example.com">
+   <label for="hp-lg-password">密码</label><input id="hp-lg-password" type="password" autocomplete="current-password" minlength="8" placeholder="至少 8 位">
+   <button class="lg-primary" id="hp-lg-submit" type="button">登录并继续</button>
+  </div>
+  <div id="hp-lg-entitlement" hidden>
+   <div class="lg-account" id="hp-lg-account"></div>
+   <label for="hp-lg-code">永久买断卡密</label><input id="hp-lg-code" autocomplete="off" spellcheck="false" placeholder="XXXXXX-XXXXXX-XXXXXX-XXXXXX-XXXXXX-XXXXXX">
+   <button class="lg-primary" id="hp-lg-redeem" type="button">兑换永久授权</button>
+   <button class="lg-secondary" id="hp-lg-logout" type="button">退出账号</button>
+  </div>
+  <div class="lg-status" id="hp-lg-status" role="status" aria-live="polite"></div>
+ </section>
+</div>
+<script type="module" id="hp-license-client">
+import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
+(()=>{
+ const API='https://hogwarts-music-bridge.onrender.com';
+ const AUTH='https://ep-still-fog-bf5lm28u.neonauth.c-5.us-west-2.aws.neon.tech/neondb/auth';
+ const gate=document.getElementById('hp-license-gate');
+ const status=document.getElementById('hp-lg-status');
+ const authBox=document.getElementById('hp-lg-auth');
+ const entitlementBox=document.getElementById('hp-lg-entitlement');
+ const nameWrap=document.getElementById('hp-lg-name-wrap');
+ const loginTab=document.getElementById('hp-lg-tab-login');
+ const signupTab=document.getElementById('hp-lg-tab-signup');
+ const submit=document.getElementById('hp-lg-submit');
+ let mode='login',auth=null,user=null,busy=false;
+ const say=(message,error=false)=>{status.textContent=message;status.classList.toggle('error',error)};
+ const setMode=(next)=>{mode=next;loginTab.classList.toggle('active',mode==='login');signupTab.classList.toggle('active',mode==='signup');nameWrap.hidden=mode!=='signup';submit.textContent=mode==='login'?'登录并继续':'创建账号';document.getElementById('hp-lg-password').autocomplete=mode==='login'?'current-password':'new-password';say('');};
+ loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
+ async function token(){
+  const result=await auth.getSession();
+  const session=result&&result.data&&result.data.session;
+  return session&&session.token?session.token:null;
+ }
+ async function api(path,options={}){
+  const jwt=await token();if(!jwt)throw new Error('登录状态已失效，请重新登录。');
+  const response=await fetch(API+path,{...options,headers:{'Content-Type':'application/json','Authorization':'Bearer '+jwt,...(options.headers||{})}});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.error||'授权服务暂时不可用。');
+  return data;
+ }
+ async function refresh(){
+  try{
+   const result=await auth.getSession();user=result&&result.data&&result.data.user;
+   if(!user){authBox.hidden=false;entitlementBox.hidden=true;gate.hidden=false;return;}
+   const state=await api('/api/license/status');
+   if(state.entitled){gate.hidden=true;window.dispatchEvent(new CustomEvent('hp-license-authorized',{detail:state.entitlement}));return;}
+   authBox.hidden=true;entitlementBox.hidden=false;gate.hidden=false;
+   document.getElementById('hp-lg-account').textContent=(user.name||user.email)+' · 账号已登录，请输入买断卡密';
+   say('此账号尚未绑定永久授权。');
+  }catch(error){authBox.hidden=false;entitlementBox.hidden=true;gate.hidden=false;say(error.message,true);}
+ }
+ submit.addEventListener('click',async()=>{
+  if(busy)return;busy=true;submit.disabled=true;say(mode==='login'?'正在登录…':'正在创建账号…');
+  try{
+   const email=document.getElementById('hp-lg-email').value.trim();
+   const password=document.getElementById('hp-lg-password').value;
+   if(!email||password.length<8)throw new Error('请输入有效邮箱，密码至少 8 位。');
+   if(mode==='signup')await auth.signUp.email({name:document.getElementById('hp-lg-name').value.trim()||email.split('@')[0],email,password});
+   else await auth.signIn.email({email,password,rememberMe:true});
+   await refresh();
+  }catch(error){say(error.message||'登录失败，请稍后重试。',true);}
+  finally{busy=false;submit.disabled=false;}
+ });
+ document.getElementById('hp-lg-redeem').addEventListener('click',async()=>{
+  const button=document.getElementById('hp-lg-redeem');if(busy)return;busy=true;button.disabled=true;say('正在核验卡密…');
+  try{const code=document.getElementById('hp-lg-code').value.trim();const result=await api('/api/license/redeem',{method:'POST',body:JSON.stringify({code})});say(result.message||'兑换成功。');await refresh();}
+  catch(error){say(error.message,true);}
+  finally{busy=false;button.disabled=false;}
+ });
+ document.getElementById('hp-lg-logout').addEventListener('click',async()=>{try{await auth.signOut();}catch(_){}user=null;setMode('login');authBox.hidden=false;entitlementBox.hidden=true;say('已退出账号。');});
+ gate.hidden=false;
+ try{auth=createAuthClient(AUTH,{fetchOptions:{credentials:'include'}});refresh();}
+ catch(error){say('认证组件载入失败，请刷新页面。',true);}
+ window.hpLicenseRefresh=refresh;
+})();
+</script>
+
 </body>
 </html>
