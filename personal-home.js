@@ -108,7 +108,7 @@
     if(activeTab==='pet')body=renderPet(h);
     if(activeTab==='kitchen')body=renderKitchen(h);
     if(activeTab==='market')body=renderMarket(box);
-    const ownedHomes=h.houses.map(x=>{const q=LOCATIONS.find(z=>z.id===x.locationId);return q?'<button class="ph-quiet" style="'+(x.id===h.activeHouseId?'border-color:var(--accent-orange);font-weight:700;':'')+'" onclick="window.switchPersonalHome(\\''+x.id+'\\')">'+esc(q.name)+(x.id===h.activeHouseId?' · 当前':'')+'</button>':'';}).join('');
+    const ownedHomes=h.houses.map(x=>{const q=LOCATIONS.find(z=>z.id===x.locationId);return q?'<button class="ph-quiet" style="'+(x.id===h.activeHouseId?'border-color:var(--accent-orange);font-weight:700;':'')+'" onclick="window.switchPersonalHome(\''+x.id+'\')">'+esc(q.name)+(x.id===h.activeHouseId?' · 当前':'')+'</button>':'';}).join('');
     box.innerHTML='<section class="ph-house-hero"><div class="ph-house-image" style="background-image:linear-gradient(90deg,rgba(26,34,27,.86),rgba(26,34,27,.18)),url(\''+p.image+'\')"><span class="ph-eyebrow">YOUR PRIVATE RESIDENCE</span><h2>'+esc(p.name)+'</h2><p>⌖ '+esc(h.address||p.address)+'</p></div><div class="ph-house-meta"><span>⌂ '+esc(p.size)+'</span><span>▦ '+esc(p.rooms)+'</span><span>🪙 '+goldText()+'</span></div></section><div class="ph-owned-homes"><b>名下房产</b>'+ownedHomes+'</div><nav class="ph-tabs">'+tabHtml+'</nav><div class="ph-tab-content">'+body+'</div>';
   }
   window.personalHomeTab=function(tab){activeTab=tab;window.renderPersonalHome();};
@@ -137,11 +137,11 @@
     const eligible=eligiblePartners();
     const partnerAffinity=Number((gameState.relations||{})[h.partner])||0;
     const partner= h.partner
-      ? '<div class="ph-family-card"><span class="ph-family-icon">💍</span><div><b>'+esc(h.partner)+'</b><small>伴侣 · 好感 '+partnerAffinity+'/1000</small></div><button class="ph-quiet" onclick="window.homePartnerAction(\\'陪伴\\')">一起度过一会儿</button><button class="ph-quiet" onclick="window.homePartnerAction(\\'准备一顿惊喜晚餐\\')">准备惊喜</button></div>'
+      ? '<div class="ph-family-card"><span class="ph-family-icon">💍</span><div><b>'+esc(h.partner)+'</b><small>伴侣 · 好感 '+partnerAffinity+'/1000</small></div><button class="ph-quiet" onclick="window.homePartnerAction(\'陪伴\')">一起度过一会儿</button><button class="ph-quiet" onclick="window.homePartnerAction(\'准备一顿惊喜晚餐\')">准备惊喜</button></div>'
       : '<div class="ph-empty">尚未选择伴侣。只有剧情关系中对玩家好感达到 800 的 NPC 才会出现在选择名单里。</div>';
     const partnerPicker= !h.partner ? '<div class="ph-inline-form"><select id="ph-partner-select"><option value="">选择符合条件的角色</option>'+eligible.map(n=>'<option value="'+esc(n)+'">'+esc(n)+' · '+Number((gameState.relations||{})[n])+'/1000</option>').join('')+'</select><button onclick="window.selectHomePartner()">确认伴侣</button></div>' : '';
     const canWelcomeChild=!!h.partner&&partnerAffinity>=1000;
-    const kids=h.children.length?h.children.map((name,i)=>'<div class="ph-family-card"><span class="ph-family-icon">🧸</span><div><b>'+esc(name)+'</b><small>家庭成员 · 孩子</small></div><button class="ph-quiet" onclick="window.homeChildAction('+i+',\\'陪孩子玩耍\\')">一起玩</button><button class="ph-quiet" onclick="window.homeChildAction('+i+',\\'陪孩子读睡前故事\\')">睡前故事</button></div>').join(''):'<div class="ph-empty">目前还没有孩子。伴侣好感达到 1000 后，才可以在这里迎接孩子。</div>';
+    const kids=h.children.length?h.children.map((name,i)=>'<div class="ph-family-card"><span class="ph-family-icon">🧸</span><div><b>'+esc(name)+'</b><small>家庭成员 · 孩子</small></div><button class="ph-quiet" onclick="window.homeChildAction('+i+',\'陪孩子玩耍\')">一起玩</button><button class="ph-quiet" onclick="window.homeChildAction('+i+',\'陪孩子读睡前故事\')">睡前故事</button></div>').join(''):'<div class="ph-empty">目前还没有孩子。伴侣好感达到 1000 后，才可以在这里迎接孩子。</div>';
     const childAction=canWelcomeChild?'<div class="ph-inline-form"><input id="ph-child-name" maxlength="32" placeholder="为孩子取一个名字"><button onclick="window.addHomeChild()">迎接孩子</button></div>':'<p class="ph-family-note">'+(h.partner?'伴侣当前好感 '+partnerAffinity+'/1000；达到 1000 后才会开放生育/迎接孩子。':'先选择一位好感达到 800 的伴侣。')+'</p>';
     return '<div class="ph-content-heading"><div><h3>伴侣与家庭</h3><small>LOVE · FAMILY · EVERYDAY</small></div></div><section class="ph-family-section"><h4>♡ 伴侣 · 好感门槛 800</h4>'+partner+partnerPicker+'</section><section class="ph-family-section"><h4>✧ 孩子 · 伴侣好感门槛 1000</h4>'+kids+childAction+'</section><p class="ph-family-note">伴侣名单直接读取 NPC 档案与实时好感。登记伴侣不会改写好感数值；孩子仅能在达到门槛后迎接，并记录在当前家庭存档。</p>';
   }
