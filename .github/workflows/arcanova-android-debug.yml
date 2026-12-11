@@ -53,7 +53,11 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: |\n            platform-tools\n            platforms;android-37\n            build-tools;37.0.0\n
+          packages: |
+            platform-tools
+            platforms;android-37
+            build-tools;37.0.0
+
       - name: Build debug APK
         working-directory: android-app/android
         run: ./gradlew assembleDebug --no-daemon
