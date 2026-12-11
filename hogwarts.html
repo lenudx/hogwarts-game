@@ -1947,6 +1947,7 @@ html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight
   </section>
 </div>
 
+<script src="./conversation-archive.js?v=1"></script>
 <script>
 // ==================== 全局工具 ====================
 const $ = id => document.getElementById(id);
@@ -1997,6 +1998,9 @@ let gameState = LS.get('hp_state', JSON.parse(JSON.stringify(DEFAULT_STATE)));
 let history = LS.get('hp_history', []);
 let displayHistory = LS.get('hp_display', []);
 let busy = false;
+let arcanovaArchiveMode = 'localstorage';
+function getArcanovaArchiveOwner(){const c=(gameState&&gameState.charCard)||{};return encodeURIComponent((c.name||gameState.name||'wizard')+'|'+(c.timeline||'child'));}
+window.persistDisplayHistory=function(){try{if(window.ArcanovaArchive&&arcanovaArchiveMode==='indexeddb'){window.ArcanovaArchive.save(getArcanovaArchiveOwner(),displayHistory).catch(function(e){console.warn('[Arcanova Archive] 写入失败，保留本地存储副本：',e);LS.set('hp_display',displayHistory);});}else{LS.set('hp_display',displayHistory);}}catch(e){console.warn('[Arcanova Archive] 保存失败：',e);}};
 
 let playlist = LS.get('hp_playlist', []);
 let currentTrackIndex = -1;
@@ -2479,7 +2483,7 @@ window.pushDisplay = (role, text) => {
     $('story').appendChild(el);
     $('story').scrollTop = $('story').scrollHeight;
   }
-  LS.set('hp_display', displayHistory);
+  window.persistDisplayHistory();
 };
 window.renderStory = () => {
   const box = $('story');
@@ -2847,7 +2851,7 @@ window.applyNpcProfilesFromAI(data, c);
       window.renderStatus();
     }
 
-    LS.set('hp_display', displayHistory);
+    window.persistDisplayHistory();
     window.renderStory();
     
   } catch(err) {
@@ -4849,59 +4853,76 @@ window.renderSaveList = () => {
   }).join('');
 };
 
-window.createSave = () => {
+window.createSave = async () => {
   const c = gameState.charCard || {};
   const tl = (typeof TIMELINES !== 'undefined') ? (TIMELINES.find(t=>t.id===c.timeline) || {name:'未定'}) : {name:'未定'};
   const def = `${c.name || '未命名'} · ${tl.name} · ${gameState.time || ''}`;
   const name = prompt('存档名称：', def);
   if(name === null) return;
-  
-  const saves = getSaves(); // 👈 这里只保留一句！
+  const id = 'save_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+  let archiveId = null, inlineHistory = null;
+  if(window.ArcanovaArchive && arcanovaArchiveMode==='indexeddb'){
+    try{await window.ArcanovaArchive.saveSnapshot(id,displayHistory);archiveId=id;}
+    catch(e){console.warn('[Arcanova Archive] 存档归档失败：',e);alert('完整聊天归档失败，本次存档未创建。请先导出聊天或刷新重试。');return;}
+  }else{
+    inlineHistory=JSON.parse(JSON.stringify(displayHistory.slice(-100)));
+  }
+  const saves = getSaves();
   saves.push({
-    id: 'save_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    id:id,
     name: name.trim() || def,
     subtitle: `${tl.name} · ${gameState.time || ''} · ${gameState.scene || ''}`,
     ts: Date.now(),
     data: {
       gameState: JSON.parse(JSON.stringify(gameState)),
       history: JSON.parse(JSON.stringify(history)),
-      // ★ 只存最近100条显示记录，防止手机内存溢出卡死
-      displayHistory: JSON.parse(JSON.stringify(displayHistory.slice(-100)))
+      displayHistoryArchiveId: archiveId,
+      ...(inlineHistory ? {displayHistory:inlineHistory} : {})
     }
   });
-  setSaves(saves); 
-  window.renderSaveList(); 
-  alert('已存档。');
-}; // 👈 确保这里闭合了函数！
+  setSaves(saves);
+  window.renderSaveList();
+  alert(archiveId ? '已存档，完整聊天记录已单独归档。' : '已存档（当前浏览器不支持 IndexedDB，聊天记录按旧版保留最近100条）。');
+};
 
-window.loadSave = (id) => {
+window.loadSave = async (id) => {
   if(!confirm('读取此存档？当前未保存的进度会丢失。')) return;
   const s = getSaves().find(x=>x.id===id);
   if(!s){ alert('存档不存在。'); return; }
   const d = s.data || {};
+  let restoredDisplay = Array.isArray(d.displayHistory) ? d.displayHistory : [];
+  if(d.displayHistoryArchiveId && window.ArcanovaArchive){
+    try{const archived=await window.ArcanovaArchive.loadSnapshot(d.displayHistoryArchiveId);if(!Array.isArray(archived))throw new Error('存档聊天档案不存在');restoredDisplay=archived;}
+    catch(e){alert('聊天档案读取失败，未切换当前进度：'+(e.message||e));return;}
+  }
   if(d.gameState) gameState = d.gameState;
   if(Array.isArray(d.history)) history = d.history;
-  if(Array.isArray(d.displayHistory)) displayHistory = d.displayHistory;
+  displayHistory = restoredDisplay;
   LS.set('hp_state', gameState);
   LS.set('hp_history', history);
-  LS.set('hp_display', displayHistory);
+  window.persistDisplayHistory();
   window.closeModal('modal-settings');
   window.renderStatus();
   window.renderStory();
   alert('已读取：' + s.name);
 };
 
-window.exportSave = (id) => {
+window.exportSave = async (id) => {
   const s = getSaves().find(x=>x.id===id);
   if(!s) return;
-  const data = { type:'hogwarts-save', version:1, name:s.name, subtitle:s.subtitle, ts:s.ts, data:s.data };
+  const dataCopy = JSON.parse(JSON.stringify(s.data||{}));
+  if(dataCopy.displayHistoryArchiveId && window.ArcanovaArchive){
+    try{const entries=await window.ArcanovaArchive.loadSnapshot(dataCopy.displayHistoryArchiveId);if(!Array.isArray(entries))throw new Error('聊天档案不存在');dataCopy.displayHistory=entries;delete dataCopy.displayHistoryArchiveId;}
+    catch(e){alert('导出失败：完整聊天档案无法读取。'+(e.message||e));return;}
+  }
+  const data = { type:'hogwarts-save', version:1, name:s.name, subtitle:s.subtitle, ts:s.ts, data:dataCopy };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = 'hogwarts-save-' + s.name.replace(/[\\/:*?"<>|]/g,'_') + '.json';
   a.click();
-  URL.revokeObjectURL(url);
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 
 window.importSaveFile = (e) => {
@@ -4940,7 +4961,7 @@ window.renameSave = (id) => {
 window.deleteSave = (id) => {
   const saves=getSaves(); const item=saves.find(x=>x.id===id); if(!item)return;
   if(!confirm('确定删除「'+item.name+'」？删除后无法恢复，请先导出备份。'))return;
-  setSaves(saves.filter(x=>x.id!==id)); window.renderSaveList();
+  setSaves(saves.filter(x=>x.id!==id)); if(item.data&&item.data.displayHistoryArchiveId&&window.ArcanovaArchive)window.ArcanovaArchive.removeSnapshot(item.data.displayHistoryArchiveId).catch(console.warn); window.renderSaveList();
 };
 
 // ==================== 美化重置 ====================
@@ -5699,8 +5720,9 @@ window.resetGame = () => {
   window.openCreateModal();
 };
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
   try {
+    if(window.ArcanovaArchive){const restored=await window.ArcanovaArchive.init(getArcanovaArchiveOwner(),displayHistory);displayHistory=restored.entries;arcanovaArchiveMode=restored.mode;if(restored.mode==='localstorage')console.warn('[Arcanova Archive] 当前使用兼容存储：',restored.error||'');}
     window.renderStatus(); window.renderStory();
     window.applyBeautifyTheme(beautifySettings.theme||'sage');
     document.documentElement.style.setProperty('--app-brightness', beautifySettings.brightness + '%');
