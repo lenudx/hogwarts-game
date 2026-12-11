@@ -402,12 +402,24 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .msg-resend-btn:active{transform:scale(.97);background:rgba(111,132,102,.18)}
 .msg.user .msg-resend-btn{display:inline-flex}
 #msg-menu-overlay #menu-btn-resend{border-color:rgba(111,132,102,.3);color:#5c7054;background:rgba(111,132,102,.09)}
-.msg-inline-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px;margin:9px 0 0 auto;width:100%;clear:both}
-.msg-inline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:3px 7px;border:1px solid rgba(125,139,122,.22);border-radius:7px;background:rgba(255,255,255,.58);color:#778273;font-size:10px;line-height:1.2;white-space:nowrap;box-shadow:none}
+/* Message actions sit OUTSIDE the speech bubble */
+.msg-item{display:flex;flex-direction:column;width:100%;margin:0 0 14px;min-width:0}
+.msg-item.user{align-items:flex-end}
+.msg-item.assistant{align-items:flex-start}
+.msg-item.system{align-items:center}
+.msg-item>.msg{margin:0;max-width:92%;width:fit-content}
+.msg-item.user>.msg{margin-left:0}
+.msg-item.assistant>.msg{margin-right:0}
+.msg-item.system>.msg{margin:0 auto}
+.msg-inline-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px;margin:5px 0 0;max-width:92%;width:fit-content;clear:both}
+.msg-item.user .msg-inline-actions{align-self:flex-end}
+.msg-item.assistant .msg-inline-actions{align-self:flex-start;justify-content:flex-start}
+.msg-inline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:3px 7px;border:1px solid rgba(125,139,122,.22);border-radius:7px;background:rgba(255,255,255,.72);color:#778273;font-size:10px;line-height:1.2;white-space:nowrap;box-shadow:none}
 .msg-inline-btn:active{transform:scale(.96)}
 .msg-inline-btn.msg-action-primary{color:#61795e;background:rgba(126,151,119,.10);border-color:rgba(111,132,102,.28)}
 .msg-inline-btn.msg-action-delete{color:#b87972;border-color:rgba(190,125,117,.22);background:rgba(190,125,117,.06)}
-@media(max-width:480px){.msg-inline-actions{gap:3px;margin-top:7px}.msg-inline-btn{font-size:9px;padding:3px 6px;min-height:24px}}
+.msg-item.system .msg-inline-actions{display:none}
+@media(max-width:480px){.msg-inline-actions{gap:3px;margin-top:5px;max-width:96%}.msg-inline-btn{font-size:9px;padding:3px 6px;min-height:24px}.msg-item>.msg{max-width:96%}}
 </style>
 
 <!-- INS-INSPIRED HOGWARTS UI REFRESH: visual layer only; gameplay logic untouched -->
@@ -2007,32 +2019,40 @@ window.renderStatus = () => {
 };
 
 function makeMsgEl(role, text) {
-  const d = document.createElement('div');
-  d.className = 'msg ' + role;
+  const item = document.createElement('div');
+  item.className = 'msg-item ' + role;
+  const bubble = document.createElement('div');
+  bubble.className = 'msg ' + role;
   const content = document.createElement('span');
   content.className = 'msg-content';
   content.textContent = text;
-  d.appendChild(content);
-  const actions = document.createElement('div');
-  actions.className = 'msg-inline-actions';
-  const addAction = (label, action, extraClass='') => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'msg-inline-btn ' + extraClass;
-    btn.textContent = label;
-    btn.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation();
-      window.handleInlineMessageAction(Number(d.dataset.idx), action);
-    });
-    actions.appendChild(btn);
-  };
-  addAction('↻ 重说', role === 'user' ? 'resend' : 'regen', 'msg-action-primary');
-  addAction('‹ 上一条', 'previous');
-  addAction('下一条 ›', 'next');
-  if (role === 'user') addAction('✎ 修改', 'edit');
-  addAction('删除', 'delete', 'msg-action-delete');
-  d.appendChild(actions);
-  return d;
+  bubble.appendChild(content);
+  item.appendChild(bubble);
+  item.bubble = bubble;
+
+  // 系统通知只是剧情提示，不提供重说、编辑或删除操作。
+  if (role === 'user' || role === 'assistant') {
+    const actions = document.createElement('div');
+    actions.className = 'msg-inline-actions';
+    const addAction = (label, action, extraClass='') => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'msg-inline-btn ' + extraClass;
+      btn.textContent = label;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        window.handleInlineMessageAction(Number(item.dataset.idx), action);
+      });
+      actions.appendChild(btn);
+    };
+    addAction('↻ 重说', role === 'user' ? 'resend' : 'regen', 'msg-action-primary');
+    addAction('‹ 上一条', 'previous');
+    addAction('下一条 ›', 'next');
+    if (role === 'user') addAction('✎ 修改', 'edit');
+    addAction('删除', 'delete', 'msg-action-delete');
+    item.appendChild(actions);
+  }
+  return item;
 }
 
 function getMsgText(m) {
@@ -2058,8 +2078,8 @@ window.pushDisplay = (role, text) => {
   const el = makeMsgEl(role, text);
   const idx = displayHistory.length - 1;
   el.dataset.idx = idx;
-  // ★ 核心修复：移除判断，不管是谁的消息都绑定长按手势
-attachMsgGestures(el, idx);
+  el.bubble.dataset.idx = idx;
+  attachMsgGestures(el.bubble, idx);
   $('story').appendChild(el);
   $('story').scrollTop = $('story').scrollHeight;
   LS.set('hp_display', displayHistory);
@@ -2077,16 +2097,16 @@ window.renderStory = () => {
     const text = getMsgText(m);
     const el = makeMsgEl(m.role, text);
     el.dataset.idx = i;
+    el.bubble.dataset.idx = i;
 
     const verCount = m.versions.length;
     if (verCount > 1) {
       const badge = document.createElement('span');
       badge.className = 'msg-ver-badge';
       badge.textContent = (m.activeVersion + 1) + ' / ' + verCount;
-      el.appendChild(badge);
+      el.bubble.appendChild(badge);
     }
-// ★ 核心修复：移到外面，不管是AI还是玩家，都绑定手势
-attachMsgGestures(el, i);
+    attachMsgGestures(el.bubble, i);
     box.appendChild(el);
   });
   requestAnimationFrame(() => box.scrollTop = box.scrollHeight);
