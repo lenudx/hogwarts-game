@@ -2468,14 +2468,17 @@ window.pushDisplay = (role, text) => {
   if (role === 'system' && !shouldShowSystemNotice(text)) return;
   const entry = { role, versions: [text], activeVersion: 0, t: Date.now() };
   displayHistory.push(entry);
-  if (displayHistory.length > 200) displayHistory = displayHistory.slice(-200);
   const el = makeMsgEl(role, text);
   const idx = displayHistory.length - 1;
   el.dataset.idx = idx;
   el.bubble.dataset.idx = idx;
   attachMsgGestures(el.bubble, idx);
-  $('story').appendChild(el);
-  $('story').scrollTop = $('story').scrollHeight;
+  if (displayHistory.length > (window.__arcanovaVisibleFloors || 40)) {
+    window.renderStory();
+  } else {
+    $('story').appendChild(el);
+    $('story').scrollTop = $('story').scrollHeight;
+  }
   LS.set('hp_display', displayHistory);
 };
 window.renderStory = () => {
@@ -2486,8 +2489,37 @@ window.renderStory = () => {
     return;
   }
 
-  displayHistory.forEach((m, i) => {
-    if (m.role === 'system' && !shouldShowSystemNotice(getMsgText(m))) return;
+  const visible = Math.max(20, Number(window.__arcanovaVisibleFloors) || 40);
+  const start = Math.max(0, displayHistory.length - visible);
+  const toolbar = document.createElement('div');
+  toolbar.style.cssText = 'position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;margin:0 0 8px;background:rgba(245,242,234,.94);border:1px solid rgba(145,125,91,.22);border-radius:10px;font-size:11px;color:#756b5b;backdrop-filter:blur(8px)';
+  const floorInfo = document.createElement('span');
+  floorInfo.textContent = '显示最近 ' + (displayHistory.length - start) + ' / ' + displayHistory.length + ' 条';
+  const settingsBtn = document.createElement('button');
+  settingsBtn.type = 'button';
+  settingsBtn.textContent = '楼层设置';
+  settingsBtn.style.cssText = 'border:1px solid #b9a783;background:#fffaf0;color:#69583d;border-radius:8px;padding:5px 9px;font-size:11px';
+  settingsBtn.onclick = () => window.configureArcanovaFloors();
+  toolbar.append(floorInfo, settingsBtn);
+  box.appendChild(toolbar);
+
+  if (start > 0) {
+    const older = document.createElement('button');
+    older.type = 'button';
+    older.textContent = '↑ 加载更早的 ' + Math.min(40, start) + ' 条楼层（不会删除）';
+    older.style.cssText = 'display:block;width:100%;margin:4px 0 12px;padding:10px;border:1px dashed #b9a783;border-radius:9px;background:rgba(255,250,240,.8);color:#756348;font-size:12px';
+    older.onclick = () => {
+      const oldHeight = box.scrollHeight;
+      window.__arcanovaVisibleFloors = visible + 40;
+      window.renderStory();
+      requestAnimationFrame(() => { box.scrollTop = Math.max(0, box.scrollHeight - oldHeight); });
+    };
+    box.appendChild(older);
+  }
+
+  for (let i = start; i < displayHistory.length; i++) {
+    const m = displayHistory[i];
+    if (m.role === 'system' && !shouldShowSystemNotice(getMsgText(m))) continue;
     ensureVersions(m);
     const text = getMsgText(m);
     const el = makeMsgEl(m.role, text);
@@ -2503,7 +2535,7 @@ window.renderStory = () => {
     }
     attachMsgGestures(el.bubble, i);
     box.appendChild(el);
-  });
+  }
   requestAnimationFrame(() => box.scrollTop = box.scrollHeight);
 };
 window.showLoading = () => {
@@ -3776,6 +3808,22 @@ window.importPreset = (event) => {
 };
 
 // ==================== 提示词构建与发送 ====================
+// 楼层上下文只控制发给 AI 的消息数量；本地剧情记录不因裁剪而删除。
+function getArcanovaContextLimit() {
+  try {
+    const n = Number(localStorage.getItem('hp_arcanova_context_limit') || 10);
+    return [6, 10, 14, 20, 30].includes(n) ? n : 10;
+  } catch(e) { return 10; }
+}
+window.configureArcanovaFloors = () => {
+  const current = getArcanovaContextLimit();
+  const answer = prompt('设置 AI 每轮读取的最近消息条数（包含玩家与 AI 消息）。\n可选：6、10、14、20、30。\n旧楼层仍保留在历史记录中，不会因本设置删除。', String(current));
+  if (answer === null) return;
+  const n = Number(String(answer).trim());
+  if (![6, 10, 14, 20, 30].includes(n)) { alert('请输入 6、10、14、20 或 30。'); return; }
+  try { localStorage.setItem('hp_arcanova_context_limit', String(n)); } catch(e) {}
+  alert('已设置：AI 每轮读取最近 ' + n + ' 条消息。');
+};
 function recentContext(extra='') { return displayHistory.slice(-8).map(m => getMsgText(m)).join('\n') + '\n' + (extra||''); }
 function matchWorldbook(text) {
   const wb = worldbooks.find(w => w.id === activeWorldbookId); if (!wb) return '（未启用世界书）';
@@ -4068,7 +4116,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
   // 标记为自动刷新，在AI回复后触发
   window._autoRefreshForum = true;
 }
-  const messages = [{ role: 'system', content: buildSystemPrompt(text) }, ...history.slice(-10)];
+  const messages = [{ role: 'system', content: buildSystemPrompt(text) }, ...history.slice(-getArcanovaContextLimit())];
   window.showLoading();
 
   try {
@@ -4102,7 +4150,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
       if (!raw) throw new Error('接口返回格式异常');
     }
 
-    window.hideLoading(); history.push({ role: 'assistant', content: raw }); LS.set('hp_history', history);
+    window.hideLoading(); history.push({ role: 'assistant', content: raw }); if (history.length > 60) history = history.slice(-60); LS.set('hp_history', history);
     let s = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
     const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
     let data; try { data = JSON.parse(s); } catch(e) { data = { narration: raw, state_changes: {},  }; }
