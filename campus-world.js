@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var MAX=40;
-function state(){return window.gameState||{}}
+function state(){try{return window.gameState||gameState}catch(e){return window.gameState||{}}}
 function save(){try{localStorage.setItem('hp_state',JSON.stringify(state()))}catch(e){}}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function events(){var s=state();if(!Array.isArray(s.campusEvents))s.campusEvents=[];return s.campusEvents}
