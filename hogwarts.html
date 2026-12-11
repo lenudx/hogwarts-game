@@ -352,6 +352,50 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .cc-timeline { font-size: 11px; color: var(--text-dim); text-align: center; padding: 8px; background: var(--bg-light); border-radius: 8px; margin-bottom: 12px; line-height: 1.6; }
 .cc-timeline .cur { color: var(--accent-orange); font-weight: 600; }
 .wg-career-edit{width:100%;margin-top:12px;padding:10px;border:1px solid var(--border-dim);border-radius:10px;background:var(--hp-input);color:var(--hp-accent);font-size:11px;font-weight:650}
+
+/* === HOGWARTS PHOTO EDITORIAL LAYER · all module covers === */
+#modal-character-index .modal-head,
+#modal-prophet .modal-head,
+#modal-daily .modal-head,
+#modal-create .modal-head,
+#modal-forum-compose .modal-head,
+#modal-npc .modal-head,
+#modal-settings>.modal-box>.modal-head{
+  position:relative!important;isolation:isolate;overflow:hidden;min-height:116px;
+  padding:20px 22px!important;border:0!important;border-radius:18px 18px 0 0!important;
+  color:#fff!important;background-size:cover!important;background-position:center 48%!important;
+  box-shadow:inset 0 -1px rgba(255,255,255,.16);
+}
+#modal-character-index .modal-head{background-image:linear-gradient(90deg,rgba(24,35,28,.86),rgba(24,35,28,.22)),url("https://images.unsplash.com/photo-1779597260276-a44af3316860?auto=format&fit=crop&w=1400&q=85")!important}
+#modal-prophet .modal-head{background-image:linear-gradient(90deg,rgba(25,31,28,.88),rgba(25,31,28,.28)),url("https://images.unsplash.com/photo-1530608031805-8e170c1b793a?auto=format&fit=crop&w=1400&q=85")!important}
+#modal-daily .modal-head{background-image:linear-gradient(90deg,rgba(24,35,28,.82),rgba(24,35,28,.2)),url("https://images.unsplash.com/photo-1706147602723-6cbe74cececc?auto=format&fit=crop&w=1400&q=85")!important}
+#modal-create .modal-head{background-image:linear-gradient(90deg,rgba(24,35,28,.86),rgba(24,35,28,.24)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Duke_Humfrey%27s_Library_Interior_6%2C_Bodleian_Library%2C_Oxford%2C_UK_-_Diliff.jpg")!important}
+#modal-forum-compose .modal-head{background-image:linear-gradient(90deg,rgba(24,35,28,.86),rgba(24,35,28,.24)),url("https://images.unsplash.com/photo-1775344553933-ad328a8a0076?auto=format&fit=crop&w=1400&q=85")!important}
+#modal-npc .modal-head{background-image:linear-gradient(90deg,rgba(24,35,28,.86),rgba(24,35,28,.22)),url("https://images.unsplash.com/photo-1706147602723-6cbe74cececc?auto=format&fit=crop&w=1400&q=85")!important}
+#modal-settings>.modal-box>.modal-head{background-image:linear-gradient(90deg,rgba(24,35,28,.88),rgba(24,35,28,.22)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg")!important}
+#modal-character-index .modal-head h3,#modal-prophet .modal-head h3,#modal-daily .modal-head h3,
+#modal-create .modal-head h3,#modal-forum-compose .modal-head h3,#modal-npc .modal-head h3,
+#modal-settings>.modal-box>.modal-head h3,
+#modal-character-index .modal-head small,#modal-prophet .modal-head small,
+#modal-daily .modal-head span{position:relative;z-index:1;color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+#modal-character-index .modal-head button,#modal-prophet .modal-head button,#modal-daily .modal-head button,
+#modal-create .modal-head button,#modal-forum-compose .modal-head button,#modal-npc .modal-head button,
+#modal-settings>.modal-box>.modal-head button{
+  position:relative;z-index:2;color:#fff!important;background:rgba(255,255,255,.16)!important;
+  border:1px solid rgba(255,255,255,.34)!important;backdrop-filter:blur(8px);
+}
+#modal-character-index .modal-body,#modal-prophet .modal-body,#modal-daily .modal-body,
+#modal-create .modal-body,#modal-forum-compose .modal-body,#modal-npc .modal-body{
+  background-image:linear-gradient(180deg,rgba(248,248,242,.35),transparent 170px);
+}
+#modal-character-index .modal-box,#modal-prophet .modal-box,#modal-daily .modal-box,
+#modal-create .modal-box,#modal-forum-compose .modal-box,#modal-npc .modal-box,
+#modal-settings>.modal-box{overflow:hidden;border-radius:18px!important}
+@media(max-width:600px){
+ #modal-character-index .modal-head,#modal-prophet .modal-head,#modal-daily .modal-head,
+ #modal-create .modal-head,#modal-forum-compose .modal-head,#modal-npc .modal-head,
+ #modal-settings>.modal-box>.modal-head{min-height:96px;padding:15px!important}
+}
 </style>
 
 <!-- INS-INSPIRED HOGWARTS UI REFRESH: visual layer only; gameplay logic untouched -->
