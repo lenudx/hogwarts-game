@@ -2712,7 +2712,7 @@ window.menuEdit = () => {
   if (!newText.trim()) { alert('内容不能为空'); return; }
   m.versions.push(newText.trim());
   m.activeVersion = m.versions.length - 1;
-  LS.set('hp_display', displayHistory);
+  window.persistDisplayHistory();
   window.renderStory();
   window.hideMesMenu();
 };
@@ -2868,7 +2868,7 @@ window.changeMsgVersion = (idx, dir) => {
   const newVer = (m.activeVersion || 0) + dir;
   if (newVer < 0 || newVer >= m.versions.length) return;
   m.activeVersion = newVer;
-  LS.set('hp_display', displayHistory);
+  window.persistDisplayHistory();
   window.renderStory();
 };
 window.swipeMsg = (idx, dir) => window.changeMsgVersion(idx, dir);
@@ -5711,7 +5711,7 @@ window.resetGame = () => {
   history = []; displayHistory = [];
   LS.set('hp_state', gameState);
   LS.set('hp_history', history);
-  LS.set('hp_display', displayHistory);
+  window.persistDisplayHistory();
   
   window.closeModal('modal-settings');
   window.renderStatus(); 
