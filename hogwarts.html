@@ -3958,6 +3958,7 @@ function renderWizardGrowthPanel(){
  return '<div class="wg-panel"><div class="wg-stage"><div><small>WIZARDING DEVELOPMENT</small><h4>'+esc(st.label)+'</h4><span>'+(adult?esc(c.occupation||'自由职业'):'霍格沃茨在校生')+'</span></div><b>LV.'+p.level+'</b></div><div class="wg-vitals"><div><small>健康</small><b>'+Math.round(p.health)+'</b></div><div><small>压力</small><b>'+Math.round(p.stress)+'</b></div><div><small>精神</small><b>'+Math.round(p.morale)+'</b></div></div><div class="wg-xp"><div><b>成长经验</b><span>'+p.xp+' XP · 距下一级 '+next+' XP</span></div><i><em style="width:'+pct+'%"></em></i></div><div class="wg-subtitle">基础能力 <small>阶段上限 '+st.cap+'</small></div><div class="wg-stats-grid">'+attrs+'</div><div class="wg-subtitle">魔法专长 <small>技能上限 '+st.skillCap+'</small></div><div class="wg-skills">'+skillHtml+'</div>'+career+'<div class="wg-subtitle">近期成长</div><div class="wg-history">'+recent+'</div><p class="wg-footnote">属性上限随年级／成年阶段提高；升级不会自动灌满属性。</p></div>';
 }
 ensureWizardGrowth();
+LS.set('hp_state',gameState); // 立即持久化旧存档迁移出的成长结构
 
 // ==================== 开场设置：时间线 + 身份 + 职业 ====================
 const TIMELINES = [
