@@ -114,10 +114,6 @@ html = html
       #input-bar { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
       input, textarea, select { font-size: 16px; }
       button, a { touch-action: manipulation; }
-      /* Keep the reply's date/location/weather banner visible in the Android WebView. */
-      .hogwarts-reply-header { display: block !important; min-height: 92px; overflow: hidden; }
-      .hogwarts-reply-header > img { display: block; width: 100%; height: 92px; object-fit: cover; }
-      .hogwarts-reply-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; position: relative; z-index: 1; }
     </style></head>`
   );
 
