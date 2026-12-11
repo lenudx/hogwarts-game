@@ -4322,7 +4322,7 @@ function terminalAffinity(name){return Number((gameState.relations||{})[name]||0
 function terminalLastMessage(name){const a=ensureTerminalState().chats[name]||[];return a.length?a[a.length-1]:null;}
 function terminalPendingCount(name){
   const a=ensureTerminalState().chats[name]||[];let count=0;
-  for(let i=a.length-1;i>=0&&a[i].role!=='assistant';i--)if(a[i].role==='user'&&!a[i].error)count++;
+  for(let i=a.length-1;i>=0;i--){if(a[i].role==='assistant'&&!a[i].error)break;if(a[i].role==='user'&&!a[i].error)count++;}
   return count;
 }
 window.openPersonalTerminal=()=>{
@@ -4494,7 +4494,7 @@ window.confirmTerminalMessages=async(force=false)=>{
   const t=ensureTerminalState(),name=t.active,send=$('hp-terminal-send'),confirmBtn=$('hp-terminal-confirm'),input=$('hp-terminal-input');
   if(!name||!t.contacts.includes(name)||confirmBtn?.disabled)return;
   const chat=t.chats[name]||(t.chats[name]=[]);
-  const lastAssistant=chat.map(x=>x.role).lastIndexOf('assistant');
+  let lastAssistant=-1;for(let i=chat.length-1;i>=0;i--){if(chat[i].role==='assistant'&&!chat[i].error){lastAssistant=i;break;}}
   const batch=chat.slice(lastAssistant+1).filter(x=>x.role==='user'&&!x.error).slice(-4);
   if(!batch.length)return;
   const profile=getTerminalApiProfile(),api=t.api,npc=(gameState.characters||{})[name]||{},aff=terminalAffinity(name);
@@ -4502,7 +4502,7 @@ window.confirmTerminalMessages=async(force=false)=>{
   if(send)send.disabled=true;if(confirmBtn)confirmBtn.disabled=true;if(input)input.disabled=true;
   const pendingText=batch.map((x,i)=>(i+1)+'. '+x.content).join('\n');
   const prompt='你正在扮演霍格沃茨世界中的角色「'+name+'」，与玩家「'+(gameState.charCard?.name||gameState.name||'玩家')+'」进行真实的一对一私人通讯。当前时间：'+(gameState.time||'未知')+'；地点：'+(gameState.scene||'未知')+'；时间线：'+(gameState.charCard?.timeline||'未知')+'。角色完整档案：'+JSON.stringify(npc)+'。当前好感度：'+aff+'。请严格保持角色的性格、身份、说话习惯、记忆与关系状态；不要代替玩家发言，不要输出JSON，不要增加或修改好感数值或游戏状态。玩家这次连续发来了多条消息，请将它们作为一组连续聊天内容理解，逐条结合上下文回应，像真实即时通讯一样自然，可以在一条回复中回应其中3-4条，不要机械编号。回复简洁、贴合角色。'+(api.systemPrompt?'\n额外对话要求：'+api.systemPrompt:'');
-  const historyMessages=chat.slice(0,-0||undefined).slice(-40).map(x=>({role:x.role==='user'?'user':'assistant',content:x.content}));
+  const historyMessages=chat.slice(-40).map(x=>({role:x.role==='user'?'user':'assistant',content:x.content}));
   try{
     const reply=await terminalApiRequest(profile,[{role:'system',content:prompt},...historyMessages],api.useGlobal===false?(api.timeout||60):60,api.useGlobal===false?(api.maxTokens||1200):1200);
     chat.push({role:'assistant',content:reply,time:Date.now()});
