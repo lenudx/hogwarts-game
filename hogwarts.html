@@ -1218,8 +1218,9 @@ window.renderPet = () => {
     const val = Math.round(p[key]);
     return `<div class="pet-stat-card"><div class="pet-stat-head"><span class="pet-stat-icon">${icon}</span><span class="pet-stat-label">${label}</span><strong>${val}<i>/100</i></strong></div><div class="pet-stat-track"><span class="${color}" style="width:${val}%"></span></div><small>${sub}</small></div>`;
   };
+  const inventory = Array.isArray(gameState.inventory) ? gameState.inventory : [];
   const foodList = ['蜂蜜公爵经典糖果袋','巧克力蛙','黄油啤酒','巧克力'];
-  const food = foodList.find(x => (gameState.inventory || []).includes(x));
+  const food = foodList.find(x => inventory.includes(x));
   const mood = p.affinity >= 80 ? '很喜欢和你待在一起' : p.affinity >= 50 ? '正在慢慢熟悉你' : '还有些怕生，需要耐心';
   const moodIcon = p.affinity >= 80 ? '✦' : p.affinity >= 50 ? '☾' : '♡';
   box.innerHTML = `
@@ -1253,38 +1254,6 @@ window.renamePet = () => {
   LS.set('hp_state',gameState);
   window.renderPet();
 };
-window.uploadPetPhoto(event)">
-    </div>
-    <div style="font-size:16px; font-weight:600; color:var(--accent-cyan); margin-bottom:4px;">${esc(p.name || '未命名宠物')}</div>
-    <div style="font-size:12px; color:var(--text-dim); margin-bottom:16px;">种类：${esc(p.type)}</div>
-
-    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:20px; text-align:left;">
-      <div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim);"><span>好感度</span><span>${Math.round(p.affinity)}/100</span></div>
-        <div class="bar" style="background:rgba(255,255,255,0.1);"><i style="width:${p.affinity}%; background:linear-gradient(90deg, #ff7e5f, #feb47b);"></i></div>
-      </div>
-      <div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim);"><span>饱食度</span><span>${Math.round(p.hunger)}/100</span></div>
-        <div class="bar" style="background:rgba(255,255,255,0.1);"><i style="width:${p.hunger}%; background:linear-gradient(90deg, #4a9d7a, #7ae0b4);"></i></div>
-      </div>
-      <div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-dim);"><span>清洁度</span><span>${Math.round(p.cleanliness)}/100</span></div>
-        <div class="bar" style="background:rgba(255,255,255,0.1);"><i style="width:${p.cleanliness}%; background:linear-gradient(90deg, #5c9cff, #9ec8ff);"></i></div>
-      </div>
-    </div>
-
-    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-      <button class="primary" style="padding:12px; font-size:12px;" onclick="window.feedPet()">🍖 喂食</button>
-      <button class="primary" style="padding:12px; font-size:12px;" onclick="window.petPet()">🤚 抚摸</button>
-      <button class="primary" style="padding:12px; font-size:12px;" onclick="window.cleanPet()">🛁 清洁</button>
-    </div>
-    <div style="margin-top:16px; font-size:11px; color:var(--text-faint); line-height:1.6;">
-      ▸ 随着好感度提升，宠物会解锁更多互动动作。<br>
-      ▸ 在下方商店购买宠物幼崽，可以收养新的宠物。
-    </div>
-  `;
-};
-
 window.uploadPetPhoto = (event) => {
   const file = event.target && event.target.files && event.target.files[0];
   if (!file) return;
@@ -1323,7 +1292,7 @@ window.uploadPetPhoto = (event) => {
 window.feedPet = () => {
   const p = gameState.pet;
   const favFoods = ['蜂蜜公爵经典糖果袋', '巧克力蛙', '黄油啤酒', '巧克力'];
-  const inventory = gameState.inventory;
+  const inventory = Array.isArray(gameState.inventory) ? gameState.inventory : (gameState.inventory = []);
   let foundFood = null;
   for (let f of favFoods) {
     if (inventory.includes(f)) { foundFood = f; break; }
