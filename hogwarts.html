@@ -1876,8 +1876,9 @@ window.renderShop = () => {
     html += `<section class="shop-category"><div class="shop-category-title"><span class="shop-category-mark">${['✧','◈','❋','✦'][shopIndex % 4]}</span><div><strong>${esc(shop.shop)}</strong><small>精选商品 · ${items.length} 件</small></div><i></i></div><div class="shop-grid">`;
     html += items.map((item, idx) => {
       const icon = /糖|巧克力|蜂蜜|茶|啤酒|点心/.test(item.name) ? '♧' : /宠物|猫头鹰|猫|鼠/.test(item.name) ? '♧' : /书|课本|卷轴/.test(item.name) ? '▤' : /魔杖|望远镜|水晶|塔罗/.test(item.name) ? '✧' : '◈';
+      const itemPhoto = /糖|巧克力|蜂蜜|茶|啤酒|点心/.test(item.name) ? 'https://images.unsplash.com/photo-1730139097588-7168c285f0a2?auto=format&fit=crop&w=900&q=85' : /药|药剂|药水|材料|草药|瓶/.test(item.name) ? 'https://images.unsplash.com/photo-1752738534033-9dd5b4d0148c?auto=format&fit=crop&w=900&q=85' : /书|课本|卷轴/.test(item.name) ? 'https://images.unsplash.com/photo-1530608031805-8e170c1b793a?auto=format&fit=crop&w=900&q=85' : 'https://images.unsplash.com/photo-1775344553933-ad328a8a0076?auto=format&fit=crop&w=900&q=85';
       return `<article class="shop-item">
-        <div class="shop-item-art shop-item-photo" style="background-image:linear-gradient(0deg,rgba(20,25,20,.38),transparent),url(https://images.unsplash.com/photo-1730139097588-7168c285f0a2?auto=format&fit=crop&w=1400&q=85)"><span>${icon}</span><small>NO. ${String(idx + 1).padStart(2,'0')}</small></div>
+        <div class="shop-item-art shop-item-photo" style="background-image:linear-gradient(0deg,rgba(20,25,20,.38),transparent),url(${itemPhoto})"><span>${icon}</span><small>NO. ${String(idx + 1).padStart(2,'0')}</small></div>
         <div class="shop-item-copy"><strong>${esc(item.name)}</strong><p>${esc(item.desc)}</p><div class="shop-item-bottom"><span class="shop-price">✦ ${esc(item.priceText)}</span><button onclick="window.buyItem('${shop.key}','${String(item.name).replace(/'/g,"\\\\'")}')">收入囊中 <span>↗</span></button></div></div>
       </article>`;
     }).join('');
