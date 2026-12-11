@@ -1421,6 +1421,16 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 }
 </style>
 
+<style id="npc-ai-relationship-list">
+.hp-rel-profile{display:flex!important;align-items:center;gap:8px;padding:8px 2px!important;border-bottom:1px solid rgba(130,140,120,.15)}
+.hp-rel-profile>span:first-child{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.hp-rel-profile b{font-size:11px;color:var(--text-main,#485747)}
+.hp-rel-profile small{font-size:10px;line-height:1.5;color:var(--text-dim,#8a9184);white-space:normal}
+.hp-rel-profile em{font-size:9px;color:var(--accent-cyan,#87977d);font-style:normal}
+.vn-relations-note{align-items:flex-start}
+.vn-relations-note p{white-space:pre-wrap}
+.vn-profile .vn-stat strong{white-space:pre-wrap}
+</style>
 </head>
 <body>
 
@@ -2528,26 +2538,8 @@ if (c.relation_tags && typeof c.relation_tags === 'object') {
     }
   }
 }
-// ★ 处理 NPC 角色档案更新：兼容顶层与 state_changes 两种 JSON 结构
-const npcProfiles = (c.npc_profiles && typeof c.npc_profiles === 'object')
-  ? c.npc_profiles
-  : ((data.npc_profiles && typeof data.npc_profiles === 'object') ? data.npc_profiles : null);
-if (npcProfiles) {
-  if (!gameState.characters || typeof gameState.characters !== 'object') gameState.characters = {};
-  for (const [charName, profile] of Object.entries(npcProfiles)) {
-    if (!charName || !profile || typeof profile !== 'object' || Array.isArray(profile)) continue;
-    const current = gameState.characters[charName] || { name: charName };
-    const allowed = ['gender', 'age', 'birthday', 'identity', 'outfit', 'opinion', 'otherRelations'];
-    for (const key of allowed) {
-      if (profile[key] !== undefined && profile[key] !== null && String(profile[key]).trim()) {
-        current[key] = String(profile[key]).trim();
-      }
-    }
-    current.name = charName;
-    current.profileUpdatedAt = gameState.time || new Date().toISOString();
-    gameState.characters[charName] = current;
-  }
-}
+// AI 每轮返回的 NPC 档案统一写入存档（支持完整属性、人物关系网及旧字段兼容）
+window.applyNpcProfilesFromAI(data, c);
       LS.set('hp_state', gameState);
       window.renderStatus();
     }
@@ -3728,15 +3720,31 @@ if (addressRules) {
       "gender": "性别",
       "age": "年岁",
       "birthday": "生日",
-      "identity": "身份",
+      "identity": "身份、年级、职务或社会身份",
+      "house": "所属学院；非霍格沃茨成员写不适用或真实归属",
       "outfit": "当前剧情中实际穿着，20字以内",
+      "personality": "稳定性格底色与本阶段表现",
+      "appearance": "已知外貌特征；未知不得臆造",
+      "summary": "简短人物介绍，结合已发生剧情",
       "opinion": "对玩家的真实内心独白，至少100字；结合本轮互动、历史经历、当前好感度与关系阶段，写出具体情感、判断、顾虑和变化，不复述玩家行为",
-      "otherRelations": "与其他人物的关系网，逐一写明姓名、关系性质及近期变化"
+      "otherRelations": "与其他人物的关系网，逐一写明姓名、关系性质及近期变化",
+      "relationships": {"其他人物姓名": "关系性质、亲疏程度、信任/冲突及本轮变化"},
+      "relationship": "该 NPC 当前与玩家的关系定位及关系变化",
+      "firstMet": "首次相遇时间或事件，未知写尚不清楚",
+      "lastSeen": "最近一次共同出场的时间、地点或事件",
+      "status": "当前状态、所在地点或近期处境",
+      "voice": "说话习惯或语气特征",
+      "habits": "已在剧情中表现出的习惯",
+      "likes": "已确认的喜好",
+      "dislikes": "已确认的厌恶"
     }
   }
 }
 【必须执行】
-- 每一轮都要为 state_changes.actors 中除“你”和玩家姓名以外的每一位在场 NPC 输出完整 npc_profiles；若本轮没有 actors，则至少更新当前场景已记录的 NPC。
+- 每一轮都要为 state_changes.actors 中除“你”和玩家姓名以外的每一位在场 NPC 输出完整 npc_profiles；若本轮没有 actors，则至少更新当前场景已记录的 NPC。首次出场的 NPC 必须在同一轮建立档案，不能只写名字。
+- npc_profiles 不只写六个基础字段：必须尽可能填写 gender、age、birthday、identity、house、outfit、personality、appearance、summary、opinion、otherRelations、relationships、relationship、firstMet、lastSeen、status、voice、habits、likes、dislikes。未知的客观资料明确写“尚不清楚”，不得留空，也不得编造 canon 人物的生日、年龄等事实。
+- relationships 必须是以其他 NPC 姓名为键的对象，写清两人的身份关系、亲疏、信任、矛盾、合作及本轮变化；otherRelations 同时用自然语言概括，方便档案展示。玩家关系与 NPC-NPC 关系必须分开记录。
+- 玩家档案下方的每一条人物关系都必须有关系说明；本轮好感度、特殊关系标签、NPC 内心看法及 NPC 彼此关系发生变化时，必须同步更新相应档案，不能只更新好感数字。
 - 必须先读取下方提供的【当前 NPC 档案与关系记忆】及当前好感度数值，延续旧信息，不得无故重置、遗忘或互相矛盾。
 - 每个 NPC 的 opinion 必须随好感度增减、剧情事件、冲突、秘密、承诺、误会和日常互动而改变；好感度不变时也要体现新剧情带来的细微认知变化，禁止每轮机械重复同一段话。
 - otherRelations 是 NPC 自己的人际关系网，不是只写 NPC 与玩家的关系。请根据本轮剧情更新相关人物之间的信任、亲疏、敌意、合作、亲属、师生等关系；未发生变化的关系要保留。
@@ -3759,7 +3767,9 @@ if (addressRules) {
       affinity: Number((gameState.relations || {})[name]) || 0,
       affinityLevel: getRelationLabel(Number((gameState.relations || {})[name]) || 0),
       specialTags: (gameState.relationsTags || {})[name] || [],
-      profile: (gameState.characters || {})[name] || {}
+      profile: (gameState.characters || {})[name] || {},
+      knownRelations: ((gameState.characters || {})[name] || {}).relationships || {},
+      playerRelationship: ((gameState.characters || {})[name] || {}).relationship || ''
     };
   });
   finalPrompt += '\n【当前 NPC 档案与关系记忆｜必须作为连续存档读取】\\n' +
@@ -3972,13 +3982,8 @@ if (c.relation_tags && typeof c.relation_tags === 'object') {
     }
   }
 }
-// ★ 处理 NPC 角色档案更新
-if (data.npc_profiles && typeof data.npc_profiles === 'object') {
-  for (const [charName, profile] of Object.entries(data.npc_profiles)) {
-    if (!gameState.characters[charName]) gameState.characters[charName] = { name: charName };
-    Object.assign(gameState.characters[charName], profile);
-  }
-}
+// 重新生成也必须同步合并 NPC 档案，避免两个生成入口表现不一致
+window.applyNpcProfilesFromAI(data, c);
       // 处理 AI 返回的成就 / 论坛帖子
 if (Array.isArray(data.achievement_add)) {
   data.achievement_add.forEach(a => {
@@ -4813,8 +4818,10 @@ window.renderCharSidebar = () => {
       <div class="cc-sec-body">${Object.keys(gameState.relations).length ? Object.entries(gameState.relations).map(([k,v])=>{
         const label = getRelationLabel(v);
         const tags = (gameState.relationsTags && gameState.relationsTags[k]) ? ` [${gameState.relationsTags[k].join('·')}]` : '';
-        return `<div class="rel" style="cursor:pointer;" onclick="window.openNpcDetail('${esc(k)}')">
-          <span>${esc(k)} / ${label}${tags}</span>
+        const profile=(gameState.characters||{})[k]||{};
+        const relationNote=profile.relationship||profile.summary||profile.identity||'关系档案随剧情更新';
+        return `<div class="rel hp-rel-profile" style="cursor:pointer;" onclick="window.openNpcDetail('${esc(k)}')">
+          <span><b>${esc(k)}</b><small>${esc(String(relationNote).slice(0,68))}</small><em>${label}${tags}</em></span>
           <span class="v ${v>=0?'pos':'neg'}">(${v>=0?'+':''}${v}/1000)</span>
         </div>`;
       }).join('') : '<div style="color:var(--text-faint);font-size:11px;">还没有结识任何人</div>'}</div>
@@ -4835,6 +4842,38 @@ window.renderCharSidebar = () => {
 // ==================== 人物档案系统 ====================
 if (!gameState.characters) gameState.characters = {};
 if (!gameState.relationsTags) gameState.relationsTags = {};
+
+// NPC 档案统一入库：主对话与重新生成共用，避免 AI 已返回但前端漏存字段。
+window.applyNpcProfilesFromAI = (data, stateChanges) => {
+  const incoming = (stateChanges && stateChanges.npc_profiles && typeof stateChanges.npc_profiles === 'object')
+    ? stateChanges.npc_profiles
+    : ((data && data.npc_profiles && typeof data.npc_profiles === 'object') ? data.npc_profiles : {});
+  if (!gameState.characters || typeof gameState.characters !== 'object') gameState.characters = {};
+  let changed = false;
+  const allowed = ['gender','age','birthday','identity','outfit','opinion','otherRelations','personality','appearance','house','summary','description','relationship','relationships','firstMet','lastSeen','status','voice','habits','likes','dislikes'];
+  for (const [name, profile] of Object.entries(incoming)) {
+    if (!name || !profile || typeof profile !== 'object' || Array.isArray(profile)) continue;
+    const current = gameState.characters[name] || { name };
+    for (const key of allowed) {
+      const value = profile[key];
+      if (value === undefined || value === null) continue;
+      if (typeof value === 'object') {
+        if (Array.isArray(value)) current[key] = value.map(x => String(x)).filter(Boolean);
+        else current[key] = JSON.parse(JSON.stringify(value));
+      } else if (String(value).trim()) current[key] = String(value).trim();
+    }
+    current.name = name;
+    current.profileUpdatedAt = gameState.time || new Date().toISOString();
+    gameState.characters[name] = current;
+    changed = true;
+  }
+  // 独立关系网可用对象结构返回，统一保留在档案中供人物卡展示。
+  if (changed) {
+    LS.set('hp_state', gameState);
+    if (typeof window.renderCharSidebar === 'function') window.renderCharSidebar();
+  }
+  return Object.keys(incoming).length;
+};
 
 window.currentNpcPortraitName = '';
 window.triggerNpcPortraitUpload = () => {
