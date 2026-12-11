@@ -1085,6 +1085,34 @@ html.hp-reduce-motion .music-art{animation:none!important}
 .wg-career{display:grid;gap:5px;margin-top:13px;padding:11px;border-radius:10px;background:var(--hp-input)}.wg-career>b{font-size:12px;color:var(--text-main)}.wg-career>span{font-size:9px;color:var(--text-dim)}.wg-footnote{font-size:9px;line-height:1.5;color:var(--text-dim);margin:12px 0 0}
 @media(max-width:620px){.wg-panel{padding:12px}.wg-stats-grid{gap:9px}.wg-subtitle{align-items:flex-start;flex-direction:column}.wg-subtitle small{letter-spacing:.04em}}
 </style>
+<style id="hp-new-header-modules">
+.hp-editorial-kicker{display:block;font:600 9px 'DM Sans',sans-serif;letter-spacing:.17em;color:#87957d;margin-bottom:5px}
+#modal-character-index .modal-box,#modal-prophet .modal-box{width:min(760px,calc(100vw - 24px));max-height:min(88dvh,900px);display:flex;flex-direction:column;overflow:hidden;background:#fbfaf5;border:1px solid #e6e3d8;border-radius:18px}
+.hp-index-body,.hp-prophet-body{min-height:0;overflow-y:auto;padding:18px!important;background:#fbfaf5;color:#465348}
+.hp-index-hero,.hp-prophet-hero{padding:20px;border-radius:14px;background:#405846;color:#fff;margin-bottom:16px}
+.hp-index-hero small,.hp-prophet-hero small{font:600 9px 'DM Sans',sans-serif;letter-spacing:.15em;color:#d8d5b8}
+.hp-index-hero h4,.hp-prophet-hero h4{font:600 22px 'Noto Serif SC',serif;margin:8px 0}
+.hp-index-hero p,.hp-prophet-hero p{font-size:11px;line-height:1.8;color:#e6e8dc;margin:0}
+.hp-index-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.hp-index-meta span{font-size:10px;padding:5px 8px;border-radius:20px;background:#ffffff20;color:#f6f4e9}
+.hp-index-section{margin:17px 0 9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hp-index-section b{font:600 16px 'Noto Serif SC',serif;color:#465a49}
+.hp-index-section small{font:9px 'DM Sans',sans-serif;letter-spacing:.12em;color:#9a9e90}
+.hp-character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.hp-character-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:13px;border-radius:12px;border:1px solid #e7e4d9;background:#fffefa;color:#465348;box-shadow:none;min-width:0}
+.hp-character-card strong{font:600 14px 'Noto Serif SC',serif}
+.hp-character-card small{font-size:10px;color:#8b9587;margin-top:5px;line-height:1.6}
+.hp-character-card em{font-style:normal;font-size:9px;color:#8b9b7f;margin-top:8px}
+.hp-index-note{font-size:10px;line-height:1.7;color:#92988c;margin-top:12px}
+.hp-news-date{display:flex;justify-content:space-between;gap:8px;font:10px 'DM Sans',sans-serif;color:#8d9588;margin:12px 1px}
+.hp-news-list{display:grid;gap:10px}
+.hp-news-item{padding:15px 16px;background:#fffefa;border:1px solid #e8e4d9;border-radius:12px}
+.hp-news-item .tag{font:600 8px 'DM Sans',sans-serif;letter-spacing:.13em;color:#9b8061}
+.hp-news-item h5{font:600 16px 'Noto Serif SC',serif;color:#455746;margin:7px 0}
+.hp-news-item p{font-size:11px;line-height:1.8;color:#737d70;margin:0}
+.hp-news-item footer{margin-top:10px;padding-top:8px;border-top:1px solid #efede5;font-size:9px;color:#a09e91}
+@media(max-width:600px){#modal-character-index .modal-box,#modal-prophet .modal-box{width:100%;height:100dvh;max-height:100%;border:0;border-radius:0}.hp-index-body,.hp-prophet-body{padding:13px!important}.hp-character-grid{grid-template-columns:1fr 1fr}.hp-index-hero,.hp-prophet-hero{padding:16px}}
+</style>
 </head>
 <body>
 
@@ -1093,8 +1121,8 @@ html.hp-reduce-motion .music-art{animation:none!important}
     <div class="brand-lockup"><span class="brand-crest">✦</span><span><strong>HOGWARTS</strong><small>THE WIZARDING JOURNAL</small></span></div>
     <div class="header-context"><span class="live-dot"></span><span>你的魔法旅程正在继续</span></div>
     <div class="header-actions">
-      <button class="header-action" onclick="window.openModal('modal-pet')" aria-label="宠物">🐾 <span>宠物</span></button>
-      <button class="header-action" onclick="window.openModal('modal-settings')" aria-label="设置">⚙ <span>设置</span></button>
+      <button class="header-action" onclick="window.openCharacterIndex()" aria-label="角色一览">♙ <span>角色一览</span></button>
+      <button class="header-action" onclick="window.openProphetDaily()" aria-label="预言家日报">📰 <span>预言家日报</span></button>
     </div>
   </header>
   <main class="app-main">
@@ -1113,7 +1141,7 @@ html.hp-reduce-motion .music-art{animation:none!important}
     </aside>
     <button id="sidebar-scrim" onclick="window.toggleSidebar()" aria-label="关闭导航"></button>
     <section id="main-content">
-      <div class="workspace-topline"><button class="mobile-profile-trigger daily-trigger" onclick="window.openModal('modal-daily')">▦ <span>今日简报</span></button><div class="workspace-kicker">THE GREAT HALL · ROLEPLAY</div><button class="workspace-settings" onclick="window.openModal('modal-settings')">⚙</button></div>
+      <div class="workspace-topline"><button class="mobile-profile-trigger daily-trigger" onclick="window.openModal('modal-daily')">▦ <span>今日简报</span></button><div class="workspace-kicker">THE GREAT HALL · ROLEPLAY</div><button class="workspace-settings" onclick="window.openCharacterIndex()" title="角色一览">♙</button></div>
       <section id="welcome-guide" class="welcome-guide">
         <div class="welcome-copy"><span class="eyebrow">WELCOME TO HOGWARTS</span><h1>故事，从你的下一步开始。</h1><p>在这里书写行动、结识同伴、探索城堡。你不需要记住所有入口，常用功能都为你整理好了。</p></div>
         <div class="welcome-actions">
@@ -1132,7 +1160,19 @@ html.hp-reduce-motion .music-art{animation:none!important}
       </div>
     </section>
   </main>
-  <div class="modal" id="modal-daily">
+  <div class="modal" id="modal-character-index">
+  <div class="modal-box hp-index-box">
+    <div class="modal-head"><div><small class="hp-editorial-kicker">THE WIZARDING WORLD · CAST</small><h3>角色一览</h3></div><button onclick="window.closeModal('modal-character-index')">关闭 ×</button></div>
+    <div class="modal-body hp-index-body" id="character-index-body"></div>
+  </div>
+</div>
+<div class="modal" id="modal-prophet">
+  <div class="modal-box hp-prophet-box">
+    <div class="modal-head"><div><small class="hp-editorial-kicker">THE DAILY PROPHET · WORLD EDITION</small><h3>预言家日报</h3></div><button onclick="window.closeModal('modal-prophet')">关闭 ×</button></div>
+    <div class="modal-body hp-prophet-body" id="prophet-body"></div>
+  </div>
+</div>
+<div class="modal" id="modal-daily">
     <div class="modal-box daily-modal-box">
       <div class="modal-head daily-modal-head"><div><span class="daily-overline">YOUR DAY AT HOGWARTS</span><h3>今日简报</h3></div><button onclick="window.closeModal('modal-daily')">关闭</button></div>
       <div class="modal-body daily-modal-body" id="daily-body"></div>
@@ -1581,6 +1621,85 @@ window.cleanPet = () => {
   window.renderPet(); window.renderStatus();
 };
 // ==================== 界面渲染 ====================
+// ==================== 角色一览 & 预言家日报 ====================
+const HP_CAST_BY_TIMELINE = {
+  ancient: [
+    ['戈德里克·格兰芬多','霍格沃茨创始人 · 格兰芬多学院','以勇气与骑士精神闻名。'],
+    ['萨拉查·斯莱特林','霍格沃茨创始人 · 斯莱特林学院','重视纯血传统，擅长蛇佬腔。'],
+    ['罗伊纳·拉文克劳','霍格沃茨创始人 · 拉文克劳学院','以智慧与求知精神著称。'],
+    ['赫尔加·赫奇帕奇','霍格沃茨创始人 · 赫奇帕奇学院','珍视忠诚、公平与勤勉。']
+  ],
+  ancestor: [
+    ['阿不思·邓布利多','变形术教授／未来的校长','年轻时才华出众，与盖勒特·格林德沃曾有复杂交集。'],
+    ['盖勒特·格林德沃','黑巫师','以宏大的统治理想与危险的力量闻名。'],
+    ['纽特·斯卡曼德','神奇动物学家','热衷研究与保护神奇动物。'],
+    ['忒修斯·斯卡曼德','傲罗','纽特的哥哥，任职魔法部。']
+  ],
+  long: [
+    ['汤姆·里德尔','霍格沃茨学生','斯莱特林优秀学生，隐藏着危险野心。'],
+    ['阿不思·邓布利多','变形术教授','留意着里德尔在校期间的异常表现。'],
+    ['霍拉斯·斯拉格霍恩','魔药学教授','喜爱发掘有天赋的学生。'],
+    ['米娜·麦格','霍格沃茨学生／年轻巫师','处于魔法世界战后年代的成长阶段。']
+  ],
+  parent: [
+    ['詹姆·波特','格兰芬多学生','掠夺者之一，擅长变形为雄鹿。'],
+    ['莉莉·伊万斯','格兰芬多学生','魔药天赋出众，富有勇气。'],
+    ['西弗勒斯·斯内普','斯莱特林学生','魔药方面极具天赋，与莉莉相识多年。'],
+    ['小天狼星·布莱克','格兰芬多学生','出身布莱克家族，却反抗家族传统。'],
+    ['莱姆斯·卢平','格兰芬多学生','掠夺者之一，温和而敏锐。']
+  ],
+  child: [
+    ['哈利·波特','格兰芬多学生','额头有闪电形伤疤，父母在他幼年时遇害。'],
+    ['赫敏·格兰杰','格兰芬多学生','勤奋好学，知识面广，逻辑清晰。'],
+    ['罗恩·韦斯莱','格兰芬多学生','来自韦斯莱家族，是哈利的重要朋友。'],
+    ['阿不思·邓布利多','霍格沃茨校长','霍格沃茨的校长，关注学生与魔法界局势。'],
+    ['米勒娃·麦格','变形术教授／格兰芬多院长','严谨公正，负责维护学院纪律。'],
+    ['西弗勒斯·斯内普','魔药学教授／斯莱特林院长','言辞刻薄、要求严格，精通魔药。'],
+    ['鲁伯·海格','钥匙管理员／保护神奇动物课教授','热爱神奇动物，待人真诚。'],
+    ['德拉科·马尔福','斯莱特林学生','出身纯血家族，与哈利关系紧张。']
+  ],
+  grand: [
+    ['阿不思·西弗勒斯·波特','霍格沃茨学生','哈利与金妮的儿子，正面对自己的学院与身份。'],
+    ['詹姆·小天狼星·波特','霍格沃茨学生','波特家的长子，性格活泼。'],
+    ['莉莉·卢娜·波特','霍格沃茨学生','波特家的小女儿。'],
+    ['斯科皮·马尔福','霍格沃茨学生','德拉科·马尔福的儿子。'],
+    ['罗丝·格兰杰-韦斯莱','霍格沃茨学生','罗恩与赫敏的女儿。']
+  ]
+};
+window.openCharacterIndex = () => {
+  const modal=$('modal-character-index'); const box=$('character-index-body'); if(!modal||!box)return;
+  const c=gameState.charCard||{}; const tl=(typeof TIMELINES!=='undefined'&&TIMELINES.find(t=>t.id===(c.timeline||'child')))||{id:'child',name:'子世代',range:'1991—1998'};
+  const year=String(gameState.time||'').match(/(?:18|19|20)\d{2}/); const yearText=year?year[0]+' 年':'时间待推进';
+  const cast=HP_CAST_BY_TIMELINE[tl.id]||HP_CAST_BY_TIMELINE.child;
+  const extra=Object.keys(gameState.characters||{}).filter(n=>!cast.some(x=>x[0]===n)).map(n=>[n,(gameState.characters[n]||{}).identity||'已记录人物',(gameState.characters[n]||{}).opinion||'已在你的故事中留下记录。']);
+  const all=cast.concat(extra.map(x=>[x[0],x[1],x[2]]));
+  box.innerHTML='<section class="hp-index-hero"><small>CHARACTER DIRECTORY · '+esc(tl.id.toUpperCase())+'</small><h4>这一时代，谁正在书写故事？</h4><p>角色名录会随你选择的时间线切换。点开人物，可以查看档案、关系与故事中逐渐揭晓的细节。</p><div class="hp-index-meta"><span>'+esc(tl.name)+'</span><span>'+esc(tl.range)+'</span><span>'+esc(yearText)+'</span><span>'+all.length+' 位人物</span></div></section><div class="hp-index-section"><b>时代相关人物</b><small>CAST OF THIS ERA</small></div><div class="hp-character-grid">'+all.map(x=>'<button class="hp-character-card" onclick="window.closeModal(\'modal-character-index\');window.openNpcDetail(\''+esc(x[0]).replace(/'/g,'&#39;')+'\')"><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><em>查看人物档案 ↗</em></button>').join('')+'</div><p class="hp-index-note">名录按时间线提供基础人物介绍；具体出场、年龄与关系仍以当前剧情和存档为准。你在故事中遇见的新人物也会自动收录。</p>';
+  modal.classList.add('show');
+};
+window.openProphetDaily = () => {
+  const modal=$('modal-prophet'); const box=$('prophet-body'); if(!modal||!box)return;
+  const c=gameState.charCard||{}; const timeline=c.timeline||'child'; const time=gameState.time||'时间未明'; const scene=gameState.scene||'霍格沃茨';
+  const y=(String(time).match(/(?:18|19|20)\d{2}/)||[])[0]||'1991';
+  const issueKey='hp_prophet_'+timeline+'_'+y+'_'+String(time).slice(0,30);
+  let items=LS.get(issueKey,null);
+  if(!Array.isArray(items)||!items.length){
+    const pool={
+      ancient:[['霍格沃茨四院的理念之争','四位创始人对学生选拔与教育理念展开新的讨论。','城堡内部 · 长桌旁'],['禁林边缘出现古老魔法痕迹','巡夜者报告林地深处有不属于当代的魔法波动。','禁林边界']],
+      ancestor:[['魔法部关注格林德沃势力','欧洲大陆传来的消息令国际魔法合作司提高警惕。','伦敦 · 魔法部'],['霍格沃茨迎来一位特别访客','阿不思·邓布利多收到一封来自远方的私人信件。','霍格沃茨']],
+      long:[['斯莱特林继承人的传闻再起','城堡里有人声称在密室附近听见了奇怪的声音。','霍格沃茨 · 地下走廊'],['鼻涕虫俱乐部即将举办聚会','斯拉格霍恩教授正在挑选受邀学生。','霍格沃茨 · 魔药教室']],
+      parent:[['凤凰社秘密联络','反对黑魔王势力的巫师正在寻找可靠盟友。','英国魔法界'],['霍格沃茨学生间流言四起','关于黑魔法防御术与毕业去向的讨论正在升温。','霍格沃茨']],
+      child:[['《预言家日报》追踪魔法部风波','有关魔法部与霍格沃茨的消息在巫师社会持续发酵。','伦敦 · 对角巷'],['魁地奇赛季进入焦点','各学院球队加紧训练，学院杯竞争逐渐升温。','霍格沃茨 · 魁地奇球场'],['禁林边缘传来异动','海格提醒学生近期不要擅自靠近禁林。','霍格沃茨 · 禁林']],
+      grand:[['新一代学生开启校园生活','霍格沃茨列车即将迎来新一批年轻巫师。','国王十字车站'],['魔法部讨论新的校园安全条例','关于学生使用魔法与校外活动的议题正在讨论。','伦敦 · 魔法部']]
+    };
+    const base=pool[timeline]||pool.child;
+    items=base.map((v,i)=>({tag:i===0?'头条':'校园／世界动态',title:v[0],desc:v[1],place:v[2]}));
+    const live=(Array.isArray(gameState.actors)?gameState.actors:[]).filter(n=>n&&n!=='你');
+    if(live.length) items.unshift({tag:'与你有关',title:live[0]+'此刻也在行动',desc:'你当前场景中出现了'+live.slice(0,3).join('、')+'。他们可能正忙于自己的安排，新的交集随时会发生。',place:scene});
+    LS.set(issueKey,items);
+  }
+  box.innerHTML='<section class="hp-prophet-hero"><small>THE DAILY PROPHET · '+esc(y)+' EDITION</small><h4>魔法世界，从未停止转动。</h4><p>即使你暂时停下脚步，城堡、魔法部与巫师社会也仍有各自的消息正在发生。</p></section><div class="hp-news-date"><span>'+esc(time)+'</span><span>世界动态 · '+esc(scene)+'</span></div><div class="hp-news-list">'+items.map((n,i)=>'<article class="hp-news-item"><span class="tag">'+esc(n.tag||'世界动态')+'</span><h5>'+esc(n.title)+'</h5><p>'+esc(n.desc)+'</p><footer>报道地点：'+esc(n.place||'魔法世界')+' · '+(i===0?'本期焦点':'世界动态')+'</footer></article>').join('')+'</div><p class="hp-index-note">本期内容依据角色时间线、当前日期、地点与在场人物生成并保存；剧情推进后可刷新页面以外的时间线条件来形成后续报道。未发生的原著大事件不会被标记为已发生。</p>';
+  modal.classList.add('show');
+};
 window.renderDailyBoard = () => {
   const box = $('daily-body');
   if (!box) return;
