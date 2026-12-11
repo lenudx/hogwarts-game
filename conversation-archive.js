@@ -45,8 +45,8 @@ async function writeBucket(bucket,entries){
  return check.length;
 }
 function enqueue(bucket,entries){
- var copy=Array.isArray(entries)?entries.slice():[];
- writeQueue=writeQueue.then(function(){return writeBucket(bucket,copy);});
+ var copy=Array.isArray(entries)?JSON.parse(JSON.stringify(entries)):[];
+ writeQueue=writeQueue.catch(function(){ }).then(function(){return writeBucket(bucket,copy);});
  return writeQueue;
 }
 function ownerKey(owner){return 'active:'+String(owner||'default');}
@@ -54,7 +54,7 @@ async function init(owner,legacy){
  var bucket=ownerKey(owner);
  try{
   var current=await readBucket(bucket);
-  if(current)return {entries:current,mode:'indexeddb',migrated:false};
+  if(current){try{var old=JSON.parse(localStorage.getItem('hp_display')||'null');if(Array.isArray(old)&&JSON.stringify(old)===JSON.stringify(current))localStorage.removeItem('hp_display');}catch(_){}return {entries:current,mode:'indexeddb',migrated:false};}
   var source=Array.isArray(legacy)?legacy:[];
   await enqueue(bucket,source);
   var verify=await readBucket(bucket);
