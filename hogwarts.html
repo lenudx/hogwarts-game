@@ -760,80 +760,79 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 </style>
 
 <style id="hogwarts-pet-lounge">
-#modal-pet.pet-modal{padding:18px;background:rgba(31,39,33,.58);backdrop-filter:blur(12px);align-items:center}
-#modal-pet .pet-modal-box{width:min(790px,100%);max-width:790px;max-height:min(92dvh,900px);background:#f7f5ed;border:1px solid rgba(255,255,255,.8);border-radius:24px;overflow:hidden;box-shadow:0 28px 90px rgba(24,35,26,.28)}
-.pet-modal-top{display:flex;justify-content:space-between;align-items:center;padding:20px 26px 17px;background:#fffefa;border-bottom:1px solid #e8e5da}
-.pet-overline,.pet-kicker,.pet-section-heading>div>span{font:600 9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#899b86}
-.pet-modal-top h3{font:600 22px 'Noto Serif SC',serif;color:#405443;margin:5px 0 1px}
-.pet-modal-top p{font:9px 'DM Sans',sans-serif;letter-spacing:.18em;color:#a6aa9d}
-.pet-close{width:38px;height:38px;border-radius:50%;border:1px solid #e7e5dc;background:#fffefa;color:#637763;font-size:24px;line-height:1;padding:0;box-shadow:none}
-.pet-modal-body{padding:22px 26px 26px!important;background:#f7f5ed}
-.pet-hero{position:relative;display:grid;grid-template-columns:1fr 220px;gap:22px;align-items:center;min-height:240px;padding:27px 30px;border-radius:18px;overflow:hidden;background:linear-gradient(115deg,#263d34 0%,#405b49 58%,#75866c 100%);color:#fff}
-.pet-hero:before{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(244,232,195,.15);border-radius:50%;right:175px;top:-150px;box-shadow:0 0 0 25px rgba(244,232,195,.035),0 0 0 55px rgba(244,232,195,.025)}
+/* Lightweight pet room: avoid full-screen blur/filter effects on mobile GPUs */
+#modal-pet{padding:14px;background:rgba(25,34,28,.72);backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overscroll-behavior:contain}
+#modal-pet .pet-modal-box{width:min(820px,100%);max-width:820px;height:auto;max-height:90vh;max-height:90dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:#f5f3e9;border:1px solid #e4dfce;border-radius:20px;box-shadow:0 12px 34px rgba(20,30,22,.2)}
+.pet-modal-top{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:15px 20px;background:#fffdf6;border-bottom:1px solid #e7e2d5}
+.pet-overline,.pet-kicker,.pet-section-heading>div>span{font:600 9px 'DM Sans',sans-serif;letter-spacing:.16em;color:#82927c}
+.pet-modal-top h3{font:600 21px 'Noto Serif SC',serif;color:#405443;margin:4px 0}
+.pet-modal-top p{font:9px 'DM Sans',sans-serif;letter-spacing:.14em;color:#999d91}
+.pet-close{width:38px;height:38px;border-radius:50%;background:#f7f5ed;border:1px solid #e5e1d6;color:#596c59;font-size:23px;padding:0;box-shadow:none}
+.pet-modal-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 20px 22px!important;background:#f5f3e9}
+.pet-hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 176px;gap:16px;align-items:center;min-height:210px;padding:22px 24px;border-radius:15px;overflow:hidden;background:#344d3e;color:#fff}
 .pet-hero-copy,.pet-portrait-wrap{position:relative;z-index:1}
-.pet-kicker{color:#d6cba9}
-.pet-name-line{display:flex;align-items:center;gap:9px;margin:9px 0 5px}
-.pet-name-line h2{font:600 clamp(24px,4vw,34px) 'Noto Serif SC',serif;color:#fff}
-.pet-icon-btn{width:27px;height:27px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:none}
-.pet-type-line{font-size:12px;color:#e5e7d9}.pet-type-line b{padding:0 5px;color:#c9b77f}
-.pet-mood{margin-top:19px;color:#e4dfc8;font-size:12px}.pet-mood span{color:#e7cf8c;margin-right:5px}
-.pet-upload-btn{margin-top:18px;padding:8px 13px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11px;box-shadow:none}
-.pet-portrait-wrap{justify-self:center;text-align:center}
-.pet-portrait-ring{width:174px;height:174px;padding:7px;border-radius:50%;border:1px solid rgba(235,220,174,.65);background:rgba(255,255,255,.09);box-shadow:0 10px 35px rgba(0,0,0,.18)}
-.pet-portrait-img,.pet-portrait-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.pet-portrait-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#e8dfc8,#b6c0a7 75%);color:#53644f}
-.pet-portrait-placeholder span{font-size:64px;filter:drop-shadow(0 7px 5px rgba(40,50,38,.18))}
-.pet-portrait-placeholder small{font:600 7px 'DM Sans',sans-serif;letter-spacing:.16em;margin-top:5px}
-.pet-portrait-caption{display:block;margin-top:10px;font:8px 'DM Sans',sans-serif;letter-spacing:.22em;color:#e4dfc8}
-.pet-hero-deco{position:absolute;right:15px;top:10px;font-size:28px;color:#e6d49b;opacity:.7}
-.pet-section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 2px 12px}
-.pet-section-heading h3{font:600 19px 'Noto Serif SC',serif;color:#3e5141;margin-top:3px}
-.pet-section-heading>small{font-size:10px;color:#9a9d90}
-.pet-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pet-stat-card{padding:14px 15px 12px;background:#fffefa;border:1px solid #e9e6dc;border-radius:13px;min-width:0}
-.pet-stat-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.pet-stat-icon{color:#829783;font-size:16px}.pet-stat-label{font-size:12px;color:#687467;flex:1}
-.pet-stat-head strong{font:600 16px 'DM Sans',sans-serif;color:#455747;white-space:nowrap}
-.pet-stat-head strong i{font-style:normal;font-size:9px;color:#a3a79d;margin-left:2px}
-.pet-stat-track{height:6px;border-radius:10px;background:#eeeee7;margin:12px 0 8px;overflow:hidden}
-.pet-stat-track span{display:block;height:100%;border-radius:10px;transition:width .35s}
-.pet-fill-affinity{background:linear-gradient(90deg,#c99a91,#d8b7a7)}.pet-fill-hunger{background:linear-gradient(90deg,#a9a96f,#7f9a76)}.pet-fill-clean{background:linear-gradient(90deg,#8da9a0,#a8c4b7)}
-.pet-stat-card>small{font-size:9px;color:#a0a397;line-height:1.5}
-.pet-actions-heading{margin-top:25px}
-.pet-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.pet-action-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:146px;padding:15px 16px;border-radius:13px;border:1px solid #e8e5db;background:#fffefa;color:#465648;box-shadow:0 4px 12px rgba(50,60,45,.035)}
-.pet-action-card:hover{transform:translateY(-2px);border-color:#c4cebd;color:#405a45;background:#fff}
-.pet-action-art{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#f0eee3;font-size:19px;margin-bottom:10px}
+.pet-kicker{color:#d8cda9}
+.pet-name-line{display:flex;align-items:center;gap:9px;margin:8px 0 5px}
+.pet-name-line h2{font:600 clamp(23px,4vw,32px) 'Noto Serif SC',serif;color:#fff}
+.pet-icon-btn{width:28px;height:28px;padding:0;border-radius:50%;background:#526b59;border:1px solid #82927d;color:#fff;box-shadow:none}
+.pet-type-line{font-size:12px;color:#e5e7d9}.pet-type-line b{padding:0 5px;color:#d3c28d}
+.pet-mood{margin-top:14px;color:#e4dfc8;font-size:12px}.pet-mood span{color:#e7cf8c;margin-right:5px}
+.pet-upload-btn{margin-top:15px;padding:8px 12px;border-radius:18px;background:#536d59;border:1px solid #8b9a7e;color:#fff;font-size:11px;box-shadow:none}
+.pet-portrait-wrap{text-align:center;justify-self:center}
+.pet-portrait-ring{width:150px;height:150px;padding:5px;border-radius:50%;border:1px solid #cabb8d;background:#536956}
+.pet-portrait-img,.pet-portrait-placeholder{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pet-portrait-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#d9ddc9;color:#53644f}
+.pet-portrait-placeholder span{font-size:58px}
+.pet-portrait-placeholder small{font:600 7px 'DM Sans',sans-serif;letter-spacing:.12em;margin-top:4px}
+.pet-portrait-caption{display:block;margin-top:8px;font:8px 'DM Sans',sans-serif;letter-spacing:.16em;color:#e4dfc8}
+.pet-hero-deco{position:absolute;right:12px;top:8px;font-size:22px;color:#e6d49b}
+.pet-section-heading{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:20px 2px 10px}
+.pet-section-heading h3{font:600 18px 'Noto Serif SC',serif;color:#405443;margin-top:3px}
+.pet-section-heading>small{font-size:10px;color:#8f9689;text-align:right}
+.pet-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pet-stat-card{padding:12px;background:#fffdf7;border:1px solid #e7e3d7;border-radius:11px;min-width:0}
+.pet-stat-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pet-stat-icon{color:#829783;font-size:15px}.pet-stat-label{font-size:12px;color:#687467;flex:1}
+.pet-stat-head strong{font:600 15px 'DM Sans',sans-serif;color:#455747;white-space:nowrap}
+.pet-stat-head strong i{font-style:normal;font-size:9px;color:#9a9e93;margin-left:2px}
+.pet-stat-track{height:6px;border-radius:8px;background:#e9e9df;margin:10px 0 7px;overflow:hidden}
+.pet-stat-track span{display:block;height:100%;border-radius:8px}
+.pet-fill-affinity{background:#c99a91}.pet-fill-hunger{background:#8c9c72}.pet-fill-clean{background:#8da99c}
+.pet-stat-card>small{font-size:9px;color:#92988c;line-height:1.45}
+.pet-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pet-action-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:132px;padding:13px;border-radius:11px;border:1px solid #e5e1d6;background:#fffdf7;color:#465648;box-shadow:none;transition:background .15s,border-color .15s}
+.pet-action-card:active{transform:scale(.985);background:#f0f1e8}
+.pet-action-art{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#efeee3;font-size:18px;margin-bottom:8px}
 .pet-action-title{font:600 14px 'Noto Serif SC',serif}
-.pet-action-card small{font-size:9px;color:#9a9e91;margin-top:5px;line-height:1.4;min-height:24px}
-.pet-action-card b{font:600 10px 'DM Sans',sans-serif;color:#829783;margin-top:auto;padding-top:10px;letter-spacing:.04em}
-.pet-action-feed .pet-action-art{background:#f7eee1}.pet-action-touch .pet-action-art{background:#f2e9e8}.pet-action-clean .pet-action-art{background:#eaf0ec}
-.pet-room-note{display:flex;gap:11px;align-items:flex-start;margin-top:17px;padding:13px 15px;border-radius:11px;background:#eeeee5;color:#82897d}
-.pet-room-note>span{color:#a99563;font-size:16px}.pet-room-note p{font-size:10px;line-height:1.7}.pet-room-note strong{color:#627360;font-size:11px}
+.pet-action-card small{font-size:9px;color:#92988c;margin-top:4px;line-height:1.4;min-height:23px}
+.pet-action-card b{font:600 10px 'DM Sans',sans-serif;color:#718871;margin-top:auto;padding-top:8px}
+.pet-action-feed .pet-action-art{background:#f5eadc}.pet-action-touch .pet-action-art{background:#f1e8e6}.pet-action-clean .pet-action-art{background:#e8efea}
+.pet-room-note{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:11px 13px;border-radius:10px;background:#e9eadf;color:#7e887b}
+.pet-room-note>span{color:#a18e5f;font-size:15px}.pet-room-note p{font-size:10px;line-height:1.65}.pet-room-note strong{color:#5f735e;font-size:11px}
 @media(max-width:600px){
- #modal-pet.pet-modal{padding:0;align-items:stretch}
- #modal-pet .pet-modal-box{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
- .pet-modal-top{padding:calc(13px + env(safe-area-inset-top)) 17px 12px}
- .pet-modal-top h3{font-size:19px}
- .pet-modal-body{padding:13px 13px calc(18px + env(safe-area-inset-bottom))!important;overflow-y:auto}
- .pet-hero{grid-template-columns:minmax(0,1fr) 116px;gap:8px;min-height:180px;padding:19px 15px;border-radius:15px}
- .pet-name-line h2{font-size:23px}.pet-type-line{font-size:10px}.pet-mood{font-size:10px;margin-top:14px}
- .pet-upload-btn{font-size:10px;padding:7px 10px;margin-top:13px}
- .pet-portrait-ring{width:108px;height:108px;padding:5px}
- .pet-portrait-placeholder span{font-size:43px}.pet-portrait-placeholder small{font-size:5px}
- .pet-portrait-caption{font-size:6px}
- .pet-section-heading{margin:19px 2px 10px;align-items:end}.pet-section-heading h3{font-size:17px}.pet-section-heading>small{font-size:9px;text-align:right}
+ #modal-pet{padding:0!important;align-items:stretch!important}
+ #modal-pet .pet-modal-box{width:100%;height:100%;height:100dvh;max-height:100%;border:0;border-radius:0;box-shadow:none}
+ .pet-modal-top{padding:calc(11px + env(safe-area-inset-top)) 15px 11px}
+ .pet-modal-top h3{font-size:18px}
+ .pet-modal-body{padding:12px 12px calc(16px + env(safe-area-inset-bottom))!important}
+ .pet-hero{grid-template-columns:minmax(0,1fr) 104px;gap:7px;min-height:160px;padding:15px 12px;border-radius:12px}
+ .pet-name-line h2{font-size:21px}.pet-type-line{font-size:10px}.pet-mood{font-size:10px;margin-top:11px}
+ .pet-upload-btn{font-size:10px;padding:7px 9px;margin-top:10px}
+ .pet-portrait-ring{width:96px;height:96px;padding:4px}
+ .pet-portrait-placeholder span{font-size:39px}.pet-portrait-placeholder small{font-size:5px}
+ .pet-section-heading{margin:16px 1px 8px}.pet-section-heading h3{font-size:16px}.pet-section-heading>small{font-size:9px}
  .pet-stats-grid{grid-template-columns:1fr;gap:7px}
- .pet-stat-card{padding:11px 12px}
- .pet-stat-head{flex-wrap:nowrap}.pet-stat-track{margin:8px 0 5px}
- .pet-stat-card>small{font-size:9px}
- .pet-actions-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .pet-action-card{min-height:132px;padding:11px 9px;border-radius:11px}
- .pet-action-title{font-size:12px}.pet-action-card small{font-size:8px;min-height:31px}
- .pet-action-art{width:31px;height:31px;font-size:17px;margin-bottom:8px}
- .pet-room-note{margin-top:13px;padding:11px 12px}
+ .pet-stat-card{padding:10px 11px}
+ .pet-stat-track{margin:7px 0 5px}
+ .pet-actions-grid{grid-template-columns:1fr;gap:7px}
+ .pet-action-card{min-height:0;display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:9px;padding:10px 11px}
+ .pet-action-art{grid-row:1/3;margin:0;width:34px;height:34px}
+ .pet-action-title{grid-column:2;grid-row:1}
+ .pet-action-card small{grid-column:2;grid-row:2;min-height:0}
+ .pet-action-card b{grid-column:3;grid-row:1/3;padding:0;margin:0;white-space:nowrap}
+ .pet-room-note{margin-top:11px;padding:10px 11px}
 }
-@media(min-width:601px) and (max-width:820px){.pet-hero{grid-template-columns:1fr 165px}.pet-portrait-ring{width:145px;height:145px}}
+@media(min-width:601px) and (max-width:820px){.pet-hero{grid-template-columns:1fr 145px}.pet-portrait-ring{width:128px;height:128px}}
 </style>
 
 </head>
@@ -1287,13 +1286,36 @@ window.uploadPetPhoto(event)">
 };
 
 window.uploadPetPhoto = (event) => {
-  const file = event.target.files[0];
+  const file = event.target && event.target.files && event.target.files[0];
   if (!file) return;
+  if (!/^image\//i.test(file.type)) { alert('请选择图片文件。'); event.target.value=''; return; }
+  // Resize before storing: prevents huge camera photos from freezing localStorage/UI.
   const reader = new FileReader();
-  reader.onload = (e) => {
-    gameState.pet.image = e.target.result;
-    LS.set('hp_state', gameState);
-    window.renderPet();
+  reader.onerror = () => { alert('图片读取失败，请换一张图片再试。'); event.target.value=''; };
+  reader.onload = () => {
+    const img = new Image();
+    img.onerror = () => { alert('无法识别这张图片。'); event.target.value=''; };
+    img.onload = () => {
+      const maxSide = 900, scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      if (!ctx) { alert('当前浏览器无法处理图片。'); return; }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compact = canvas.toDataURL('image/jpeg', 0.76);
+      try {
+        gameState.pet.image = compact;
+        LS.set('hp_state', gameState);
+        window.renderPet();
+      } catch (err) {
+        gameState.pet.image = '';
+        alert('图片太大，无法保存到本地存档。请选一张较小的图片。');
+      }
+      canvas.width = 1; canvas.height = 1;
+      event.target.value = '';
+    };
+    img.src = reader.result;
   };
   reader.readAsDataURL(file);
 };
