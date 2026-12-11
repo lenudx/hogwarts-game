@@ -2738,7 +2738,7 @@ window.menuRegen = async () => {
     .slice(0, idx)
     .filter(x => x.role === 'assistant' || x.role === 'user')
     .map(x => (x.role === 'user' ? '玩家：' : '') + getMsgText(x))
-    .slice(-10)
+    .slice(-getArcanovaContextLimit())
     .join('\n\n');
 
   window.showLoading();
