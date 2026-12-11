@@ -5922,7 +5922,7 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
    const password=document.getElementById('hp-lg-password').value;
    if(!email||password.length<8)throw new Error('请输入有效邮箱，密码至少 8 位。');
    if(mode==='signup')await auth.signUp.email({name:document.getElementById('hp-lg-name').value.trim()||email.split('@')[0],email,password});
-   else await auth.signIn.email({email,password,rememberMe:true});
+   else await auth.signIn.email({email,password,rememberMe:false});
    await refresh();
   }catch(error){say(error.message||'登录失败，请稍后重试。',true);}
   finally{busy=false;submit.disabled=false;}
@@ -5935,8 +5935,17 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
  });
  document.getElementById('hp-lg-logout').addEventListener('click',async()=>{try{await auth.signOut();}catch(_){}user=null;setMode('login');authBox.hidden=false;entitlementBox.hidden=true;say('已退出账号。');});
  gate.hidden=false;
- try{auth=createAuthClient(AUTH,{fetchOptions:{credentials:'include'}});refresh();}
- catch(error){say('认证组件载入失败，请刷新页面。',true);}
+ authBox.hidden=false;entitlementBox.hidden=true;
+ submit.disabled=true;
+ try{
+  auth=createAuthClient(AUTH,{fetchOptions:{credentials:'include'}});
+  say('正在结束上一次登录会话…');
+  Promise.resolve(auth.signOut()).catch(()=>{}).finally(()=>{
+   user=null;setMode('login');authBox.hidden=false;entitlementBox.hidden=true;
+   submit.disabled=false;
+   say('为保护账号安全，请重新输入密码登录。浏览器可通过自己的密码管理器保存密码。');
+  });
+ }catch(error){submit.disabled=false;say('认证组件载入失败，请刷新页面。',true);}
  window.hpLicenseRefresh=refresh;
 })();
 </script>
