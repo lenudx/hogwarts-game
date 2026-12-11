@@ -4200,12 +4200,12 @@ window.toggleIntroMusic = () => {
   try {
     if (introMusicOn) {
       introMusicNodes.forEach(n=>{try{n.stop()}catch(e){}});
-      introMusicNodes=[]; if(introMusicCtx){introMusicCtx.close();introMusicCtx=null;}
+      introMusicNodes=[]; if(introMusicLoop){clearTimeout(introMusicLoop);introMusicLoop=null;} if(introMusicCtx){introMusicCtx.close();introMusicCtx=null;}
       introMusicOn=false; if(btn)btn.textContent='♫ 开启背景音乐'; return;
     }
     const Ctx=window.AudioContext||window.webkitAudioContext;
     if(!Ctx) { if(btn)btn.textContent='当前浏览器不支持音频'; return; }
-    introMusicCtx=new Ctx(); const ctx=introMusicCtx;
+    introMusicCtx=new Ctx(); const ctx=introMusicCtx; if(ctx.state==='suspended')ctx.resume();
     const master=ctx.createGain(); master.gain.value=.18; master.connect(ctx.destination);
     const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,440],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];
     const playTone=(freq,when,duration,volume,type)=>{
@@ -4240,8 +4240,8 @@ window.playIntroAnim = () => {
   let accumulated='',totalDelay=0;
   INTRO_SCRIPT.forEach(line=>{line.t.split('').forEach((ch,i)=>{const delay=totalDelay+i*62;introAnimTimers.push(setTimeout(()=>{if(!introAnimRunning)return;accumulated+=ch;textEl.innerHTML=esc(accumulated)+'<span class="cursor"></span>';},delay));});totalDelay+=line.t.length*62+line.pause;});
   introAnimTimers.push(setTimeout(()=>{if(!introAnimRunning)return;if(enterBtn)enterBtn.classList.add('show');},totalDelay+250));
-  // 尝试浏览器自动播放；若策略阻止，用户可点“开启背景音乐”。
-  window.toggleIntroMusic();
+  // 移动端浏览器通常禁止无手势自动播放；保留明确的音乐开启按钮。
+  const soundBtn=$('intro-sound');if(soundBtn)soundBtn.textContent='♫ 点击开启背景音乐';
 };
 window.skipIntroAnim=()=>{introAnimRunning=false;introAnimTimers.forEach(t=>clearTimeout(t));introAnimTimers=[];window.finishIntroAnim();};
 window.finishIntroAnim=()=>{
