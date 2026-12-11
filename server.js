@@ -143,7 +143,6 @@ app.post('/api/admin/licenses/generate',requireAdmin,async(req,res)=>{
   const note=String(req.body&&req.body.note||'').trim().slice(0,240);
   try{
     const generated=[];
-    await db.query('BEGIN');
     const client=await db.connect();
     try{
       await client.query('BEGIN');
