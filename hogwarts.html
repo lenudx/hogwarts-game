@@ -1001,6 +1001,58 @@ html[data-hp-theme="midnight"] input,html[data-hp-theme="midnight"] textarea,htm
 @media(prefers-reduced-motion:reduce){.music-art{animation:none!important}}
 html.hp-reduce-motion .music-art{animation:none!important}
 </style>
+<style id="hogwarts-settings-editorial">
+.settings-editorial-hero{height:190px;position:relative;overflow:hidden;border-radius:18px;margin:0 0 22px;background:#33443a;color:#fff;isolation:isolate}
+.settings-editorial-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.78)}
+.settings-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,29,23,.83),rgba(18,29,23,.35) 68%,rgba(18,29,23,.12));z-index:-1}
+.settings-hero-copy{position:absolute;left:22px;right:18px;bottom:19px;max-width:560px}
+.settings-hero-copy>span{font-size:9px;letter-spacing:.2em;color:#e2e9df;opacity:.9}
+.settings-hero-copy h3{font:600 25px 'Playfair Display','Noto Serif SC',serif;margin:7px 0;color:#fff}
+.settings-hero-copy p{font-size:11px;line-height:1.65;color:#f0f1e9;margin:0;max-width:470px}
+.settings-hero-library>img{object-position:center 43%}
+.settings-section-heading{display:flex;align-items:center;justify-content:space-between;margin:5px 1px 11px;color:var(--text-main)}
+.settings-section-heading b{display:block;font-size:15px}
+.settings-section-heading small,.settings-section-heading>span{display:block;color:var(--text-dim);font-size:9px;letter-spacing:.15em;margin-top:3px}
+.settings-profile-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:13px}
+.settings-profile-row select{min-width:0;width:100%;height:42px;border-radius:11px;padding:0 11px}
+.settings-profile-row button,.settings-import-row button{min-height:40px;padding:8px 12px;border-radius:11px;white-space:nowrap}
+.settings-form-card{padding:17px;border:1px solid var(--border-dim);border-radius:17px;background:var(--hp-card);box-shadow:0 8px 22px var(--hp-shadow)}
+.settings-field-intro{margin-bottom:12px}.settings-field-intro b{display:block;font-size:14px;color:var(--text-main)}.settings-field-intro small,.settings-helper-note{font-size:11px;line-height:1.65;color:var(--text-dim)}
+.settings-form-card .field{margin-bottom:14px}.settings-form-card .field label{font-size:12px;font-weight:650}.settings-form-card .field small{font-size:10px;line-height:1.5;color:var(--text-dim)}
+.field-hint{float:right;color:var(--text-dim);font-weight:400}
+.settings-model-row{display:flex;gap:8px}.settings-model-row input{min-width:0;flex:1}.settings-model-row button{border-radius:10px;padding:8px 12px;white-space:nowrap}
+.settings-save-button{width:100%;padding:12px!important;border-radius:12px!important;margin-top:3px}
+.settings-danger-zone{display:grid;gap:8px;margin-top:16px;padding:14px;border:1px solid color-mix(in srgb,#b46f68 35%,var(--border-dim));border-radius:15px;background:color-mix(in srgb,#b46f68 5%,var(--hp-card))}
+.settings-danger-zone b{font-size:13px}.settings-danger-zone small{font-size:10px;color:var(--text-dim);margin-bottom:3px}
+.settings-danger-zone button{min-height:38px;border-radius:10px}.settings-maintain-button{background:var(--hp-input);border:1px solid var(--border-dim);color:var(--text-main)}
+.settings-import-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.settings-import-row button{white-space:normal;line-height:1.35}
+.settings-helper-note{margin:9px 2px 15px;padding:10px 12px;border-left:2px solid var(--hp-accent);background:var(--hp-input);border-radius:0 9px 9px 0}
+.settings-entry-list{display:grid;gap:10px}
+.settings-redeem-hero{height:205px}
+.redeem-ticket{display:flex;align-items:center;gap:14px;padding:15px 17px;margin:0 0 13px;border:1px dashed var(--hp-accent);border-radius:15px;background:color-mix(in srgb,var(--hp-accent-soft) 16%,var(--hp-card))}
+.redeem-ticket-mark{width:45px;height:45px;flex:0 0 45px;border-radius:50%;display:grid;place-items:center;background:var(--hp-accent);color:#fff;font-size:25px}
+.redeem-ticket-copy span{font-size:8px;letter-spacing:.18em;color:var(--text-dim);display:block}
+.redeem-ticket-copy b{display:block;font-size:13px;margin:4px 0;color:var(--text-main)}
+.redeem-ticket-copy small{display:block;font-size:10px;color:var(--text-dim)}
+.redeem-form #redeem-status{min-height:20px;margin-top:10px;text-align:center;font-size:12px;font-weight:650;color:var(--hp-accent)}
+.settings-tabs{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;padding:8px 10px!important;white-space:nowrap}
+.settings-tabs button{flex:0 0 auto;min-width:68px;padding:10px 12px!important;border-radius:10px!important;font-size:12px}
+.settings-tabs button.active{background:var(--hp-accent)!important;color:#fff!important}
+#tab-world .field,#tab-preset .field{margin-bottom:0}
+#world-list,#preset-list{min-width:0}
+@media(max-width:620px){
+ .settings-editorial-hero{height:165px;border-radius:14px;margin-bottom:17px}
+ .settings-hero-copy{left:16px;bottom:15px}.settings-hero-copy h3{font-size:22px}.settings-hero-copy p{font-size:10px;max-width:95%}
+ .settings-profile-row{grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+ .settings-profile-row button{padding:7px 8px;font-size:11px;min-width:0}
+ .settings-import-row{grid-template-columns:1fr}
+ .settings-form-card{padding:13px}
+ .settings-model-row{flex-wrap:wrap}.settings-model-row input{flex-basis:100%}.settings-model-row button{width:100%}
+ .settings-tabs{margin:0 -4px}
+}
+@media(min-width:900px){.settings-editorial-hero{height:220px}.settings-form-card{padding:22px}.settings-editorial-hero>img{object-position:center 48%}}
+</style>
 </head>
 <body>
 
@@ -1173,55 +1225,37 @@ html.hp-reduce-motion .music-art{animation:none!important}
     </div>
     <div class="modal-body">
       <div class="tab-pane active" id="tab-api">
-        <div class="field" style="display:flex;gap:6px;align-items:center;">
-          <label style="flex-shrink:0;">API 配置</label>
-          <select id="api-profile-select" style="flex:1;" onchange="window.switchApiProfile(this.value)"></select>
-          <button class="primary" onclick="window.newApiProfile()" style="padding:6px 10px;">新建</button>
-          <button class="danger" onclick="window.deleteApiProfile()" style="padding:6px 10px;">删</button>
+        <section class="settings-editorial-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg" alt="Hogwarts castle" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE WIZARDING NETWORK · CONNECTIONS</span><h3>魔法连接台</h3><p>管理模型服务、接口地址与连接配置。不同服务可分别保存。</p></div></section>
+        <div class="settings-section-heading"><div><b>连接配置</b><small>API PROFILES</small></div><span>01 / CONNECT</span></div>
+        <div class="settings-profile-row"><select id="api-profile-select" onchange="window.switchApiProfile(this.value)"></select><button class="primary" onclick="window.newApiProfile()">＋ 新建配置</button><button class="danger" onclick="window.deleteApiProfile()">删除</button></div>
+        <div class="settings-form-card">
+          <div class="settings-field-intro"><b>服务端点</b><small>填写兼容 OpenAI Chat Completions 格式的接口地址。</small></div>
+          <div class="field"><label for="cfg-url">API 地址</label><input id="cfg-url" type="url" placeholder="https://api.example.com/v1/chat/completions"></div>
+          <div class="field"><label for="cfg-key">API Key</label><input id="cfg-key" type="password" autocomplete="off" placeholder="粘贴你的 API Key"><small>密钥仅保存在当前浏览器本地，请勿在公共设备上保存。</small></div>
+          <div class="field"><label for="cfg-model">模型名称</label><div class="settings-model-row"><input id="cfg-model" placeholder="例如：gpt-4o-mini"><button type="button" onclick="window.fetchModels()">↻ 拉取模型</button></div><div id="model-list"></div></div>
+          <div class="field"><label for="cfg-temp">创作温度 <span class="field-hint">0.0 – 2.0</span></label><input id="cfg-temp" type="number" step="0.1" min="0" max="2"></div>
+          <button class="primary settings-save-button" onclick="window.saveApiConfig()">保存连接配置</button>
         </div>
-        <div class="field"><label>接口地址</label><input id="cfg-url" placeholder="https://api.example.com/v1/chat/completions"></div>
-        <div class="field"><label>API Key</label><input id="cfg-key" type="password" placeholder="sk-..."></div>
-        <div class="field">
-          <label>模型名</label>
-          <div style="display:flex;gap:6px;">
-            <input id="cfg-model" placeholder="gpt-4o-mini" style="flex:1;">
-            <button onclick="window.fetchModels()" style="padding:8px;white-space:nowrap;">拉取模型</button>
-          </div>
-          <div id="model-list" style="margin-top:6px;font-size:11px;color:var(--text-dim);"></div>
-        </div>
-        <div class="field"><label>温度 (0~2)</label><input id="cfg-temp" type="number" step="0.1" min="0" max="2"></div>
-        <button class="primary" style="width:100%;padding:10px" onclick="window.saveApiConfig()">保存当前 API 配置</button>
-        <button class="primary" style="width:100%;padding:10px;margin-top:10px;" onclick="window.resetGame()">🔄 重新开局（保留 API 和设置）</button>
-        <button class="danger" style="width:100%;padding:8px;margin-top:10px;" onclick="window.resetAllData()">⚠ 数据本地缓存（如果卡死点这里）</button>
+        <div class="settings-danger-zone"><b>游戏维护</b><small>以下操作会影响当前游戏进度，请谨慎使用。</small><button class="settings-maintain-button" onclick="window.resetGame()">重新开局 · 保留 API 与设置</button><button class="danger" onclick="window.resetAllData()">清除本地缓存数据</button></div>
       </div>
       <!-- 世界书 -->
       <div class="tab-pane" id="tab-world">
-        <div class="field" style="display:flex;gap:6px;align-items:center;">
-          <select id="worldbook-select" style="flex:1;" onchange="window.switchWorldbook(this.value)"></select>
-          <button class="primary" onclick="window.newWorldbook()" style="padding:6px 10px;">新建</button>
-          <button class="danger" onclick="window.deleteWorldbook()" style="padding:6px 10px;">删</button>
-        </div>
-        <div style="display:flex;gap:6px;margin-bottom:10px;">
-          <input type="file" id="import-world-json" accept=".json" style="display:none;" onchange="window.importWorldbook(event)">
-          <button style="flex:1;" onclick="document.getElementById('import-world-json').click()">📂 导入酒馆世界书 JSON</button>
-          <button class="primary" onclick="window.addWorldEntry()">+ 新增条目</button>
-        </div>
-        <div id="world-list"></div>
+        <section class="settings-editorial-hero settings-hero-library"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Harry_Potter%27s_Library.jpg" alt="A historic library interior" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE RESTRICTED SECTION · LORE ARCHIVE</span><h3>世界书档案馆</h3><p>收纳人物背景、地点设定、历史事件与世界规则，让故事拥有连续的记忆。</p></div></section>
+        <div class="settings-section-heading"><div><b>当前世界书</b><small>WORLD KNOWLEDGE</small></div><span>02 / ARCHIVE</span></div>
+        <div class="settings-profile-row"><select id="worldbook-select" onchange="window.switchWorldbook(this.value)"></select><button class="primary" onclick="window.newWorldbook()">＋ 新建世界书</button><button class="danger" onclick="window.deleteWorldbook()">删除</button></div>
+        <div class="settings-import-row"><input type="file" id="import-world-json" accept=".json" style="display:none;" onchange="window.importWorldbook(event)"><button onclick="document.getElementById('import-world-json').click()">↥ 导入酒馆世界书 JSON</button><button class="primary" onclick="window.addWorldEntry()">＋ 新增设定条目</button></div>
+        <p class="settings-helper-note">建议将设定拆分为短条目，并使用人物名、地点名或专有名词作为关键词，便于剧情触发。</p>
+        <div id="world-list" class="settings-entry-list"></div>
       </div>
 
       <!-- 预设 -->
       <div class="tab-pane" id="tab-preset">
-        <div class="field" style="display:flex;gap:6px;align-items:center;">
-          <select id="preset-select" style="flex:1;" onchange="window.switchPreset(this.value)"></select>
-          <button class="primary" onclick="window.newPreset()" style="padding:6px 10px;">新建</button>
-          <button class="danger" onclick="window.deletePreset()" style="padding:6px 10px;">删</button>
-        </div>
-        <div style="display:flex;gap:6px;margin-bottom:10px;">
-          <input type="file" id="import-preset-json" accept=".json" style="display:none;" onchange="window.importPreset(event)">
-          <button style="flex:1;" onclick="document.getElementById('import-preset-json').click()">📂 导入酒馆预设 JSON</button>
-          <button class="primary" onclick="window.addPresetEntry()">+ 新增条目</button>
-        </div>
-        <div id="preset-list"></div>
+        <section class="settings-editorial-hero settings-hero-library"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Harry_Potter%27s_Library.jpg" alt="Historic library bookshelves" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>WRITING DESK · PROMPT COLLECTION</span><h3>叙事预设工坊</h3><p>管理角色扮演指令、语气、输出格式与叙事规则。切换预设即可切换故事的表达方式。</p></div></section>
+        <div class="settings-section-heading"><div><b>预设管理</b><small>PERSONAL PROMPT LIBRARY</small></div><span>03 / PROMPTS</span></div>
+        <div class="settings-profile-row"><select id="preset-select" onchange="window.switchPreset(this.value)"></select><button class="primary" onclick="window.newPreset()">＋ 新建预设</button><button class="danger" onclick="window.deletePreset()">删除</button></div>
+        <div class="settings-import-row"><input type="file" id="import-preset-json" accept=".json" style="display:none;" onchange="window.importPreset(event)"><button onclick="document.getElementById('import-preset-json').click()">↥ 导入酒馆预设 JSON</button><button class="primary" onclick="window.addPresetEntry()">＋ 新增提示词条目</button></div>
+        <p class="settings-helper-note">预设决定 AI 如何叙述与回应；世界书保存“故事里有什么”。两者分开管理更容易维护长篇剧情。</p>
+        <div id="preset-list" class="settings-entry-list"></div>
       </div>
 
       <!-- 美化 -->
@@ -1267,10 +1301,9 @@ html.hp-reduce-motion .music-art{animation:none!important}
 </div>
 
 <div class="tab-pane" id="tab-redeem">
-  <div class="save-safety-note" style="margin:4px 0 14px;"><b>神秘兑换处</b><span>输入特别兑换码领取系统奖励。每个兑换码只能使用一次。</span></div>
-  <div class="field"><label>输入兑换码</label><input id="redeem-code-input" placeholder="请输入神秘代码…"></div>
-  <button class="primary" style="width:100%;padding:12px;" onclick="window.redeemCode()">立即兑换</button>
-  <div id="redeem-status" style="margin-top:12px;font-size:13px;text-align:center;font-weight:600;"></div>
+  <section class="settings-editorial-hero settings-redeem-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg" alt="Hogwarts castle at dusk" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE OWL POST · SPECIAL DELIVERY</span><h3>霍格莫德秘密兑换处</h3><p>输入收到的特别口令，领取属于你的旅程惊喜。</p></div></section>
+  <div class="redeem-ticket"><div class="redeem-ticket-mark">✧</div><div class="redeem-ticket-copy"><span>REWARD VOUCHER</span><b>一封尚未拆开的魔法来信</b><small>每个兑换码仅可使用一次，请确认输入无误。</small></div></div>
+  <div class="settings-form-card redeem-form"><div class="field"><label for="redeem-code-input">兑换口令</label><input id="redeem-code-input" autocomplete="off" placeholder="输入你的专属兑换码…"></div><button class="primary settings-save-button" onclick="window.redeemCode()">验证并领取奖励</button><div id="redeem-status" role="status" aria-live="polite"></div></div>
 </div>
 <div class="tab-pane" id="tab-music">
   <section class="music-studio-head"><div><span class="music-eyebrow">HOGWARTS RADIO · PERSONAL COLLECTION</span><h3>留声室</h3><p>为这段旅程选一段合适的旋律。</p></div><div class="music-head-mark">♫</div></section>
