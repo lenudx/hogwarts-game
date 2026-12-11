@@ -402,6 +402,12 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .msg-resend-btn:active{transform:scale(.97);background:rgba(111,132,102,.18)}
 .msg.user .msg-resend-btn{display:inline-flex}
 #msg-menu-overlay #menu-btn-resend{border-color:rgba(111,132,102,.3);color:#5c7054;background:rgba(111,132,102,.09)}
+.msg-inline-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:4px;margin:9px 0 0 auto;width:100%;clear:both}
+.msg-inline-btn{display:inline-flex;align-items:center;justify-content:center;min-height:25px;padding:3px 7px;border:1px solid rgba(125,139,122,.22);border-radius:7px;background:rgba(255,255,255,.58);color:#778273;font-size:10px;line-height:1.2;white-space:nowrap;box-shadow:none}
+.msg-inline-btn:active{transform:scale(.96)}
+.msg-inline-btn.msg-action-primary{color:#61795e;background:rgba(126,151,119,.10);border-color:rgba(111,132,102,.28)}
+.msg-inline-btn.msg-action-delete{color:#b87972;border-color:rgba(190,125,117,.22);background:rgba(190,125,117,.06)}
+@media(max-width:480px){.msg-inline-actions{gap:3px;margin-top:7px}.msg-inline-btn{font-size:9px;padding:3px 6px;min-height:24px}}
 </style>
 
 <!-- INS-INSPIRED HOGWARTS UI REFRESH: visual layer only; gameplay logic untouched -->
@@ -2007,21 +2013,28 @@ function makeMsgEl(role, text) {
   content.className = 'msg-content';
   content.textContent = text;
   d.appendChild(content);
-  if (role === 'user') {
-    const resend = document.createElement('button');
-    resend.type = 'button';
-    resend.className = 'msg-resend-btn';
-    resend.textContent = '↻ 重说';
-    resend.setAttribute('aria-label', '重新发送这条消息并请求 AI 回复');
-    resend.title = '重新发送给 AI，让 AI 接着回复';
-    resend.addEventListener('click', (e) => {
+  const actions = document.createElement('div');
+  actions.className = 'msg-inline-actions';
+  const addAction = (label, action, extraClass='') => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'msg-inline-btn ' + extraClass;
+    btn.textContent = label;
+    btn.addEventListener('click', (e) => {
       e.preventDefault(); e.stopPropagation();
-      window.resendUserMessage(Number(d.dataset.idx));
+      window.handleInlineMessageAction(Number(d.dataset.idx), action);
     });
-    d.appendChild(resend);
-  }
+    actions.appendChild(btn);
+  };
+  addAction('↻ 重说', role === 'user' ? 'resend' : 'regen', 'msg-action-primary');
+  addAction('‹ 上一条', 'previous');
+  addAction('下一条 ›', 'next');
+  if (role === 'user') addAction('✎ 修改', 'edit');
+  addAction('删除', 'delete', 'msg-action-delete');
+  d.appendChild(actions);
   return d;
 }
+
 function getMsgText(m) {
   if (m.versions && Array.isArray(m.versions)) {
     return m.versions[m.activeVersion || 0] || '';
@@ -2065,15 +2078,13 @@ window.renderStory = () => {
     const el = makeMsgEl(m.role, text);
     el.dataset.idx = i;
 
-    if (m.role === 'assistant') {
-  const verCount = m.versions.length;
-  if (verCount > 1) {
-    const badge = document.createElement('span');
-    badge.className = 'msg-ver-badge';
-    badge.textContent = (m.activeVersion + 1) + ' / ' + verCount;
-    el.appendChild(badge);
-  }
-}
+    const verCount = m.versions.length;
+    if (verCount > 1) {
+      const badge = document.createElement('span');
+      badge.className = 'msg-ver-badge';
+      badge.textContent = (m.activeVersion + 1) + ' / ' + verCount;
+      el.appendChild(badge);
+    }
 // ★ 核心修复：移到外面，不管是AI还是玩家，都绑定手势
 attachMsgGestures(el, i);
     box.appendChild(el);
@@ -2166,6 +2177,27 @@ window.menuResend = () => {
   window.hideMesMenu();
   window.resendUserMessage(idx);
 };
+window.handleInlineMessageAction = (idx, action) => {
+  const m = displayHistory[idx];
+  if (!m) return;
+  if (action === 'resend') return window.resendUserMessage(idx);
+  if (action === 'regen') {
+    if (m.role !== 'assistant') return;
+    menuTargetIdx = idx;
+    return window.menuRegen();
+  }
+  if (action === 'previous') return window.changeMsgVersion(idx, -1);
+  if (action === 'next') return window.changeMsgVersion(idx, 1);
+  if (action === 'edit') {
+    if (m.role !== 'user') return;
+    menuTargetIdx = idx;
+    return window.menuEdit();
+  }
+  if (action === 'delete') {
+    menuTargetIdx = idx;
+    return window.menuDelete();
+  }
+};
 
 window.showMesMenu = (idx) => {
   if (idx < 0 || !displayHistory[idx]) return;
@@ -2221,17 +2253,20 @@ window.menuEdit = () => {
   const idx = menuTargetIdx;
   if (idx < 0 || !displayHistory[idx]) return;
   const m = displayHistory[idx];
+  if (m.role !== 'user') { alert('AI 的叙事内容不可修改。'); return; }
   ensureVersions(m);
   const cur = getMsgText(m);
-  const newText = prompt('修改内容：', cur);
+  const newText = prompt('修改你的消息：', cur);
   if (newText === null) return;
   if (!newText.trim()) { alert('内容不能为空'); return; }
-  m.versions[m.activeVersion] = newText;
+  m.versions.push(newText.trim());
+  m.activeVersion = m.versions.length - 1;
   LS.set('hp_display', displayHistory);
   window.renderStory();
-  window.hideMesMenu(); // 操作完再关闭
+  window.hideMesMenu();
 };
 
+// 再说一个（重新生成）
 // 再说一个（重新生成）
 window.menuRegen = async () => {
   const idx = menuTargetIdx;
@@ -2370,19 +2405,20 @@ if (data.npc_profiles && typeof data.npc_profiles === 'object') {
   }
 };
 
-// 左右滑动切版本
-window.swipeMsg = (idx, dir) => {
+// 上一条 / 下一条版本切换：玩家与 AI 消息均可切换
+window.changeMsgVersion = (idx, dir) => {
   const m = displayHistory[idx];
-  if (!m || m.role !== 'assistant') return;
+  if (!m || (m.role !== 'assistant' && m.role !== 'user')) return;
   ensureVersions(m);
-  if (m.versions.length < 2) return;
   const newVer = (m.activeVersion || 0) + dir;
   if (newVer < 0 || newVer >= m.versions.length) return;
   m.activeVersion = newVer;
   LS.set('hp_display', displayHistory);
   window.renderStory();
 };
+window.swipeMsg = (idx, dir) => window.changeMsgVersion(idx, dir);
 
+// ==================== 学院论坛 ====================
 // ==================== 学院论坛 ====================
 window.renderForum=()=>{
  const box=$('forum-body');if(!box)return;const posts=gameState.forum||[];const hero='<section class="forum-photo-hero"><div class="forum-photo-copy"><span>HOGWARTS STUDENT GAZETTE</span><h4>城堡里的声音，都值得被听见。</h4><p>课程、魁地奇、秘密传闻与日常琐事。</p></div></section><div class="forum-feed-heading"><strong>学院公共讨论</strong><small>'+posts.length+' 条话题</small></div>';
