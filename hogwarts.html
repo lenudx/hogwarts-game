@@ -998,8 +998,9 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 <style id="hogwarts-global-theme-system">
 /* Four complete game-wide skins: every surface reads the active theme tokens. */
 :root{--hp-page:#f6f5ef;--hp-surface:#fffefa;--hp-card:#fff;--hp-input:#f7f8f3;--hp-shadow:rgba(61,74,59,.08);--hp-accent:#829783;--hp-accent-soft:#9caf9b}
-html,body,#app{background-color:var(--hp-page)!important;color:var(--text-main)!important}
-body{background-image:radial-gradient(ellipse at 50% -12%,var(--hp-surface),var(--hp-page) 72%)!important}
+html,body{background-color:var(--hp-page)!important;color:var(--text-main)!important}
+body{background-color:var(--hp-page)!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;background-attachment:fixed!important}
+#app{background:transparent!important;color:var(--text-main)!important}
 #app,.app-main,#main-content,#story,.workspace-topline,.bottom-nav,.mobile-bottom-nav{color:var(--text-main)}
 .app-header,header.app-header,#sidebar,.workspace-topline,.bottom-nav,.mobile-bottom-nav{background:var(--hp-surface)!important;color:var(--text-main)!important;border-color:var(--border-dim)!important}
 #sidebar{box-shadow:5px 0 24px var(--hp-shadow)!important}
@@ -1352,6 +1353,11 @@ html[data-hp-theme="midnight"] input,html[data-hp-theme="midnight"] textarea,htm
 html[data-hp-theme="midnight"] th{background:#34415e!important;color:#e9e8f3!important}
 html[data-hp-theme="midnight"] .card,html[data-hp-theme="midnight"] .forum-post,html[data-hp-theme="midnight"] .profile-card{background:#27334e!important;color:#e9e8f3!important}
 @media(max-width:600px){.theme-choice{min-height:64px;padding:10px!important}.theme-choice-grid{gap:8px!important}}
+/* Let the built-in photographic wallpaper show through the app canvas. */
+html,body{min-height:100%;background-color:var(--hp-page)!important}
+#app,#main-content,#story,.story-area,.chat-area{background-color:transparent!important}
+.workspace-topline{background:color-mix(in srgb,var(--hp-surface) 88%,transparent)!important;backdrop-filter:blur(12px)}
+.app-header,#sidebar,.bottom-nav,.mobile-bottom-nav{backdrop-filter:blur(16px)}
 </style>
 
 </head>
@@ -4024,6 +4030,28 @@ audio.addEventListener('ended', () => { window.nextTrack(); });
 function formatTime(seconds) { if (isNaN(seconds)) return '0:00'; const m = Math.floor(seconds / 60); const s = Math.floor(seconds % 60); return `${m}:${s < 10 ? '0' : ''}${s}`; }
 
 // ==================== 主题与阅读偏好 ====================
+const BEAUTIFY_WALLPAPERS = {
+  sage:'https://cdn.tangra.link/images/VerdantLibrary.webp',
+  parchment:'https://www.ilrestodelcarlino.it/image-service/version/c%3AMzMyNmRmOWItZjA2ZS00%3AOWItZjA2ZS00YTk1NjIz/viaggio-nel-fascino-dei-documenti-dellarchivio-di-stato.jpeg',
+  midnight:'https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg',
+  rose:'https://media-photos.depop.com/b1/16385824/1892299792_743e4c96d44848afb1face3df893af65/U6.jpg'
+};
+const BEAUTIFY_WALLPAPER_OVERLAYS = {
+  sage:'linear-gradient(135deg,rgba(18,38,25,.34),rgba(28,43,30,.18))',
+  parchment:'linear-gradient(135deg,rgba(54,34,17,.42),rgba(91,61,33,.18))',
+  midnight:'linear-gradient(135deg,rgba(8,13,31,.52),rgba(20,25,52,.34))',
+  rose:'linear-gradient(135deg,rgba(61,35,52,.32),rgba(99,55,75,.16))'
+};
+window.applyBeautifyWallpaper = (customUrl) => {
+  const key=document.documentElement.dataset.hpTheme||beautifySettings.theme||'sage';
+  const url=customUrl||BEAUTIFY_WALLPAPERS[key]||BEAUTIFY_WALLPAPERS.sage;
+  const overlay=customUrl?'linear-gradient(135deg,rgba(20,25,22,.30),rgba(20,25,22,.18))':(BEAUTIFY_WALLPAPER_OVERLAYS[key]||BEAUTIFY_WALLPAPER_OVERLAYS.sage);
+  document.body.style.setProperty('background-image',overlay+',url("'+String(url).replace(/"/g,'%22')+'")','important');
+  document.body.style.setProperty('background-size','cover','important');
+  document.body.style.setProperty('background-position','center center','important');
+  document.body.style.setProperty('background-repeat','no-repeat','important');
+  document.body.style.setProperty('background-attachment','fixed','important');
+};
 const BEAUTIFY_THEMES = {
   sage:{bg:'#eef1e9',mid:'#f8faf4',light:'#e3e9dc',border:'#d5ddce',text:'#344438',dim:'#788779',accent:'#617b60',accent2:'#9eaf91',surface:'#f8faf4',card:'#ffffff',input:'#f1f4ec',shadow:'rgba(49,75,52,.10)'},
   parchment:{bg:'#eee2cd',mid:'#fbf4e7',light:'#e6d5b9',border:'#d8c5a5',text:'#493a2b',dim:'#8d7a62',accent:'#80563d',accent2:'#b58a5a',surface:'#f8efdf',card:'#fffaf0',input:'#f1e6d2',shadow:'rgba(91,62,34,.13)'},
@@ -4031,8 +4059,9 @@ const BEAUTIFY_THEMES = {
   rose:{bg:'#f2e9ed',mid:'#fff8fa',light:'#eadce3',border:'#dfcbd5',text:'#493b46',dim:'#917f8b',accent:'#98677f',accent2:'#c49aaa',surface:'#fff8fa',card:'#fffdfd',input:'#f5edf1',shadow:'rgba(99,58,79,.12)'}
 };
 window.applyBeautifyTheme = (key) => {
-  const t=BEAUTIFY_THEMES[key]||BEAUTIFY_THEMES.sage, root=document.documentElement;
-  root.dataset.hpTheme=BEAUTIFY_THEMES[key]?key:'sage';
+  const activeKey=BEAUTIFY_THEMES[key]?key:'sage';
+  const t=BEAUTIFY_THEMES[activeKey], root=document.documentElement;
+  root.dataset.hpTheme=activeKey;
   root.style.setProperty('--hp-page',t.bg);root.style.setProperty('--hp-surface',t.surface);root.style.setProperty('--hp-card',t.card);root.style.setProperty('--hp-input',t.input);root.style.setProperty('--hp-shadow',t.shadow);root.style.setProperty('--hp-accent',t.accent);root.style.setProperty('--hp-accent-soft',t.accent2);
   root.style.setProperty('--bg-deep',t.bg);root.style.setProperty('--bg-mid',t.mid);root.style.setProperty('--bg-light',t.light);
   root.style.setProperty('--border-dim',t.border);root.style.setProperty('--border-glow',t.accent2);
@@ -4040,19 +4069,19 @@ window.applyBeautifyTheme = (key) => {
   root.style.setProperty('--accent-blue',t.accent);root.style.setProperty('--accent-cyan',t.accent2);root.style.setProperty('--accent-orange',t.accent);
   root.style.setProperty('--success',t.accent);root.style.setProperty('--accent-glow',t.accent+'22');
   document.body.style.backgroundColor=t.bg;
-  if(!beautifySettings.wallpaper) document.body.style.setProperty('background-image','radial-gradient(ellipse at 50% -15%,'+t.mid+' 0%,'+t.bg+' 72%)','important');
-  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===key));
+  window.applyBeautifyWallpaper(beautifySettings.wallpaper||null);
+  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===activeKey));
 };
 // 页面载入时立即应用已保存的全站主题，不必先打开设置窗口。
 window.applyBeautifyTheme(beautifySettings.theme||'sage');
-if(beautifySettings.wallpaper) document.body.style.setProperty('background-image','linear-gradient(135deg,rgba(30,40,34,.12),rgba(30,40,34,.2)),url("'+String(beautifySettings.wallpaper).replace(/"/g,'%22')+'")','important');
+if(beautifySettings.wallpaper) window.applyBeautifyWallpaper(beautifySettings.wallpaper);
 window.setBeautifyTheme = (key) => {beautifySettings.theme=key;window.applyBeautifyTheme(key);LS.set('hp_beautify',beautifySettings);};
 window.applyBeautifyOption = (key,value) => {
   if(key==='fontScale'){beautifySettings.fontScale=Number(value);document.documentElement.style.setProperty('--hp-font-scale',(Number(value)/100));const el=$('val-font-scale');if(el)el.textContent=value+'%';}
   if(key==='storyWidth'){beautifySettings.storyWidth=Number(value);document.documentElement.style.setProperty('--hp-story-width',value+'px');const el=$('val-story-width');if(el)el.textContent=Number(value)<=760?'窄版':Number(value)>=1000?'宽版':'标准';}
   if(key==='reduceMotion'){beautifySettings.reduceMotion=!!value;document.documentElement.classList.toggle('hp-reduce-motion',!!value);}
 };
-window.clearBeautifyWallpaper = () => {beautifySettings.wallpaper='';document.body.style.removeProperty('background-image');window.applyBeautifyTheme(beautifySettings.theme||'sage');const el=$('cfg-wallpaper');if(el)el.value='';};
+window.clearBeautifyWallpaper = () => {beautifySettings.wallpaper='';window.applyBeautifyTheme(beautifySettings.theme||'sage');LS.set('hp_beautify',beautifySettings);const el=$('cfg-wallpaper');if(el)el.value='';};
 // ==================== 美化设置 ====================
 window.renderBeautifyUI = () => {
   beautifySettings = Object.assign({brightness:100,contrast:100,blur:0,wallpaper:'',theme:'sage',fontScale:100,storyWidth:900,reduceMotion:false},beautifySettings||{});
@@ -4064,15 +4093,15 @@ window.renderBeautifyUI = () => {
   window.applyBeautifyTheme(beautifySettings.theme);
   window.applyBeautifyOption('fontScale',beautifySettings.fontScale);window.applyBeautifyOption('storyWidth',beautifySettings.storyWidth);window.applyBeautifyOption('reduceMotion',beautifySettings.reduceMotion);
   applyFilter('brightness',beautifySettings.brightness);applyFilter('contrast',beautifySettings.contrast);applyFilter('blur',beautifySettings.blur);
-  if(beautifySettings.wallpaper) document.body.style.setProperty('background-image','linear-gradient(135deg,rgba(30,40,34,.12),rgba(30,40,34,.2)),url("'+String(beautifySettings.wallpaper).replace(/"/g,'%22')+'")','important');
+  window.applyBeautifyWallpaper(beautifySettings.wallpaper||null);
 };
 window.applyFilter = (type, value) => {
   if (type === 'brightness') { document.documentElement.style.setProperty('--app-brightness', value + '%'); $('val-brightness').textContent = value + '%'; beautifySettings.brightness = parseInt(value); }
   else if (type === 'contrast') { document.documentElement.style.setProperty('--app-contrast', value + '%'); $('val-contrast').textContent = value + '%'; beautifySettings.contrast = parseInt(value); }
   else if (type === 'blur') { document.documentElement.style.setProperty('--app-blur', value + 'px'); $('val-blur').textContent = value + 'px'; beautifySettings.blur = parseInt(value); }
 };
-window.applyWallpaper = (url) => { if (!url) return; beautifySettings.wallpaper = url; document.body.style.setProperty('background-image', 'linear-gradient(135deg,rgba(30,40,34,.12),rgba(30,40,34,.2)),url("'+String(url).replace(/"/g,'%22')+'")', 'important'); window.pushDisplay('system', '✓ 壁纸已更新'); };
-window.uploadWallpaper = (event) => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { beautifySettings.wallpaper = e.target.result; document.body.style.setProperty('background-image','linear-gradient(135deg,rgba(30,40,34,.12),rgba(30,40,34,.2)),url("'+String(e.target.result).replace(/"/g,'%22')+'")','important'); window.pushDisplay('system', '✓ 本地壁纸已应用'); }; reader.readAsDataURL(file); };
+window.applyWallpaper = (url) => { if (!url) return; beautifySettings.wallpaper = url; window.applyBeautifyWallpaper(url); LS.set('hp_beautify',beautifySettings); window.pushDisplay('system', '✓ 壁纸已更新'); };
+window.uploadWallpaper = (event) => { const file = event.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = (e) => { beautifySettings.wallpaper = e.target.result; window.applyBeautifyWallpaper(e.target.result); LS.set('hp_beautify',beautifySettings); window.pushDisplay('system', '✓ 本地壁纸已应用'); }; reader.readAsDataURL(file); };
 window.saveBeautify = () => { LS.set('hp_beautify', beautifySettings); window.pushDisplay('system', '✓ 美化设置已保存'); };
 window.importBeautifyJSON = (event) => {
   const file = event.target.files[0]; if (!file) return; const reader = new FileReader();
@@ -4303,7 +4332,7 @@ window.resetBeautify = () => {
   document.documentElement.style.setProperty('--app-contrast', '100%');
   document.documentElement.style.setProperty('--app-blur', '0px');
   document.documentElement.style.setProperty('--hp-font-scale','1');document.documentElement.style.setProperty('--hp-story-width','900px');document.documentElement.classList.remove('hp-reduce-motion');
-  document.body.style.backgroundImage = '';window.applyBeautifyTheme('sage');
+  window.applyBeautifyTheme('sage');
   const importedStyle = $('imported-css');
   if(importedStyle) importedStyle.textContent = '';
   window.renderBeautifyUI();
@@ -4937,7 +4966,7 @@ window.resetGame = () => {
 window.addEventListener('DOMContentLoaded', () => {
   try {
     window.renderStatus(); window.renderStory();
-    if (beautifySettings.wallpaper) document.body.style.backgroundImage = `radial-gradient(circle at 50% 0%, rgba(26,40,72,0.8) 0%, rgba(10,15,28,0.95) 80%), url('${beautifySettings.wallpaper}')`;
+    window.applyBeautifyTheme(beautifySettings.theme||'sage');
     document.documentElement.style.setProperty('--app-brightness', beautifySettings.brightness + '%');
     document.documentElement.style.setProperty('--app-contrast', beautifySettings.contrast + '%');
     document.documentElement.style.setProperty('--app-blur', beautifySettings.blur + 'px');
