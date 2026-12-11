@@ -1009,7 +1009,7 @@ html.hp-reduce-motion .music-art{animation:none!important}
 .settings-hero-copy>span{font-size:9px;letter-spacing:.2em;color:#e2e9df;opacity:.9}
 .settings-hero-copy h3{font:600 25px 'Playfair Display','Noto Serif SC',serif;margin:7px 0;color:#fff}
 .settings-hero-copy p{font-size:11px;line-height:1.65;color:#f0f1e9;margin:0;max-width:470px}
-.settings-hero-library>img{object-position:center 43%}
+.settings-hero-library>img{object-position:center 43%}.settings-image-credit{position:absolute;right:10px;bottom:7px;z-index:2;font-size:8px;color:rgba(255,255,255,.78);text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .settings-section-heading{display:flex;align-items:center;justify-content:space-between;margin:5px 1px 11px;color:var(--text-main)}
 .settings-section-heading b{display:block;font-size:15px}
 .settings-section-heading small,.settings-section-heading>span{display:block;color:var(--text-dim);font-size:9px;letter-spacing:.15em;margin-top:3px}
@@ -1225,7 +1225,7 @@ html.hp-reduce-motion .music-art{animation:none!important}
     </div>
     <div class="modal-body">
       <div class="tab-pane active" id="tab-api">
-        <section class="settings-editorial-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg" alt="Hogwarts castle" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE WIZARDING NETWORK · CONNECTIONS</span><h3>魔法连接台</h3><p>管理模型服务、接口地址与连接配置。不同服务可分别保存。</p></div></section>
+        <section class="settings-editorial-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg" alt="Hogwarts castle" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE WIZARDING NETWORK · CONNECTIONS</span><h3>魔法连接台</h3><p>管理模型服务、接口地址与连接配置。不同服务可分别保存。</p></div></div><small class="settings-image-credit">图片来源：Wikimedia Commons · CC BY / CC BY-SA</small></section>
         <div class="settings-section-heading"><div><b>连接配置</b><small>API PROFILES</small></div><span>01 / CONNECT</span></div>
         <div class="settings-profile-row"><select id="api-profile-select" onchange="window.switchApiProfile(this.value)"></select><button class="primary" onclick="window.newApiProfile()">＋ 新建配置</button><button class="danger" onclick="window.deleteApiProfile()">删除</button></div>
         <div class="settings-form-card">
@@ -1301,7 +1301,7 @@ html.hp-reduce-motion .music-art{animation:none!important}
 </div>
 
 <div class="tab-pane" id="tab-redeem">
-  <section class="settings-editorial-hero settings-redeem-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg" alt="Hogwarts castle at dusk" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE OWL POST · SPECIAL DELIVERY</span><h3>霍格莫德秘密兑换处</h3><p>输入收到的特别口令，领取属于你的旅程惊喜。</p></div></section>
+  <section class="settings-editorial-hero settings-redeem-hero"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg" alt="Hogwarts castle at dusk" loading="lazy"><div class="settings-hero-shade"></div><div class="settings-hero-copy"><span>THE OWL POST · SPECIAL DELIVERY</span><h3>霍格莫德秘密兑换处</h3><p>输入收到的特别口令，领取属于你的旅程惊喜。</p></div><small class="settings-image-credit">图片来源：Wikimedia Commons · CC BY 2.0</small></section>
   <div class="redeem-ticket"><div class="redeem-ticket-mark">✧</div><div class="redeem-ticket-copy"><span>REWARD VOUCHER</span><b>一封尚未拆开的魔法来信</b><small>每个兑换码仅可使用一次，请确认输入无误。</small></div></div>
   <div class="settings-form-card redeem-form"><div class="field"><label for="redeem-code-input">兑换口令</label><input id="redeem-code-input" autocomplete="off" placeholder="输入你的专属兑换码…"></div><button class="primary settings-save-button" onclick="window.redeemCode()">验证并领取奖励</button><div id="redeem-status" role="status" aria-live="polite"></div></div>
 </div>
