@@ -35,7 +35,7 @@ for (const file of ['hogwarts-header-background.svg', 'hogwarts-header-banner.sv
 
 // Download image resources at build time and rewrite their references to local
 // files. The installed app therefore does not depend on third-party image hosts.
-constconst imageLike = /\.(?:svg|png|jpe?g|webp|gif|avif)$/i.test(parsed.pathname)
+      const imageLike = /\.(?:svg|png|jpe?g|webp|gif|avif)$/i.test(parsed.pathname)
         || imageHosts = new Set([
   'images.unsplash.com',
   'commons.wikimedia.org',
