@@ -13,6 +13,7 @@ const {
 } = require('NeteaseCloudMusicApi');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://lenudx.github.io')
   .split(',').map(v => v.trim()).filter(Boolean);
@@ -78,6 +79,13 @@ function rateLimit(bucket, max=30, windowMs=60000) {
   item.count++;
   return item.count<=max;
 }
+function guardRateLimit(bucket,max,windowMs) {
+  return (req,res,next)=>{
+    const ip=req.ip||req.socket.remoteAddress||'unknown';
+    if(!rateLimit(bucket,max,windowMs,ip))return res.status(429).json({error:'请求过于频繁，请稍后再试。'});
+    next();
+  };
+}
 function licenseReady(res) {
   if(!db||!jwks||!LICENSE_HMAC_SECRET){res.status(503).json({error:'买断授权服务尚未完成服务器配置。'});return false;}
   return true;
@@ -106,7 +114,7 @@ function hashLicense(code){
   if(!/^[A-Z0-9]{24,64}$/.test(normalized))return null;
   return {normalized,hash:crypto.createHmac('sha256',LICENSE_HMAC_SECRET).update(normalized).digest('hex')};
 }
-app.get('/api/license/status',requirePlayer,async(req,res)=>{
+app.get('/api/license/status',guardRateLimit('license-status',60,60000),requirePlayer,async(req,res)=>{
   try{
     const result=await db.query(
       "SELECT e.granted_at, e.entitlement_type, l.code_prefix FROM public.player_entitlements e JOIN public.license_keys l ON l.id=e.license_id WHERE e.user_id=$1 AND l.status='redeemed' LIMIT 1",
@@ -116,7 +124,7 @@ app.get('/api/license/status',requirePlayer,async(req,res)=>{
     res.json({ok:true,entitled:!!row,entitlement:row?{type:row.entitlement_type,grantedAt:row.granted_at,licensePrefix:row.code_prefix}:null});
   }catch(err){console.error('license status error',err.message);res.status(500).json({error:'暂时无法读取授权状态。'});}
 });
-app.post('/api/license/redeem',requirePlayer,async(req,res)=>{
+app.post('/api/license/redeem',guardRateLimit('license-redeem',8,60000),requirePlayer,async(req,res)=>{
   const parsed=hashLicense(req.body&&req.body.code);
   if(!parsed)return res.status(400).json({error:'卡密格式不正确，请检查后重试。'});
   let client;
@@ -138,7 +146,7 @@ app.post('/api/license/redeem',requirePlayer,async(req,res)=>{
     console.error('license redeem error',err.message);res.status(500).json({error:'兑换暂时失败，请稍后重试。'});
   }finally{if(client)client.release();}
 });
-app.post('/api/admin/licenses/generate',requireAdmin,async(req,res)=>{
+app.post('/api/admin/licenses/generate',guardRateLimit('admin-generate',10,60000),requireAdmin,async(req,res)=>{
   const count=Math.max(1,Math.min(100,Number.parseInt(req.body&&req.body.count,10)||1));
   const note=String(req.body&&req.body.note||'').trim().slice(0,240);
   try{
@@ -162,7 +170,7 @@ app.post('/api/admin/licenses/generate',requireAdmin,async(req,res)=>{
     res.json({ok:true,licenses:generated});
   }catch(err){console.error('license generate error',err.message);res.status(500).json({error:'生成卡密失败，请稍后重试。'});}
 });
-app.get('/api/admin/licenses',requireAdmin,async(req,res)=>{
+app.get('/api/admin/licenses',guardRateLimit('admin-list',60,60000),requireAdmin,async(req,res)=>{
   try{
     const limit=Math.max(1,Math.min(200,Number.parseInt(req.query.limit,10)||100));
     const result=await db.query(
@@ -172,7 +180,7 @@ app.get('/api/admin/licenses',requireAdmin,async(req,res)=>{
     res.json({ok:true,licenses:result.rows});
   }catch(err){console.error('license list error',err.message);res.status(500).json({error:'读取卡密列表失败。'});}
 });
-app.post('/api/admin/licenses/:id/revoke',requireAdmin,async(req,res)=>{
+app.post('/api/admin/licenses/:id/revoke',guardRateLimit('admin-revoke',20,60000),requireAdmin,async(req,res)=>{
   const id=String(req.params.id||'');
   if(!/^[0-9a-f-]{36}$/i.test(id))return res.status(400).json({error:'卡密编号不正确。'});
   try{
