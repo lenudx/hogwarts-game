@@ -121,7 +121,7 @@ app.get('/api/playlist/:id/tracks',async(req,res)=>{
 app.get('/api/song/:id/url',async(req,res)=>{
   const session=getSession(req,res);if(!session||!requireLogin(session,res))return;
   const id=String(req.params.id||'');
-  if(!/^\\d+$/.test(id))return res.status(400).json({error:'歌曲 ID 不正确。'});
+  if(!/^\d+$/.test(id))return res.status(400).json({error:'歌曲 ID 不正确。'});
   try{
     let body=null, item=null;
     try{
