@@ -2694,7 +2694,7 @@ window.menuDelete = () => {
   if (idx < 0 || !displayHistory[idx]) return;
   if (!confirm('删除这条消息？')) return;
   displayHistory.splice(idx, 1);
-  LS.set('hp_display', displayHistory);
+  window.persistDisplayHistory();
   window.renderStory();
   window.hideMesMenu(); // 操作完再关闭
 };
