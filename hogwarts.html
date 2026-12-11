@@ -917,6 +917,90 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 .save-safety-note{display:flex;flex-direction:column;gap:4px;padding:12px;margin-top:14px;border-radius:11px;background:var(--bg-light);color:var(--text-dim);font-size:10px;line-height:1.65}.save-safety-note b{color:var(--text-main)}
 @media(max-width:600px){.beautify-hero,.save-hero{padding:17px}.beautify-block{padding:12px}.save-card{padding:12px}.save-card-actions{grid-template-columns:1.2fr 1fr 1fr}.save-card-actions button:last-child{grid-column:3}.save-summary{gap:5px}.save-summary>div{padding:9px 5px}.save-summary strong{font-size:12px}.theme-choice-grid{gap:7px}.theme-choice{padding:9px}.beautify-actions{grid-template-columns:1fr}.save-toolbar{grid-template-columns:1.2fr 1fr}}
 </style>
+<style id="hogwarts-global-theme-system">
+/* Four complete game-wide skins: every surface reads the active theme tokens. */
+:root{--hp-page:#f6f5ef;--hp-surface:#fffefa;--hp-card:#fff;--hp-input:#f7f8f3;--hp-shadow:rgba(61,74,59,.08);--hp-accent:#829783;--hp-accent-soft:#9caf9b}
+html,body,#app{background-color:var(--hp-page)!important;color:var(--text-main)!important}
+body{background-image:radial-gradient(ellipse at 50% -12%,var(--hp-surface),var(--hp-page) 72%)!important}
+#app,.app-main,#main-content,#story,.workspace-topline,.bottom-nav,.mobile-bottom-nav{color:var(--text-main)}
+.app-header,header.app-header,#sidebar,.workspace-topline,.bottom-nav,.mobile-bottom-nav{background:var(--hp-surface)!important;color:var(--text-main)!important;border-color:var(--border-dim)!important}
+#sidebar{box-shadow:5px 0 24px var(--hp-shadow)!important}
+#sidebar button,.side-nav button,.header-action,.mobile-profile-trigger,.bottom-nav button,.mobile-bottom-nav button{background:var(--hp-card)!important;color:var(--text-main)!important;border-color:var(--border-dim)!important}
+#main-content{background:transparent!important}
+#story,.story-area,.chat-area{background:transparent!important}
+.msg,.message,.chat-message,.story-card,.character-card,.profile-card,.stat-card,.info-card,.feature-card,.shop-card,.pet-card,.forum-post,.forum-card,.house-card,.class-card,.course-card,.schedule-card,.modal-content,.modal-box,.settings-panel,.tab-pane,.beautify-block,.save-card,.save-hero,.save-safety-note,.music-player,.music-library,.music-add-panel{background:var(--hp-card)!important;color:var(--text-main)!important;border-color:var(--border-dim)!important;box-shadow:0 8px 24px var(--hp-shadow)}
+.modal-content,.modal-box{background:var(--hp-surface)!important}
+.modal-header,.modal-footer,.settings-tabs,.tab-header,.card-header{background:var(--hp-surface)!important;color:var(--text-main)!important;border-color:var(--border-dim)!important}
+input:not([type=range]):not([type=checkbox]),textarea,select,.field input,.field textarea,.field select{background:var(--hp-input)!important;color:var(--text-main)!important;border-color:var(--border-dim)!important}
+input::placeholder,textarea::placeholder{color:var(--text-dim)!important;opacity:.8}
+button{color:var(--text-main);border-color:var(--border-dim)}
+button.primary,.primary,.send-btn,#send-btn{background:var(--hp-accent)!important;border-color:var(--hp-accent)!important;color:#fff!important}
+button:hover,.side-nav button:hover,.playlist-item:hover{border-color:var(--hp-accent-soft)!important}
+.msg.user,.message.user,.user-message,.msg-user{background:color-mix(in srgb,var(--hp-accent-soft) 24%,var(--hp-card))!important;color:var(--text-main)!important}
+.msg.assistant,.message.assistant,.assistant-message{background:var(--hp-card)!important;color:var(--text-main)!important}
+a,.text-accent,.accent{color:var(--hp-accent)!important}
+hr,.divider{border-color:var(--border-dim)!important}
+.settings-tabs button.active,.theme-choice.selected{color:var(--hp-accent)!important;border-color:var(--hp-accent)!important}
+#sidebar-scrim{background:rgba(10,15,12,.35)!important}
+html[data-hp-theme="midnight"] .app-header:after{color:#b9c6a6}
+html[data-hp-theme="midnight"] .modal-content,html[data-hp-theme="midnight"] .modal-box{background:var(--hp-surface)!important}
+html[data-hp-theme="midnight"] button:not(.primary){background:var(--hp-card)!important;color:var(--text-main)!important}
+html[data-hp-theme="midnight"] .msg.user,html[data-hp-theme="midnight"] .message.user{background:#405348!important;color:#f0f0e7!important}
+html[data-hp-theme="midnight"] .msg.assistant,html[data-hp-theme="midnight"] .message.assistant{background:#2d3b37!important;color:#e8e7d9!important}
+html[data-hp-theme="midnight"] input,html[data-hp-theme="midnight"] textarea,html[data-hp-theme="midnight"] select{color-scheme:dark}
+#app button:focus-visible,#app input:focus-visible,#app textarea:focus-visible{outline:2px solid var(--hp-accent-soft);outline-offset:2px}
+.music-studio-head{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px}
+.music-eyebrow,.music-art-caption,.music-section-title>span{font-size:9px;letter-spacing:.2em;color:var(--text-dim);font-weight:700}
+.music-studio-head h3{font:600 27px 'Playfair Display','Noto Serif SC',serif;margin:5px 0;color:var(--text-main)}
+.music-studio-head p{font-size:12px;color:var(--text-dim);margin:0}
+.music-head-mark{width:52px;height:52px;border-radius:18px;background:var(--bg-light);color:var(--hp-accent);display:grid;place-items:center;font-size:30px}
+.music-deck{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.2fr);gap:22px;align-items:center;padding:22px;border:1px solid var(--border-dim);border-radius:22px;background:linear-gradient(145deg,var(--hp-card),var(--hp-input));box-shadow:0 12px 32px var(--hp-shadow)}
+.music-art-wrap{text-align:center}
+.music-art{width:min(100%,210px);aspect-ratio:1;margin:auto;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:50%;background:radial-gradient(circle at 50%,var(--hp-card) 0 8%,var(--hp-accent-soft) 9% 10%,transparent 11%),repeating-radial-gradient(circle at 50%,color-mix(in srgb,var(--hp-accent) 82%,#202020) 0 2px,color-mix(in srgb,var(--hp-accent) 60%,var(--hp-page)) 3px 5px);box-shadow:0 12px 28px var(--hp-shadow);animation:hp-record-spin 12s linear infinite;animation-play-state:paused}
+.music-art:before{content:'';position:absolute;inset:12%;border:1px solid rgba(255,255,255,.22);border-radius:50%}
+.music-art span{z-index:1;width:27%;height:27%;display:grid;place-items:center;border-radius:50%;background:var(--hp-card);color:var(--hp-accent);font-size:27px}
+.music-art i{position:absolute;right:12%;top:12%;width:18%;height:18%;border-radius:50%;background:rgba(255,255,255,.16);filter:blur(4px)}
+.music-art.is-playing{animation-play-state:running}
+@keyframes hp-record-spin{to{transform:rotate(360deg)}}
+.music-art-caption{display:block;margin-top:13px}
+.music-deck-info{min-width:0}
+.music-status-line{display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.16em;color:var(--text-dim);font-weight:700}
+.music-live-dot{width:7px;height:7px;border-radius:50%;background:var(--hp-accent);box-shadow:0 0 0 4px var(--hp-accent-soft)}
+.music-info{text-align:left;margin:14px 0 18px}
+.music-info .title{font:600 clamp(19px,3vw,27px) 'Playfair Display','Noto Serif SC',serif;color:var(--text-main);overflow-wrap:anywhere}
+.music-info .artist{font-size:12px;color:var(--text-dim);margin-top:5px}
+.music-timeline .progress-container{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--text-dim)}
+.music-timeline input,.volume-container input{min-width:0;flex:1;accent-color:var(--hp-accent)}
+.music-controls{display:flex;justify-content:center;align-items:center;gap:17px;margin:17px 0}
+.music-controls button{display:grid;place-items:center;border-radius:50%;padding:0}
+.music-controls .music-skip{width:39px;height:39px;background:var(--hp-surface)!important}
+.music-controls button.play-btn{width:54px;height:54px;font-size:19px;background:var(--hp-accent)!important;color:white!important;border:0;box-shadow:0 7px 18px var(--hp-shadow)}
+.volume-container{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:11px;color:var(--text-dim)}
+.volume-value{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
+.music-library,.music-add-panel{padding:17px;border:1px solid var(--border-dim);border-radius:18px;margin-top:16px}
+.music-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.music-section-title b{display:block;font-size:15px;color:var(--text-main)}
+.music-section-title small{display:block;font-size:10px;color:var(--text-dim);margin-top:3px}
+.playlist{max-height:270px;overflow:auto;border:0;padding:0;margin:0;display:grid;gap:6px}
+.playlist-item{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid transparent;border-radius:12px;background:var(--hp-input);color:var(--text-main);cursor:pointer;min-width:0}
+.playlist-item.active{background:color-mix(in srgb,var(--hp-accent-soft) 24%,var(--hp-card))!important;border-color:var(--hp-accent-soft)!important;color:var(--text-main)!important}
+.track-index{font-size:10px;color:var(--text-dim);font-variant-numeric:tabular-nums;width:20px}
+.track-note{color:var(--hp-accent);font-size:16px}
+.track-name{flex:1;min-width:0;font-size:12px;overflow-wrap:anywhere}
+.track-name small{display:block;color:var(--text-dim);font-size:9px;margin-top:3px}
+.track-play{font-size:12px;color:var(--hp-accent)}
+.playlist-item .delete-btn{width:28px;height:28px;padding:0;border-radius:50%;border:0;background:transparent;color:var(--text-dim);font-size:19px}
+.music-empty{display:grid;justify-items:center;gap:6px;padding:25px 12px;text-align:center;color:var(--text-dim)}
+.music-empty span{font-size:28px;color:var(--hp-accent)}
+.music-empty b{font-size:13px;color:var(--text-main)}
+.music-empty small{font-size:10px}
+.music-add-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.music-add-grid .field{margin:0;min-width:0}
+.music-add-button{width:100%;margin-top:12px;padding:12px!important;border-radius:12px!important}
+@media(max-width:680px){.music-deck{grid-template-columns:1fr;gap:13px;padding:17px}.music-art{width:148px}.music-info{text-align:center;margin:10px 0 14px}.music-status-line{justify-content:center}.music-add-grid{grid-template-columns:1fr}.music-studio-head h3{font-size:24px}.music-library,.music-add-panel{padding:14px}.music-controls{margin:14px 0}.music-art-caption{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.music-art{animation:none!important}}
+html.hp-reduce-motion .music-art{animation:none!important}
+</style>
 </head>
 <body>
 
@@ -1189,14 +1273,21 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
   <div id="redeem-status" style="margin-top:12px;font-size:13px;text-align:center;font-weight:600;"></div>
 </div>
 <div class="tab-pane" id="tab-music">
-  <div class="music-player">
-    <div class="music-info"><div class="title" id="music-title">暂无播放</div><div class="artist" id="music-artist">-</div></div>
-    <div class="music-controls"><button onclick="window.prevTrack()">⏮</button><button class="play-btn" id="music-play-btn" onclick="window.togglePlay()">▶</button><button onclick="window.nextTrack()">⏭</button></div>
-    <div class="progress-container"><span id="music-current">0:00</span><input type="range" id="music-progress" min="0" max="100" value="0" oninput="window.seekMusic(this.value)"><span id="music-duration">0:00</span></div>
-    <div class="volume-container"><span>🔊</span><input type="range" id="music-volume" min="0" max="100" value="100" oninput="window.setVolume(this.value)"></div>
-    <div class="playlist" id="music-playlist"></div>
-  </div>
-  <div class="field"><label>添加音乐到歌单</label><input id="music-name" placeholder="歌曲名 / 歌手" style="margin-bottom:6px;"><input id="music-url" placeholder="音乐直链 (MP3/URL)"><button class="primary" style="width:100%;padding:8px;margin-top:6px;" onclick="window.addMusic()">+ 添加并播放</button></div>
+  <section class="music-studio-head"><div><span class="music-eyebrow">HOGWARTS RADIO · PERSONAL COLLECTION</span><h3>留声室</h3><p>为这段旅程选一段合适的旋律。</p></div><div class="music-head-mark">♫</div></section>
+  <section class="music-deck">
+    <div class="music-art-wrap"><div class="music-art" id="music-art"><span>♫</span><i></i></div><span class="music-art-caption">NOW PLAYING</span></div>
+    <div class="music-deck-info"><div class="music-status-line"><span class="music-live-dot"></span><span id="music-status-label">READY TO PLAY</span></div>
+      <div class="music-info"><div class="title" id="music-title">暂无播放</div><div class="artist" id="music-artist">从你的歌单选择一首音乐</div></div>
+      <div class="music-timeline"><div class="progress-container"><span id="music-current">0:00</span><input type="range" id="music-progress" min="0" max="100" value="0" oninput="window.seekMusic(this.value)"><span id="music-duration">0:00</span></div></div>
+      <div class="music-controls"><button class="music-skip" onclick="window.prevTrack()" aria-label="上一首">⏮</button><button class="play-btn" id="music-play-btn" onclick="window.togglePlay()" aria-label="播放或暂停">▶</button><button class="music-skip" onclick="window.nextTrack()" aria-label="下一首">⏭</button></div>
+      <div class="volume-container"><span>音量</span><input type="range" id="music-volume" min="0" max="100" value="100" oninput="window.setVolume(this.value)"><span class="volume-value" id="music-volume-value">100%</span></div>
+    </div>
+  </section>
+  <section class="music-library"><div class="music-section-title"><div><b>我的歌单</b><small id="music-track-count">0 首收藏</small></div><span>YOUR PLAYLIST</span></div><div class="playlist" id="music-playlist"></div></section>
+  <section class="music-add-panel"><div class="music-section-title"><div><b>收藏新旋律</b><small>添加 MP3 或可访问的音频直链</small></div><span>ADD TRACK</span></div>
+    <div class="music-add-grid"><div class="field"><label>歌曲名称 / 歌手</label><input id="music-name" placeholder="例如：Hedwig's Theme"></div><div class="field"><label>音频地址</label><input id="music-url" type="url" placeholder="https://example.com/music.mp3"></div></div>
+    <button class="primary music-add-button" onclick="window.addMusic()">＋ 添加到歌单并播放</button>
+  </section>
 </div>
 
 <script>
@@ -3445,18 +3536,16 @@ if (window._autoRefreshForum) {
 // ==================== 音乐播放器 ====================
 window.renderMusicPlaylist = () => {
   const box = $('music-playlist'); if (!box) return;
-  // ★ 防止旧数据不是数组导致崩溃
-if (!Array.isArray(playlist)) {
-  playlist = [];
-  LS.set('hp_playlist', playlist);
-}
-  box.innerHTML = playlist.map((item, index) => `
-    <div class="playlist-item ${index === currentTrackIndex ? 'active' : ''}" onclick="window.playTrack(${index})">
-      <span>${esc(item.name)}</span>
-      <span class="delete-btn" onclick="event.stopPropagation(); window.removeMusic(${index})">✕</span>
-    </div>
-  `).join('');
-  if (playlist.length === 0) box.innerHTML = '<div style="font-size:11px;color:#4c5e7d;text-align:center;padding:10px;">歌单为空</div>';
+  if (!Array.isArray(playlist)) { playlist=[]; LS.set('hp_playlist',playlist); }
+  const count=$('music-track-count'); if(count) count.textContent=playlist.length+' 首收藏';
+  box.innerHTML = playlist.map((item,index)=>`
+    <div class="playlist-item ${index===currentTrackIndex?'active':''}" onclick="window.playTrack(${index})">
+      <span class="track-index">${String(index+1).padStart(2,'0')}</span><span class="track-note">♫</span>
+      <span class="track-name">${esc(item.name||'未命名曲目')}<small>${index===currentTrackIndex?(isPlaying?'正在播放':'已暂停'):'Hogwarts Radio'}</small></span>
+      <span class="track-play">${index===currentTrackIndex&&isPlaying?'Ⅱ':'▶'}</span>
+      <button class="delete-btn" aria-label="删除曲目" onclick="event.stopPropagation();window.removeMusic(${index})">×</button>
+    </div>`).join('');
+  if(playlist.length===0) box.innerHTML='<div class="music-empty"><span>♫</span><b>歌单还很安静</b><small>添加一条音频链接，建立你的专属留声集。</small></div>';
 };
 window.addMusic = () => {
   const name = $('music-name').value.trim(); const url = $('music-url').value.trim();
@@ -3474,25 +3563,25 @@ window.removeMusic = (index) => {
 window.playTrack = (index) => {
   if (index < 0 || index >= playlist.length) return;
   currentTrackIndex = index; const track = playlist[index]; audio.src = track.url;
-  audio.play().catch(e => window.pushDisplay('system', '⚠ 音乐播放失败'));
-  isPlaying = true; $('music-title').textContent = track.name; $('music-artist').textContent = '播放中...'; $('music-play-btn').textContent = '⏸';
+  audio.play().then(()=>{isPlaying=true;const st=$('music-status-label');if(st)st.textContent='NOW PLAYING';$('music-artist').textContent='正在播放 · Hogwarts Radio';$('music-play-btn').textContent='Ⅱ';window.renderMusicPlaylist();}).catch(e=>{isPlaying=false;const st=$('music-status-label');if(st)st.textContent='PLAYBACK UNAVAILABLE';$('music-artist').textContent='音频无法播放，请检查链接是否可访问';$('music-play-btn').textContent='▶';window.pushDisplay('system','⚠ 音乐播放失败');});
+  $('music-title').textContent = track.name; $('music-artist').textContent = '正在载入…'; $('music-play-btn').textContent = 'Ⅱ';
   window.renderMusicPlaylist();
 };
 window.togglePlay = () => {
   if (playlist.length === 0) return alert('请先添加音乐');
   if (currentTrackIndex === -1) { window.playTrack(0); return; }
-  if (isPlaying) { audio.pause(); isPlaying = false; $('music-play-btn').textContent = '▶'; $('music-artist').textContent = '暂停'; }
-  else { audio.play(); isPlaying = true; $('music-play-btn').textContent = '⏸'; $('music-artist').textContent = '播放中...'; }
+  if (isPlaying) { audio.pause(); isPlaying = false; $('music-play-btn').textContent = '▶'; $('music-artist').textContent = '已暂停'; const st=$('music-status-label');if(st)st.textContent='PAUSED'; }
+  else { audio.play().then(()=>{isPlaying=true;}).catch(()=>{isPlaying=false;}); $('music-play-btn').textContent = 'Ⅱ'; $('music-artist').textContent = '正在播放'; const st=$('music-status-label');if(st)st.textContent='NOW PLAYING'; } window.renderMusicPlaylist();
 };
 window.prevTrack = () => { if (playlist.length === 0) return; let index = currentTrackIndex - 1; if (index < 0) index = playlist.length - 1; window.playTrack(index); };
 window.nextTrack = () => { if (playlist.length === 0) return; let index = (currentTrackIndex + 1) % playlist.length; window.playTrack(index); };
 window.seekMusic = (value) => { if (audio.duration) audio.currentTime = (value / 100) * audio.duration; };
-window.setVolume = (value) => { audio.volume = value / 100; };
+window.setVolume = (value) => { audio.volume = value / 100; const el=$('music-volume-value');if(el)el.textContent=value+'%'; };
 audio.addEventListener('timeupdate', () => {
   if (audio.duration) {
     const percent = (audio.currentTime / audio.duration) * 100; const progress = $('music-progress');
     if (progress && document.activeElement !== progress) progress.value = percent;
-    $('music-current').textContent = formatTime(audio.currentTime); $('music-duration').textContent = formatTime(audio.duration);
+    const cur=$('music-current'),dur=$('music-duration');if(cur)cur.textContent=formatTime(audio.currentTime);if(dur)dur.textContent=formatTime(audio.duration);
   }
 });
 audio.addEventListener('ended', () => { window.nextTrack(); });
@@ -3500,13 +3589,15 @@ function formatTime(seconds) { if (isNaN(seconds)) return '0:00'; const m = Math
 
 // ==================== 主题与阅读偏好 ====================
 const BEAUTIFY_THEMES = {
-  sage:{bg:'#f6f5ef',mid:'#fffefa',light:'#eff1e9',border:'#e3e5da',text:'#3c493e',dim:'#879184',accent:'#829783',accent2:'#9caf9b'},
-  parchment:{bg:'#f3ead9',mid:'#fff8eb',light:'#eee2cc',border:'#dfd0b8',text:'#554633',dim:'#9b896f',accent:'#9a7952',accent2:'#c1a47d'},
-  midnight:{bg:'#202a2a',mid:'#2b3835',light:'#34433e',border:'#46564e',text:'#e8e7d9',dim:'#aab4a6',accent:'#91ad91',accent2:'#b9c6a6'},
-  rose:{bg:'#f5eeee',mid:'#fffafa',light:'#f2e6e7',border:'#e7d8d9',text:'#55464a',dim:'#9a898e',accent:'#b58b96',accent2:'#d0aeb5'}
+  sage:{bg:'#f6f5ef',mid:'#fffefa',light:'#eff1e9',border:'#e3e5da',text:'#3c493e',dim:'#879184',accent:'#829783',accent2:'#9caf9b',surface:'#fffefa',card:'#ffffff',input:'#f7f8f3',shadow:'rgba(61,74,59,.08)'},
+  parchment:{bg:'#f3ead9',mid:'#fff8eb',light:'#eee2cc',border:'#dfd0b8',text:'#554633',dim:'#9b896f',accent:'#9a7952',accent2:'#c1a47d',surface:'#fff8eb',card:'#fffaf0',input:'#f4ead8',shadow:'rgba(91,67,37,.12)'},
+  midnight:{bg:'#202a2a',mid:'#2b3835',light:'#34433e',border:'#46564e',text:'#e8e7d9',dim:'#aab4a6',accent:'#91ad91',accent2:'#b9c6a6',surface:'#2b3835',card:'#34433e',input:'#202d2a',shadow:'rgba(0,0,0,.28)'},
+  rose:{bg:'#f5eeee',mid:'#fffafa',light:'#f2e6e7',border:'#e7d8d9',text:'#55464a',dim:'#9a898e',accent:'#b58b96',accent2:'#d0aeb5',surface:'#fffafa',card:'#fffdfd',input:'#f7eeee',shadow:'rgba(104,69,79,.1)'}
 };
 window.applyBeautifyTheme = (key) => {
   const t=BEAUTIFY_THEMES[key]||BEAUTIFY_THEMES.sage, root=document.documentElement;
+  root.dataset.hpTheme=BEAUTIFY_THEMES[key]?key:'sage';
+  root.style.setProperty('--hp-page',t.bg);root.style.setProperty('--hp-surface',t.surface);root.style.setProperty('--hp-card',t.card);root.style.setProperty('--hp-input',t.input);root.style.setProperty('--hp-shadow',t.shadow);root.style.setProperty('--hp-accent',t.accent);root.style.setProperty('--hp-accent-soft',t.accent2);
   root.style.setProperty('--bg-deep',t.bg);root.style.setProperty('--bg-mid',t.mid);root.style.setProperty('--bg-light',t.light);
   root.style.setProperty('--border-dim',t.border);root.style.setProperty('--border-glow',t.accent2);
   root.style.setProperty('--text-main',t.text);root.style.setProperty('--text-dim',t.dim);
@@ -3516,7 +3607,7 @@ window.applyBeautifyTheme = (key) => {
   if(!beautifySettings.wallpaper) document.body.style.setProperty('background-image','radial-gradient(ellipse at 50% -15%,'+t.mid+' 0%,'+t.bg+' 72%)','important');
   document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===key));
 };
-window.setBeautifyTheme = (key) => {beautifySettings.theme=key;window.applyBeautifyTheme(key);};
+window.setBeautifyTheme = (key) => {beautifySettings.theme=key;window.applyBeautifyTheme(key);LS.set('hp_beautify',beautifySettings);};
 window.applyBeautifyOption = (key,value) => {
   if(key==='fontScale'){beautifySettings.fontScale=Number(value);document.documentElement.style.setProperty('--hp-font-scale',(Number(value)/100));const el=$('val-font-scale');if(el)el.textContent=value+'%';}
   if(key==='storyWidth'){beautifySettings.storyWidth=Number(value);document.documentElement.style.setProperty('--hp-story-width',value+'px');const el=$('val-story-width');if(el)el.textContent=Number(value)<=760?'窄版':Number(value)>=1000?'宽版':'标准';}
