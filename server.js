@@ -20,7 +20,8 @@ const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'https://lenudx.github.i
 
 app.use(cors({
   origin(origin, cb) {
-    if (!origin || ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+    // Capacitor Android serves the bundled app from this stable WebView origin.
+    if (!origin || origin === 'https://localhost' || ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
     return cb(new Error('Origin not allowed'));
   },
   methods: ['GET','POST','OPTIONS'],
