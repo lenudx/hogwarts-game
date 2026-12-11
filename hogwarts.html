@@ -2071,7 +2071,15 @@ function ensureVersions(m) {
   if (typeof m.activeVersion !== 'number') m.activeVersion = 0;
 }
 
+// 聊天记录只保留真正属于开局设定的系统提示；数值变化、购买、操作结果、
+// API 状态、错误和普通功能提示均不插入剧情对话流。
+function shouldShowSystemNotice(text) {
+  const value = String(text || '');
+  return /世界(?:书)?(?:已)?(?:载入|加载|导入成功)|(?:游戏开始|开始游戏)/.test(value);
+}
+
 window.pushDisplay = (role, text) => {
+  if (role === 'system' && !shouldShowSystemNotice(text)) return;
   const entry = { role, versions: [text], activeVersion: 0, t: Date.now() };
   displayHistory.push(entry);
   if (displayHistory.length > 200) displayHistory = displayHistory.slice(-200);
@@ -2093,6 +2101,7 @@ window.renderStory = () => {
   }
 
   displayHistory.forEach((m, i) => {
+    if (m.role === 'system' && !shouldShowSystemNotice(getMsgText(m))) return;
     ensureVersions(m);
     const text = getMsgText(m);
     const el = makeMsgEl(m.role, text);
@@ -3287,7 +3296,6 @@ window.saveApiConfig = () => {
   profile.url = $('cfg-url').value.trim(); profile.key = $('cfg-key').value.trim();
   profile.model = $('cfg-model').value.trim() || 'gpt-4o-mini'; profile.temperature = parseFloat($('cfg-temp').value) || 0.9;
   LS.set('hp_api_profiles', apiProfiles);
-  window.pushDisplay('system', '✓ API 配置已保存');
 };
 
 // 提取站子模型（拉取模型列表）
