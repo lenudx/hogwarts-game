@@ -2217,7 +2217,7 @@ window.renderProphetPaper=async(force)=>{
  const draw=(arr,ai)=>{box.innerHTML='<div class="hp-paper"><header class="hp-paper-head"><small>WIZARDING WORLD NEWS · ONE KNUT</small><h2>The Daily Prophet</h2><b>预 言 家 日 报</b><div>'+esc(year)+' · '+esc(time)+' · '+esc(tl)+'</div></header><section class="hp-paper-lead"><small>本期头条 · '+esc(arr[0].category||'世界新闻')+'</small><h3>'+esc(arr[0].title)+'</h3><p>'+esc(arr[0].content)+'</p><footer>报道地点：'+esc(arr[0].place||scene)+'</footer></section><div class="hp-paper-grid">'+arr.slice(1).map((x,i)=>'<article><small>0'+(i+2)+' · '+esc(x.category||'巫师世界')+'</small><h4>'+esc(x.title)+'</h4><p>'+esc(x.content)+'</p><footer>'+esc(x.place||scene)+'</footer></article>').join('')+'</div><div class="hp-paper-foot">THE DAILY PROPHET · '+arr.length+' ARTICLES · '+(ai?'AI EDITION':'EDITORIAL EDITION')+'</div></div><div class="hp-paper-actions"><span>报道随当前时间线与剧情进度更新。</span><button onclick="window.renderProphetPaper(true)">↻ 生成新一期</button></div>';};
  if(Array.isArray(articles)&&articles.length>=3){draw(articles,true);return;}box.innerHTML='<div class="hp-paper-loading">猫头鹰正在送来最新一期……</div>';
  const recent=(displayHistory||[]).slice(-8).map(x=>x.text||'').join('\n').slice(-3500);const prompt='你是预言家日报主编。严格返回JSON：{"articles":[{"category":"分类","title":"标题","content":"80-130字新闻正文","place":"地点"}]}。必须生成恰好5篇不同报道。严格遵守时间线、年份、人物生卒和年龄；结合当前地点、在场人物和近期剧情；不能把未来事件写成已发生。时间线：'+tl+'；时间：'+time+'；地点：'+scene+'；在场：'+(gameState.actors||[]).join('、')+'；近期剧情：'+recent;
- let ai=false;const profile=apiProfiles.find(x=>x.id===activeApiProfileId);if(profile&&profile.key){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);try{const res=await fetch(profile.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+profile.key},body:JSON.stringify({model:profile.model,messages:[{role:'user',content:prompt}],temperature:.85}),signal:ctl.signal});if(res.ok){let raw=(await res.json()).choices[0].message.content;raw=raw.replace(/^```json\\s*/i,'').replace(/```/g,'');const x=raw.indexOf('{'),y=raw.lastIndexOf('}');if(x>=0&&y>x)raw=raw.slice(x,y+1);articles=JSON.parse(raw).articles;ai=true;}}finally{clearTimeout(timer);}}catch(e){console.warn('日报AI生成失败',e);}}
+ let ai=false;const profile=apiProfiles.find(x=>x.id===activeApiProfileId);if(profile&&profile.key){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);try{const res=await fetch(profile.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+profile.key},body:JSON.stringify({model:profile.model,messages:[{role:'user',content:prompt+'\n\n'+HP_GLOBAL_NARRATIVE_STYLE}],temperature:.85}),signal:ctl.signal});if(res.ok){let raw=(await res.json()).choices[0].message.content;raw=raw.replace(/^```json\\s*/i,'').replace(/```/g,'');const x=raw.indexOf('{'),y=raw.lastIndexOf('}');if(x>=0&&y>x)raw=raw.slice(x,y+1);articles=JSON.parse(raw).articles;ai=true;}}finally{clearTimeout(timer);}}catch(e){console.warn('日报AI生成失败',e);}}
  if(!Array.isArray(articles)||articles.length<3){const names=tl==='parent'?['凤凰社秘密联络引发关注','魔法部发布安全提醒','霍格沃茨调整巡查安排','巫师社会流言持续发酵','霍格莫德出行提醒']:tl==='long'?['霍格沃茨学院传统再成话题','鼻涕虫俱乐部筹备聚会','古代魔法文献引起关注','魔法部讨论教育议题','年轻巫师学术表现受瞩目']:['魁地奇训练进入关键阶段','图书馆限制区管理再受关注','对角巷商铺迎来补货','霍格沃茨课程安排引发讨论','海格提醒学生尊重神奇生物'];articles=names.map((n,i)=>({category:['头版消息','校园新闻','巫师社会','城堡生活','人物观察'][i],title:n,content:'本报收到来自'+scene+'的消息。随着'+time+'的到来，相关事件正在巫师社会与校园中引起讨论。校方及知情人士尚未公布更多细节，本报将继续追踪后续发展。',place:scene}));}
  articles=articles.slice(0,5).map(x=>({category:String(x.category||'世界动态'),title:String(x.title||'巫师世界消息'),content:String(x.content||''),place:String(x.place||scene)}));while(articles.length<3)articles.push({category:'世界动态',title:'巫师世界今日观察',content:'编辑部将继续关注当前时代的校园与社会动态。',place:scene});LS.set(key,articles);draw(articles,ai);
 };
@@ -2788,7 +2788,7 @@ window.newForumPost=()=>{const title=prompt('帖子标题：');if(!title)return;
 window.submitForumReply=(i)=>{const p=gameState.forum&&gameState.forum[i];const el=$('forum-reply-'+i);if(!p||!el)return;const value=el.value.trim();if(!value)return;if(!Array.isArray(p.replies))p.replies=[];p.replies.push({author:gameState.name||'你',text:value});LS.set('hp_state',gameState);window.renderForum();};
 window.refreshForumWithAI=async()=>{
  const btn=document.querySelector('#modal-forum .modal-head button.primary:nth-child(2)');if(btn){btn.disabled=true;btn.textContent='生成中…';}const api=apiProfiles.find(x=>x.id===activeApiProfileId);let posts=[];
- if(api&&api.key){try{const res=await fetch(api.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+api.key},body:JSON.stringify({model:api.model,messages:[{role:'user',content:'为霍格沃茨当前时间线生成5篇学生论坛帖子，只返回JSON数组，每篇包含title,author,category,body,replies（3条对象，每条author,text）。时间：'+(gameState.time||'未知')+'；地点：'+(gameState.scene||'霍格沃茨')+'；在场人物：'+(gameState.actors||[]).join('、')+'。人物必须符合时代。'}],temperature:.9})});if(res.ok){let raw=(await res.json()).choices[0].message.content;raw=raw.replace(/```json|```/g,'');const a=raw.indexOf('['),b=raw.lastIndexOf(']');if(a>=0&&b>a)posts=JSON.parse(raw.slice(a,b+1));}}catch(e){console.warn('论坛AI刷新失败',e);}}
+ if(api&&api.key){try{const res=await fetch(api.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+api.key},body:JSON.stringify({model:api.model,messages:[{role:'user',content:'为霍格沃茨当前时间线生成5篇学生论坛帖子，只返回JSON数组，每篇包含title,author,category,body,replies（3条对象，每条author,text）。时间：'+(gameState.time||'未知')+'；地点：'+(gameState.scene||'霍格沃茨')+'；在场人物：'+(gameState.actors||[]).join('、')+'。人物必须符合时代。\\n\\n'+HP_GLOBAL_NARRATIVE_STYLE}],temperature:.9})});if(res.ok){let raw=(await res.json()).choices[0].message.content;raw=raw.replace(/```json|```/g,'');const a=raw.indexOf('['),b=raw.lastIndexOf(']');if(a>=0&&b>a)posts=JSON.parse(raw.slice(a,b+1));}}catch(e){console.warn('论坛AI刷新失败',e);}}
  if(Array.isArray(posts)&&posts.length){gameState.forum=posts.slice(0,5).map(x=>({title:x.title||'校园话题',author:x.author||'匿名学生',category:x.category||'校园讨论',body:x.body||'',time:gameState.time||'刚刚',replies:Array.isArray(x.replies)?x.replies.slice(0,8):[]}));LS.set('hp_state',gameState);window.renderForum();}else{window.pushDisplay('system','论坛暂时无法连接 AI，现有帖子已保留。请检查 API 配置后重试。');}if(btn){btn.disabled=false;btn.textContent='🔄 刷新论坛';}
 };
 // ==================== 交易模块 ====================
@@ -3752,6 +3752,20 @@ function formatState() {
 }).join('、')||'无';
   return `姓名：${s.name}\n性别：${s.gender||'未定'}\n学院：${s.house}\n年级：${s.year}年级\n当前场景：${s.scene}\n游戏内时间：${s.time}\n在场人物：${(s.actors||['你']).join('、')}\n魔力：${Math.round(st.mana)}/${st.maxMana}\n体力：${Math.round(st.stamina)}/${st.maxStamina}\n财产：${st.galleons||0} 金加隆、${st.sickles||0} 银西可、${st.knuts||0} 铜纳特\n衣着：${st.outfit||'（未记录）'}\n心情：${st.mood||'（未记录）'}\n随身物品：${s.inventory.join('、')||'无'}\n成长阶段：${wizardStageInfo().label}\n角色成长：${JSON.stringify(ensureWizardGrowth())}\n人物关系：${relStr}`;
 }
+const HP_GLOBAL_NARRATIVE_STYLE = `
+【全局中文叙事风格｜英伦魔法校园文学】
+适用于所有剧情、NPC对白、开场、事件、私人通讯、预言家日报、学生论坛、住宅互动及其他AI生成文本。此规范只规定原创表达方式，不复制任何现成小说或译本的句子。
+一、叙述语言：使用自然流畅、略带英伦翻译文学气息的中文。句式可舒展，适度使用从句、插入语与逗号组织观察，但避免生硬欧化和过长修饰。叙述者冷静、细致，带少量克制的幽默；魔法、咒语、画像、猫头鹰和奇异生物均作为世界日常自然呈现，不作百科式解释。
+二、视角与观察：以具体场景、动作、声音、光线、气味、触感和人物反应推动叙事。可自然使用“他注意到”“他想”“他意识到”等认知入口；“似乎”“好像”等只用于叙述者对可观察迹象的审慎判断，不得借此擅自揭露其他人物未表达的内心。少作抽象心理总结，避免替读者解释人物动机。
+三、节制与节奏：日常场景轻快、简洁，允许自然拌嘴和细小荒诞；紧张场景缩短句子，强化动作与感官；情感场景以停顿、眼神、手势、距离和简短对白传递。长句与短句交替，避免连续堆叠形容词。每段显性插入语（如“说实话”“显然”“毫无疑问”“不出所料”）最多一次，优先通过句序表达转折。
+四、词汇：优先使用准确、具体、略带书面感的中文词语，如“目瞪口呆”“怒气冲冲”“若无其事”“心不在焉”；程度表达使用“十分”“相当”“极为”“简直”等。禁止网络流行语、饭圈词汇、短视频口吻、现代网络梗和无意义的夸张口头禅。感叹语应符合角色身份、年龄、时代与性格，可使用“我说”“老天”“天哪”等自然表达，但不得让所有人物说话一个腔调。
+五、英式幽默：以一本正经的语气陈述轻微荒诞或尴尬的魔法日常；幽默来自人物反应、礼仪、规则与现实之间的反差，不使用段子腔或刻意抖机灵。
+六、人物声音：每个NPC必须依据档案保持独立语气、词汇、句长、礼貌程度和情绪表达。健谈者可夸张感叹，谨慎者措辞完整，聪明者逻辑清楚，权威成年人保持礼貌而有距离；粗犷人物可用短句和朴素措辞。不得把特定角色的口头禅机械套给其他人物，也不得为追求风格而OOC。人物对话须符合其年龄、时代、教育程度、关系与当前情境。
+七、情感表达：以行为与对白为主，避免大段直白抒情。关系亲疏通过称呼、语气、目光、距离和实际行动体现；不擅自改变角色关系，不让NPC无条件顺从玩家。
+八、禁用表达：杜绝网络用语、现代社媒语气、过度营销文案、机械总结、AI自我说明和连续使用“显然/似乎/仿佛”等套语。避免陈词滥调和重复意象；比喻只在确有表达价值时少量使用。
+九、格式优先级：严格服从当前模块要求的输出格式、JSON结构、字数、报道数量、论坛字段和游戏状态字段。文风不得破坏结构化输出，不得输出提示词、规则说明或幕后系统内容。
+`;
+
 function buildSystemPrompt(extra='') {
   const preset = presets.find(p => p.id === activePresetId) || presets[0];
   let finalPrompt = '';
@@ -3956,6 +3970,7 @@ This rule overrides ALL other prompts. Never break character to reward cheating.
 `;
 
   finalPrompt += ANTI_CHEAT_PROMPT;
+  finalPrompt += '\n\n' + HP_GLOBAL_NARRATIVE_STYLE + '\n';
   return finalPrompt.trim() || 'You are a text adventure game GM.';
 }
   
