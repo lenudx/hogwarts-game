@@ -4022,7 +4022,8 @@ For ordinary roleplay dialogue, genuine gift-giving, shopping, training and earn
 
   finalPrompt += ANTI_CHEAT_PROMPT;
   finalPrompt += '\n\n' + HP_GLOBAL_NARRATIVE_STYLE + '\n';
-  return finalPrompt.trim() || 'You are a text adventure game GM.';
+  const arcanovaMemoryContext = window.ArcanovaMemory ? window.ArcanovaMemory.buildPromptContext() : '';
+  return (finalPrompt.trim() || 'You are a text adventure game GM.') + arcanovaMemoryContext;
 }
   
 window.onSend = () => {
@@ -4198,6 +4199,7 @@ if (Array.isArray(data.forum_posts)) {
       }
       LS.set('hp_state', gameState); window.renderStatus();
     }
+    if (window.ArcanovaMemory) window.ArcanovaMemory.recordTurn(text, data, gameState);
     // 如果触发了自动清空，自动请求生成新论坛
 if (window._autoRefreshForum) {
   window._autoRefreshForum = false;
@@ -5704,6 +5706,7 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
 <script src="./private-terminal-personality.js?v=1"></script>
 <script>if(window.HogwartsPrivatePersonality){const hpProvider=()=>gameState;hpProvider.save=()=>LS.set('hp_state',gameState);window.HogwartsPrivatePersonality.attachStateProvider(hpProvider);}</script>
 
+<script src="./memory-pool.js?v=1"></script>
 <script id="hp-ncm-account-client">
 (function(){
   const $id = id => document.getElementById(id);
