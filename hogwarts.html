@@ -4824,11 +4824,12 @@ window.renderCharSidebar = () => {
 
     <div class="cc-sec">
       <div class="cc-sec-head" onclick="this.parentElement.classList.toggle('open')"><h4>👥 人物关系</h4><span class="arrow">▶</span></div>
-      <div class="cc-sec-body">${Object.keys(gameState.relations).length ? Object.entries(gameState.relations).map(([k,v])=>{
+      <div class="cc-sec-body">${Array.from(new Set([...Object.keys(gameState.relations||{}),...Object.keys(gameState.characters||{})])).filter(k=>k&&k!=='你'&&k!==gameState.charCard.name).length ? Array.from(new Set([...Object.keys(gameState.relations||{}),...Object.keys(gameState.characters||{})])).filter(k=>k&&k!=='你'&&k!==gameState.charCard.name).map(k=>{
+        const v=Number((gameState.relations||{})[k])||0;
         const label = getRelationLabel(v);
         const tags = (gameState.relationsTags && gameState.relationsTags[k]) ? ` [${gameState.relationsTags[k].join('·')}]` : '';
         const profile=(gameState.characters||{})[k]||{};
-        const relationNote=profile.relationship||profile.summary||profile.identity||'关系档案随剧情更新';
+        const relationNote=profile.relationship||profile.summary||profile.identity||'AI 将随剧情补全关系档案';
         return `<div class="rel hp-rel-profile" style="cursor:pointer;" onclick="window.openNpcDetail('${esc(k)}')">
           <span><b>${esc(k)}</b><small>${esc(String(relationNote).slice(0,68))}</small><em>${label}${tags}</em></span>
           <span class="v ${v>=0?'pos':'neg'}">(${v>=0?'+':''}${v}/1000)</span>
