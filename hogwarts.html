@@ -2373,6 +2373,31 @@ function makeMsgEl(role, text) {
   content.className = 'msg-content';
   content.textContent = text;
   bubble.appendChild(content);
+  if (role === 'assistant') {
+    const header = document.createElement('div');
+    header.className = 'hogwarts-reply-header';
+    const banner = document.createElement('img');
+    banner.src = './hogwarts-header-banner.svg';
+    banner.alt = '霍格沃茨校园纪事';
+    banner.loading = 'lazy';
+    header.appendChild(banner);
+    const meta = document.createElement('div');
+    meta.className = 'hogwarts-reply-meta';
+    const gs = window.gameState || gameState || {};
+    const stats = gs.stats || {};
+    const yearLabel = gs.year || gs.schoolYear || stats.year || '在读学年';
+    const termLabel = gs.term || gs.semester || '学期';
+    const sceneLabel = gs.scene || '霍格沃茨';
+    const timeLabel = gs.time || '时间待更新';
+    const weatherLabel = gs.weather || '天气未记载';
+    [[ '✦ ', timeLabel ], [ '⌖ ', sceneLabel ], [ '☁ ', weatherLabel ], [ '✧ ', String(yearLabel) + ' · ' + String(termLabel) ]].forEach(([icon, value]) => {
+      const part = document.createElement('span');
+      part.textContent = icon + String(value);
+      meta.appendChild(part);
+    });
+    header.appendChild(meta);
+    item.appendChild(header);
+  }
   item.appendChild(bubble);
   item.bubble = bubble;
 
