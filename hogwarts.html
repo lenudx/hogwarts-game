@@ -1360,6 +1360,67 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 .app-header,#sidebar,.bottom-nav,.mobile-bottom-nav{backdrop-filter:blur(16px)}
 </style>
 
+
+<style id="galgame-npc-profile">
+#modal-npc .modal-box{width:min(780px,calc(100vw - 24px))!important;max-width:780px!important;max-height:min(92dvh,920px)!important;background:#f5f2e9!important}
+#modal-npc .modal-body{padding:14px!important;background:#f5f2e9!important;overflow-y:auto!important}
+#modal-npc .modal-head{min-height:76px!important;padding:15px 20px!important}
+.vn-profile{--vn-ink:#29382f;--vn-muted:#899086;--vn-gold:#b69a62;color:var(--vn-ink);font-family:'Noto Serif SC','Songti SC',serif}
+.vn-profile-topline{display:flex;justify-content:space-between;gap:8px;padding:2px 2px 11px;border-bottom:1px solid #d9d5c9;color:#929487;font:9px 'Cinzel',serif;letter-spacing:1.8px}
+.vn-character-hero{display:grid;grid-template-columns:minmax(190px, .88fr) minmax(0,1.12fr);gap:20px;padding:18px 4px 20px;align-items:stretch}
+.vn-art-column{min-width:0}
+.vn-art-frame{height:360px;max-height:48vh;min-height:260px;position:relative;overflow:hidden;background:linear-gradient(155deg,#e3e4d9,#c9d1c4 58%,#a9b7a8);border:1px solid #c9c4b4;padding:7px;box-shadow:0 8px 22px #303b2b18}
+.vn-character-art{width:100%;height:100%;display:block;object-fit:cover;object-position:center top;background:#e6e5dc}
+.vn-portrait-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center;color:#75816e;background:radial-gradient(ellipse at 50% 35%,#f3f2e9,#d9dfd3 72%,#c8d0c3)}
+.vn-portrait-empty span{font-size:54px;color:#a99a70;text-shadow:0 3px 12px #fff}
+.vn-portrait-empty b{font:10px 'Cinzel',serif;letter-spacing:2px}
+.vn-portrait-empty small{font:14px 'Noto Serif SC',serif}
+.vn-portrait-empty em{font:10px sans-serif;color:#8d9588;font-style:normal}
+.vn-art-corner{position:absolute;width:22px;height:22px;border-color:#c2a66e;border-style:solid;pointer-events:none}
+.vn-corner-a{top:12px;left:12px;border-width:1px 0 0 1px}.vn-corner-b{right:12px;bottom:12px;border-width:0 1px 1px 0}
+.vn-art-actions{display:flex;gap:7px;margin-top:9px}.vn-art-actions button{flex:1;padding:8px 6px;border-radius:5px;background:#e8e8dd;border:1px solid #d2d2c4;color:#596a58;box-shadow:none;font-size:10px}
+.vn-art-actions .vn-remove-art{flex:0 0 auto;color:#9a7167;background:transparent}
+.vn-identity{position:relative;display:flex;flex-direction:column;justify-content:center;padding:10px 5px 12px}
+.vn-eyebrow{font:9px 'Cinzel',serif;letter-spacing:2px;color:#9a8a64;margin-bottom:13px}
+.vn-identity h2{font:600 clamp(25px,5vw,36px) 'Noto Serif SC','Songti SC',serif;line-height:1.25;letter-spacing:2px;color:#344638;overflow-wrap:anywhere}
+.vn-role{margin-top:9px;font-size:12px;color:#7c806f;letter-spacing:1px}
+.vn-house-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.vn-house-tags span{font:10px sans-serif;color:#677460;border:1px solid #d6d8c9;background:#eceee5;padding:5px 8px;border-radius:2px}
+.vn-affinity{margin-top:24px;padding:13px 12px;background:#ebece3;border:1px solid #d9dbce}
+.vn-affinity-head,.vn-affinity-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:#6f786a}
+.vn-affinity-head b{font:600 17px 'Cinzel',serif;color:#a27e45}.vn-affinity-head b small{font-size:9px;color:#929487}
+.vn-affinity-track{height:5px;background:#d4d8cc;margin:10px 0 8px;overflow:hidden}
+.vn-affinity-track i{height:100%;display:block;background:linear-gradient(90deg,#a7b59a,#b99c64);transition:width .45s ease}
+.vn-affinity-foot{font-size:9px;color:#8b8e80}
+.vn-quote-mark{font:54px Georgia,serif;color:#c5b58e;line-height:.8;margin-top:18px}
+.vn-intro{font-size:12px;line-height:1.9;color:#737b6e;margin-top:2px}
+.vn-section-title{display:flex;align-items:center;gap:10px;margin:13px 0 10px;color:#64735f}
+.vn-section-title span{font:8px 'Cinzel',serif;letter-spacing:1.4px;color:#a59a7d;white-space:nowrap}
+.vn-section-title b{font:600 14px 'Noto Serif SC',serif;white-space:nowrap}
+.vn-section-title i{height:1px;background:#d9d6c9;flex:1}
+.vn-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.vn-stat{display:flex;flex-direction:column;gap:5px;padding:10px 12px;background:#eeeee6;border:1px solid #e0dfd4;min-width:0}
+.vn-stat small{font:9px sans-serif;letter-spacing:1px;color:#9a9b8c}
+.vn-stat strong{font:12px 'Noto Serif SC','Songti SC',serif;color:#4e5c4b;font-weight:500;line-height:1.55;overflow-wrap:anywhere}
+.vn-note-card{position:relative;display:flex;gap:10px;padding:13px 14px;background:#eeeee6;border:1px solid #e0dfd4;color:#687263}
+.vn-note-icon{font:22px Georgia,serif;color:#b6a477;flex:0 0 auto}
+.vn-note-card p{font:12px/1.9 'Noto Serif SC','Songti SC',serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.vn-profile-foot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;padding-top:10px;border-top:1px solid #d9d5c9;color:#a29c89;font:8px 'Cinzel',serif;letter-spacing:1px}
+@media(max-width:560px){
+ #modal-npc .modal-box{width:calc(100vw - 14px)!important;max-height:94dvh!important;border-radius:13px!important}
+ #modal-npc .modal-body{padding:10px!important}
+ .vn-character-hero{grid-template-columns:minmax(0,1fr);gap:12px;padding:12px 2px 15px}
+ .vn-art-frame{height:330px;max-height:43vh;min-height:235px;width:min(100%,330px);margin:0 auto}
+ .vn-art-actions{width:min(100%,330px);margin:8px auto 0}
+ .vn-identity{padding:8px 4px}
+ .vn-affinity{margin-top:16px}
+ .vn-quote-mark{margin-top:12px}
+ .vn-stats-grid{gap:6px}
+ .vn-stat{padding:9px}
+ .vn-profile-foot{font-size:7px}
+}
+</style>
+
 </head>
 <body>
 
@@ -4775,6 +4836,54 @@ window.renderCharSidebar = () => {
 if (!gameState.characters) gameState.characters = {};
 if (!gameState.relationsTags) gameState.relationsTags = {};
 
+window.currentNpcPortraitName = '';
+window.triggerNpcPortraitUpload = () => {
+  const input = document.getElementById('npc-portrait-upload');
+  if (input) input.click();
+};
+window.saveNpcPortrait = (event) => {
+  const file = event && event.target && event.target.files && event.target.files[0];
+  if (!file || !window.currentNpcPortraitName) return;
+  const reader = new FileReader();
+  reader.onload = (loadEvent) => {
+    const img = new Image();
+    img.onload = () => {
+      const maxW = 900, maxH = 1200;
+      const scale = Math.min(1, maxW / img.width, maxH / img.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      try {
+        const data = canvas.toDataURL('image/webp', 0.82);
+        gameState.characters[window.currentNpcPortraitName].portrait = data;
+        LS.set('hp_state', gameState);
+        window.openNpcDetail(window.currentNpcPortraitName);
+      } catch (err) {
+        gameState.characters[window.currentNpcPortraitName].portrait = loadEvent.target.result;
+        LS.set('hp_state', gameState);
+        window.openNpcDetail(window.currentNpcPortraitName);
+      }
+    };
+    img.onerror = () => {
+      gameState.characters[window.currentNpcPortraitName].portrait = loadEvent.target.result;
+      LS.set('hp_state', gameState);
+      window.openNpcDetail(window.currentNpcPortraitName);
+    };
+    img.src = loadEvent.target.result;
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+};
+window.removeNpcPortrait = () => {
+  const name = window.currentNpcPortraitName;
+  if (!name || !gameState.characters[name]) return;
+  delete gameState.characters[name].portrait;
+  LS.set('hp_state', gameState);
+  window.openNpcDetail(name);
+};
+
 window.openNpcDetail = (name) => {
   if (!gameState.characters || typeof gameState.characters !== 'object') gameState.characters = {};
   if (!gameState.characters[name]) {
@@ -4789,58 +4898,66 @@ window.openNpcDetail = (name) => {
   }
 
   const c = gameState.characters[name];
-  const affinity = gameState.relations[name] || 0;
+  window.currentNpcPortraitName = name;
+  const affinity = Number((gameState.relations || {})[name]) || 0;
   const level = getRelationLabel(affinity);
-  const tags = (gameState.relationsTags && gameState.relationsTags[name]) ? gameState.relationsTags[name].join(' · ') : '无特殊关系';
-
+  const tags = (gameState.relationsTags && gameState.relationsTags[name]) ? gameState.relationsTags[name].join(' · ') : '暂无特殊关系';
   const box = $('npc-modal-body');
   if (!box) return;
-
   const barPercent = Math.min(100, Math.max(0, (affinity / 1000) * 100));
+  const portrait = c.portrait || c.photo || c.avatar || c.image || '';
+  const safe = (v, fallback='暂未记录') => v ? esc(String(v)) : fallback;
+  const stat = (label, value) => '<div class="vn-stat"><small>' + label + '</small><strong>' + safe(value) + '</strong></div>';
+  const portraitHtml = portrait
+    ? '<img class="vn-character-art" src="' + portrait + '" alt="' + esc(name) + '角色立绘">'
+    : '<div class="vn-portrait-empty"><span>✦</span><b>CHARACTER PORTRAIT</b><small>尚未添加角色立绘</small><em>可上传本地 PNG / JPG / WebP</em></div>';
 
   box.innerHTML = `
-    <div class="cc-sec open" style="border:1px solid var(--border-dim); margin-bottom:12px;">
-      <div class="cc-sec-head" style="background:#fafafa;">
-        <h4 style="color:var(--accent-orange); font-size:16px;">${esc(c.name)}</h4>
-        <span style="font-size:12px; color:var(--text-dim);">${esc(level)} ${tags !== '无特殊关系' ? '· ' + tags : ''}</span>
-      </div>
-      <div class="cc-sec-body" style="display:block;">
-        <div class="cc-row"><div class="cc-k">性别</div><div class="cc-v">${esc(c.gender)}</div></div>
-        <div class="cc-row"><div class="cc-k">年岁</div><div class="cc-v">${esc(c.age)}</div></div>
-        <div class="cc-row"><div class="cc-k">生日</div><div class="cc-v">${esc(c.birthday)}</div></div>
-        <div class="cc-row"><div class="cc-k">身份</div><div class="cc-v">${esc(c.identity)}</div></div>
-        <div class="cc-row"><div class="cc-k">衣着</div><div class="cc-v">${esc(c.outfit)}</div></div>
-        
-        <div class="cc-row" style="flex-direction:column; align-items:stretch; border-bottom:none; padding-bottom:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <span class="cc-k" style="min-width:auto;">对{{user}}的好感</span>
-            <span class="cc-v" style="flex:none; color:var(--accent-orange); font-weight:bold;">${affinity} / 1000</span>
+    <section class="vn-profile">
+      <div class="vn-profile-topline"><span>HOGWARTS · CHARACTER FILE</span><span>NO. ${String(Object.keys(gameState.characters).indexOf(name)+1).padStart(2,'0')}</span></div>
+      <div class="vn-character-hero">
+        <div class="vn-art-column">
+          <div class="vn-art-frame">${portraitHtml}<i class="vn-art-corner vn-corner-a"></i><i class="vn-art-corner vn-corner-b"></i></div>
+          <div class="vn-art-actions">
+            <button type="button" onclick="window.triggerNpcPortraitUpload()">＋ 添加 / 更换立绘</button>
+            ${portrait ? '<button type="button" class="vn-remove-art" onclick="window.removeNpcPortrait()">移除</button>' : ''}
+            <input id="npc-portrait-upload" type="file" accept="image/png,image/jpeg,image/webp,image/*" hidden onchange="window.saveNpcPortrait(event)">
           </div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span style="font-size:11px; color:var(--text-dim);">当前阶段：${level}</span>
+        </div>
+        <div class="vn-identity">
+          <div class="vn-eyebrow">WIZARDING WORLD · DOSSIER</div>
+          <h2>${esc(c.name || name)}</h2>
+          <div class="vn-role">${safe(c.identity, '身份尚未揭晓')}</div>
+          <div class="vn-house-tags"><span>${safe(c.house, '霍格沃茨')}</span><span>${safe(c.age, '年龄未明')}</span><span>${safe(c.gender, '性别未明')}</span></div>
+          <div class="vn-affinity">
+            <div class="vn-affinity-head"><span>对你的好感</span><b>${affinity}<small> / 1000</small></b></div>
+            <div class="vn-affinity-track"><i style="width:${barPercent}%"></i></div>
+            <div class="vn-affinity-foot"><span>${esc(level)}</span><span>${esc(tags)}</span></div>
           </div>
-          <div class="bar" style="background:var(--border-dim); height:8px; border-radius:4px; overflow:hidden;">
-            <i style="display:block; height:100%; width:${barPercent}%; background:linear-gradient(90deg, #ff7e5f, #feb47b); border-radius:4px; transition: width 0.4s ease;"></i>
-          </div>
-          <div style="font-size:10px; color:var(--text-faint); text-align:right; margin-top:2px;">最高 1000 灵魂伴侣</div>
+          <div class="vn-quote-mark">“</div>
+          <p class="vn-intro">${safe(c.summary || c.description, '关于这个人的更多故事，将随着你们的相遇逐渐展开。')}</p>
         </div>
       </div>
-    </div>
-
-    <div class="cc-sec open" style="border:1px solid var(--border-dim); margin-bottom:12px;">
-      <div class="cc-sec-head" style="background:#fafafa;"><h4>💭 对{{user}}的看法（内心独白）</h4></div>
-      <div class="cc-sec-body" style="display:block; font-size:12px; line-height:1.7; color:var(--text-main); text-indent: 2em;">
-        ${esc(c.opinion)}
+      <div class="vn-section-title"><span>CHARACTER PARAMETERS</span><b>人物属性</b><i></i></div>
+      <div class="vn-stats-grid">
+        ${stat('性别', c.gender)}
+        ${stat('年龄', c.age)}
+        ${stat('生日', c.birthday)}
+        ${stat('身份 / 职务', c.identity)}
+        ${stat('日常衣着', c.outfit)}
+        ${stat('所属学院', c.house)}
+        ${stat('性格特征', c.personality)}
+        ${stat('外貌特征', c.appearance)}
       </div>
-    </div>
-
-    <div class="cc-sec open" style="border:1px solid var(--border-dim);">
-      <div class="cc-sec-head" style="background:#fafafa;"><h4>🤝 与其他人的关系</h4></div>
-      <div class="cc-sec-body" style="display:block; font-size:12px; line-height:1.7; color:var(--text-main); white-space:pre-wrap;">
-        ${esc(c.otherRelations)}
-      </div>
-    </div>
+      <div class="vn-section-title"><span>INNER MONOLOGUE</span><b>对你的内心看法</b><i></i></div>
+      <article class="vn-note-card"><div class="vn-note-icon">❝</div><p>${safe(c.opinion, '目前还没有形成明确看法。')}</p></article>
+      <div class="vn-section-title"><span>CONNECTIONS</span><b>与其他人的关系</b><i></i></div>
+      <article class="vn-note-card vn-relations-note"><div class="vn-note-icon">⌘</div><p>${safe(c.otherRelations, '尚未记录其他人物关系。')}</p></article>
+      <div class="vn-profile-foot"><span>FILE UPDATED WITH YOUR STORY</span><span>✦ HOGWARTS ARCHIVE ✦</span></div>
+    </section>
   `;
+  const title = $('npc-modal-title');
+  if (title) title.textContent = '人物档案 · ' + (c.name || name);
   window.openModal('modal-npc');
 };
 
