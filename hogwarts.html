@@ -85,9 +85,9 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 /* 用户卡片：淡蓝底，区别明显 */
 .msg.user { margin-left: auto; background: #f0f7ff; border: 1px solid #ddecff; border-top-right-radius: 4px; border-radius: 16px; padding: 12px 16px; color: #1d4ed8; box-shadow: 0 4px 12px rgba(0,0,0,0.02); }
 .msg.system { margin: 0 auto; text-align: center; font-size: 12px; color: var(--text-dim); background: rgba(0,0,0,0.03); border: 1px solid var(--border-dim); border-radius: 20px; padding: 8px 16px; max-width: 95%; }
-#options { flex-shrink: 0; display: flex; flex-direction: column; gap: 6px; padding: 0 16px 8px; max-height: 120px; overflow-y: auto; }
-#options button { text-align: left; padding: 10px 14px 10px 30px; position: relative; font-size: 13px; border-radius: 12px; }
-#options button::before { content: "✦"; position: absolute; left: 12px; color: var(--accent-orange); font-size: 12px; }
+
+
+
 #input-bar { flex-shrink: 0; display: flex; gap: 8px; padding: 10px 12px 16px; background: transparent; border-top: 1px solid var(--border-dim); align-items: flex-end; }
 #user-input { flex: 1; min-height: 44px; max-height: 100px; line-height: 1.5; padding: 12px 16px; background: var(--bg-mid); border: 1px solid var(--border-dim); border-radius: 24px; color: var(--text-main); outline: none; resize: none; box-shadow: inset 0 2px 6px rgba(0,0,0,0.02); }
 #user-input:focus { border-color: var(--accent-orange); box-shadow: 0 0 0 3px rgba(255,149,0,0.1); }
@@ -140,7 +140,7 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 @media (max-width: 480px) { 
   .msg.assistant { padding: 14px 15px; font-size: 14px; } 
   #story { padding: 12px; } 
-  #options { padding: 0 12px 6px; } 
+   
   header { padding: 6px 8px; gap: 6px; } 
   .header-info .h-line { font-size: 10px; } 
   
@@ -397,21 +397,6 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
  #modal-settings>.modal-box>.modal-head{min-height:96px;padding:15px!important}
 }
 
-/* Message replay controls */
-.msg{position:relative!important;padding-bottom:42px!important}
-.msg .msg-content{white-space:pre-wrap;overflow-wrap:anywhere}
-.msg-replay-btn{
- display:inline-flex;align-items:center;justify-content:center;gap:4px;
- position:absolute;right:10px;bottom:7px;z-index:2;
- min-height:27px;padding:3px 10px;border-radius:20px;
- border:1px solid rgba(117,137,111,.24);background:rgba(255,255,255,.72);
- color:#71856e;font:500 11px 'DM Sans','Noto Serif SC',sans-serif;
- box-shadow:0 2px 7px rgba(55,70,52,.06);cursor:pointer;
-}
-.msg-replay-btn:active{transform:scale(.96);background:#e8eee5}
-.msg-menu-box #menu-btn-repeat{display:block}
-@media(hover:hover){.msg-replay-btn:hover{background:#edf3e9;border-color:#b9c9b2;color:#4f684e}}
-
 /* Player message resend action */
 .msg-resend-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:7px 0 0 7px;padding:5px 10px;border:1px solid rgba(111,132,102,.28);border-radius:999px;background:rgba(111,132,102,.10);color:#65775d;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;touch-action:manipulation}
 .msg-resend-btn:active{transform:scale(.97);background:rgba(111,132,102,.18)}
@@ -451,9 +436,9 @@ main{background:transparent}
 .msg.assistant{background:#fffefa!important;border:1px solid #e8e7df!important;border-radius:4px 17px 17px 17px!important;padding:18px 21px!important;box-shadow:0 5px 18px rgba(69,79,64,.045)!important;color:#424a42}
 .msg.user{background:#e9eee7!important;border:1px solid #dce5d9!important;border-radius:17px 4px 17px 17px!important;padding:13px 17px!important;color:#536a55!important;box-shadow:none!important}
 .msg.system{background:#efeee8!important;border:1px solid #e5e3d9!important;color:#899187!important;font:11px 'DM Sans',sans-serif;letter-spacing:.04em}
-#options{padding:0 clamp(14px,3vw,42px) 12px!important;gap:8px!important;max-height:150px}
-#options button{background:#fffefa!important;border:1px solid #e3e6dd!important;border-radius:8px!important;color:#657563!important;padding:11px 15px 11px 34px!important;box-shadow:0 3px 10px rgba(65,78,62,.035)!important}
-#options button:before{color:#91a58e!important}
+
+
+
 #options button:hover{background:#f1f4ee!important;border-color:#b9c8b6!important}
 #input-bar{padding:12px clamp(14px,3vw,42px) max(14px,env(safe-area-inset-bottom))!important;background:rgba(255,254,250,.94)!important;border-top:1px solid var(--border-dim)!important;gap:10px}
 #user-input{background:#f7f7f1!important;border:1px solid #e3e5dc!important;border-radius:15px!important;box-shadow:none!important;color:#3c443d!important;padding:13px 16px!important}
@@ -492,7 +477,7 @@ input[type=range]::-webkit-slider-thumb{background:#829783!important;box-shadow:
  #sidebar{position:absolute;top:0;bottom:0;left:0;width:min(84vw,290px)!important;z-index:30}
  #story{padding:17px 13px!important}
  .msg{max-width:96%;font-size:13px}
- #options{padding:0 13px 9px!important}
+ 
  #input-bar{padding:9px 12px max(12px,env(safe-area-inset-bottom))!important}
  #send-btn{padding:0 17px!important;min-width:62px}
  .modal{padding:10px!important}
@@ -555,8 +540,8 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 .msg.assistant{background:#fffefa!important;border:1px solid #e9e9e1!important;border-radius:5px 17px 17px 17px!important;padding:17px 20px!important;color:#485349!important;box-shadow:0 7px 22px rgba(55,68,53,.035)!important}
 .msg.user{background:#e7eee4!important;border:1px solid #dce6d8!important;border-radius:17px 5px 17px 17px!important;color:#4d624f!important}
 .msg.system{background:#f0f0e9!important;border:1px solid #e8e8df!important;color:#91988e!important}
-#options{width:min(100%,1080px);margin:0 auto;max-height:150px;padding:0 clamp(16px,3vw,42px) 10px!important}
-#options button{background:#fffefa!important;border:1px solid #e4e8df!important;color:#667867!important}
+
+
 #input-bar{width:min(100%,1080px);margin:0 auto;padding:12px clamp(16px,3vw,42px) 18px!important;background:transparent!important;border-top:1px solid #e8e9e1!important;align-items:center!important;position:relative}
 #user-input{background:#fffefa!important;border:1px solid #e1e5dc!important;border-radius:15px!important;min-height:48px!important;padding:14px 16px!important;box-shadow:none!important;color:#39463b!important}
 #user-input:focus{border-color:#a8b9a5!important;box-shadow:0 0 0 3px rgba(130,151,131,.1)!important}
@@ -596,7 +581,7 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
  .guide-dismiss{top:8px;right:9px;font-size:9px!important}
  #story{padding:15px 14px!important}
  .msg{max-width:94%!important;font-size:13px!important}
- #options{padding:0 14px 8px!important}
+ 
  #input-bar{padding:9px 12px max(10px,env(safe-area-inset-bottom))!important;gap:7px}
  #user-input{min-height:44px!important;max-height:110px;padding:11px 13px!important;font-size:13px!important}
  #send-btn{height:43px!important;padding:0 16px!important;min-width:60px}
@@ -1228,7 +1213,6 @@ html.hp-reduce-motion .music-art{animation:none!important}
         <button class="guide-dismiss" onclick="window.dismissWelcomeGuide()">收起指引 ×</button>
       </section>
       <div id="story"></div>
-      <div id="options"></div>
       <div id="input-bar">
         <span class="input-spark">✦</span>
         <textarea id="user-input" rows="1" placeholder="写下你的行动……（Enter 发送 / Shift+Enter 换行）"></textarea>
@@ -1266,7 +1250,6 @@ html.hp-reduce-motion .music-art{animation:none!important}
   <div class="msg-menu-box" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()">
     <div class="msg-menu-title" id="msg-menu-title">◈ 消息操作</div>
     <button id="menu-btn-regen" onclick="window.menuRegen()">🔁 再说一个（重新生成）</button>
-    <button id="menu-btn-repeat" onclick="window.menuRepeat()">🔊 朗读这条消息</button>
     <button id="menu-btn-resend" onclick="window.menuResend()">↻ 重说并请求 AI 回复</button>
     <button id="menu-btn-edit" onclick="window.menuEdit()">✏️ 修改内容</button>
     <button onclick="window.menuDelete()" class="danger">🗑 删除这条消息</button>
@@ -1508,7 +1491,7 @@ const DEFAULT_PRESETS = [{
     { id: uid(), name: '主持原则', enabled: true, content: '1. 用第二人称「你」叙述，沉浸式、有画面感。\n2. 每次只推进一小段剧情，绝不替玩家做决定。\n3. 玩家做出违背设定的行动时，让世界给出合理反馈（失败、扣分、被训斥）。\n4. NPC 台词与反应要符合原著性格。', role: 'system' },
     { id: uid(), name: '状态注入', enabled: true, content: '当前游戏状态：\n{{state}}\n\n相关设定（世界书）：\n{{worldbook}}', role: 'system' },
     { id: uid(), name: '文风禁令', enabled: true, content: '【强制文风约束】\n- 禁止使用比喻词：像、仿佛、宛如、犹如、如同。\n- 禁止使用对比句式：不是……而是……、那不是……更像是……。\n- 禁止使用八股意象：石子、涟漪、羽毛、手术刀、针、烙铁、泛白。\n- 禁止用抽象词汇堆砌情绪（如“不容置疑的”“一丝”“不易察觉的”）。\n- 情绪必须从具体动作、感官细节、物理变化中自然浮现，禁止直接命名情绪。\n- 对话必须生活化、口语化，禁止书面语腔调。\n- 每一轮结尾必须以角色的一句台词或一个未完成的动作收束，禁止升华、总结或封口。', role: 'system' },
-    { id: uid(), name: '输出格式', enabled: true, content: '你必须只输出一个合法的 JSON 对象，不要输出任何其他文字，不要用 markdown 代码块包裹。\n格式如下：\n{\n  "narration": "剧情叙述正文，第二人称，200~400字，可包含 NPC 对话",\n  "state_changes": { "mana": -5, "stamina": -3, "galleons": -7, "scene": "霍格沃茨特快列车 · 车厢内", "time": "1991年9月1日 · 中午", "inventory_add": ["巧克力蛙"], "inventory_remove": [], "relations": {"罗恩·韦斯莱": 5}, "flags": {"已认识罗恩": true}, "actors": ["罗恩·韦斯莱", "你"] },\n  "options": ["观察窗外的风景", "问罗恩关于魁地奇的事", "拿出课本预习"]\n}\n说明：\n- state_changes 所有字段均可选，没变化就省略；数值字段表示「增量」，正数为增加。\n- 可用的数值字段：mana、stamina、galleons、maxMana、maxStamina。\n- 可用的字符串字段：scene、time、house、name。\n- actors 为当前场景的在场人物列表（包含玩家自己，如 "你"）。\n- options 提供 2~4 个符合当前情境的短期行动建议，每条不超过 15 字。', role: 'system' }
+    { id: uid(), name: '输出格式', enabled: true, content: '你必须只输出一个合法的 JSON 对象，不要输出任何其他文字，不要用 markdown 代码块包裹。\n格式如下：\n{\n  "narration": "剧情叙述正文，第二人称，200~400字，可包含 NPC 对话",\n  "state_changes": { "mana": -5, "stamina": -3, "galleons": -7, "scene": "霍格沃茨特快列车 · 车厢内", "time": "1991年9月1日 · 中午", "inventory_add": ["巧克力蛙"], "inventory_remove": [], "relations": {"罗恩·韦斯莱": 5}, "flags": {"已认识罗恩": true}, "actors": ["罗恩·韦斯莱", "你"] },\n  "options": ["观察窗外的风景", "问罗恩关于魁地奇的事", "拿出课本预习"]\n}\n说明：\n- state_changes 所有字段均可选，没变化就省略；数值字段表示「增量」，正数为增加。\n- 可用的数值字段：mana、stamina、galleons、maxMana、maxStamina。\n- 可用的字符串字段：scene、time、house、name。\n- actors 为当前场景的在场人物列表（包含玩家自己，如 "你"）。\n', role: 'system' }
   ]
 }];
 
@@ -1902,18 +1885,6 @@ function makeMsgEl(role, text) {
   content.className = 'msg-content';
   content.textContent = text;
   d.appendChild(content);
-  const replay = document.createElement('button');
-  replay.type = 'button';
-  replay.className = 'msg-replay-btn';
-  replay.textContent = '🔊 朗读';
-  replay.setAttribute('aria-label', '朗读这条消息');
-  replay.title = '语音朗读';
-  replay.addEventListener('click', (e) => {
-    e.preventDefault(); e.stopPropagation();
-    const idx = Number(d.dataset.idx);
-    window.repeatMessage(idx);
-  });
-  d.appendChild(replay);
   if (role === 'user') {
     const resend = document.createElement('button');
     resend.type = 'button';
@@ -2000,16 +1971,6 @@ window.hideLoading = () => {
   const e = $('loading-msg');
   if (e) e.remove();
 };
-window.renderOptions = (opts) => {
-  const box = $('options');
-  box.innerHTML = '';
-  (opts || []).forEach(o => {
-    const b = document.createElement('button');
-    b.textContent = o;
-    b.onclick = () => { box.innerHTML = ''; window.sendAction(o); };
-    box.appendChild(b);
-  });
-};
 
 // 长按 + 滑动
 function attachMsgGestures(el, idx) {
@@ -2068,37 +2029,6 @@ function attachMsgGestures(el, idx) {
 
 // ==================== 消息菜单 ====================
 let menuTargetIdx = -1;
-
-window.repeatMessage = (idx) => {
-  const m = displayHistory[idx];
-  if (!m) return;
-  const text = String(getMsgText(m) || '').trim();
-  if (!text) return;
-  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-    alert('当前浏览器暂不支持语音朗读。');
-    return;
-  }
-  try {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'zh-CN';
-    utterance.rate = 1;
-    utterance.pitch = 1;
-    const voices = window.speechSynthesis.getVoices();
-    const zhVoice = voices.find(v => /^zh(-|_)?CN/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
-    if (zhVoice) utterance.voice = zhVoice;
-    window.speechSynthesis.speak(utterance);
-  } catch (err) {
-    console.warn('消息朗读失败：', err);
-    alert('暂时无法朗读这条消息。');
-  }
-};
-
-window.menuRepeat = () => {
-  const idx = menuTargetIdx;
-  window.hideMesMenu();
-  window.repeatMessage(idx);
-};
 
 // 重新发送玩家原消息：保留原气泡，不重复插入玩家消息，只追加一次 API 请求并等待 AI 回复
 window.resendUserMessage = (idx) => {
@@ -2215,7 +2145,7 @@ window.menuRegen = async () => {
     let raw;
     if (!apiProfile || !apiProfile.key) {
       await new Promise(r => setTimeout(r, 800));
-      raw = JSON.stringify({ narration: `[模拟模式] 这是重新生成的版本（${m.versions.length + 1}）。请先在 ⚙ 里填 API。`, state_changes: {}, options: [] });
+      raw = JSON.stringify({ narration: `[模拟模式] 这是重新生成的版本（${m.versions.length + 1}）。请先在 ⚙ 里填 API。`, state_changes: {},  });
     } else {
       const messages = [
         { role: 'system', content: buildSystemPrompt(playerText) },
@@ -2252,9 +2182,9 @@ window.menuRegen = async () => {
     } catch(e) {
       const narMatch = raw.match(/"narration"\s*:\s*"([^]*?)"\s*,\s*"(?:state_changes|options)"/);
       if (narMatch) {
-        data = { narration: narMatch[1].replace(/\n/g, '\n').replace(/\\"/g, '"'), state_changes: {}, options: [] };
+        data = { narration: narMatch[1].replace(/\n/g, '\n').replace(/\\"/g, '"'), state_changes: {},  };
       } else {
-        data = { narration: raw.replace(/\n/g, '\n').replace(/\\"/g, '"'), state_changes: {}, options: [] };
+        data = { narration: raw.replace(/\n/g, '\n').replace(/\\"/g, '"'), state_changes: {},  };
       }
     }
 
@@ -2311,7 +2241,7 @@ if (data.npc_profiles && typeof data.npc_profiles === 'object') {
 
     LS.set('hp_display', displayHistory);
     window.renderStory();
-    if (data.options) window.renderOptions(data.options);
+    
   } catch(err) {
     window.hideLoading();
     window.pushDisplay('system', '⚠ 重新生成失败：' + err.message);
@@ -3432,7 +3362,7 @@ function buildSystemPrompt(extra='') {
 
 九、输出格式要求
 - 必须只输出一个合法的 JSON 对象，不要用 markdown 代码块包裹。
-- 格式：{"narration": "...", "state_changes": {...}, "options": [...]}
+- 格式：{"narration": "...", "state_changes": {...}}
 - narration 正文使用第二人称“你”叙述，沉浸式、有画面感。
 - options 提供 2~4 个符合当前情境的短期行动建议，每条不超过 15 字。
 `;
@@ -3614,7 +3544,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
     const apiProfile = apiProfiles.find(p => p.id === activeApiProfileId);
     if (!apiProfile || !apiProfile.key) {
       await new Promise(r => setTimeout(r, 800));
-      raw = JSON.stringify({ narration: `[模拟模式] 你刚才说了："${text}"。\n\n去点右上角的 ⚙ 设置填上 API。`, state_changes: { mana: -5, stamina: -5 }, options: ["去填写 API", "继续随便按按"] });
+      raw = JSON.stringify({ narration: `[模拟模式] 你刚才说了："${text}"。\n\n去点右上角的 ⚙ 设置填上 API。`, state_changes: { mana: -5, stamina: -5 },  });
     } else {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 45000);
@@ -3642,7 +3572,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
     window.hideLoading(); history.push({ role: 'assistant', content: raw }); LS.set('hp_history', history);
     let s = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
     const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
-    let data; try { data = JSON.parse(s); } catch(e) { data = { narration: raw, state_changes: {}, options: [] }; }
+    let data; try { data = JSON.parse(s); } catch(e) { data = { narration: raw, state_changes: {},  }; }
     window.pushDisplay('assistant', data.narration || data.text || '（无叙述）');
     window.dungeonCountdown(); // 副本轮数自动计数
     // 把状态变化提取成单独的气泡
@@ -3739,7 +3669,7 @@ if (window._autoRefreshForum) {
   window._autoRefreshForum = false;
   setTimeout(() => { window.refreshForumWithAI(); }, 1500);
 }
-    window.renderOptions(data.options);
+    
   } catch(err) {
     window.hideLoading();
     window.pushDisplay('system', '⚠ ' + err.message);
@@ -4707,7 +4637,7 @@ window.resetGame = () => {
   window.closeModal('modal-settings');
   window.renderStatus(); 
   window.renderStory(); 
-  window.renderOptions([]);
+  
   window.openCreateModal();
 };
 
