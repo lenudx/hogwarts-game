@@ -79,11 +79,11 @@
     const box=$('personal-home-body'); if(!box)return;
     if(!unlocked()){box.innerHTML='<div class="ph-locked">🔒 个人住宅将在七年级毕业阶段开放。</div>';return;}
     const h=ensure();
-    if(!h.owned){renderMarket(box);return;}
+    if(!h.owned){box.innerHTML=renderMarket(box);return;}
     renderHouse(box,h);
   };
   function renderMarket(box){
-    const cards=LOCATIONS.map((p)=>'<article class="ph-property-card"><div class="ph-plan-wrap"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph-plan-fallback\')"><span class="ph-plan-label">FLOOR PLAN · 户型参考</span></div><div class="ph-property-copy"><div class="ph-property-top"><span>'+esc(p.tag)+'</span><b>'+p.price+' G</b></div><h4>'+esc(p.name)+'</h4><p class="ph-address">⌖ '+esc(p.address)+'</p><p>'+esc(p.desc)+'</p><div class="ph-property-spec"><span>⌂ '+esc(p.size)+'</span><span>▦ '+esc(p.rooms)+'</span></div><a href="'+p.source+'" target="_blank" rel="noopener noreferrer">查看平面图来源 ↗</a><button class="ph-primary" onclick="window.buyPersonalHome(\''+p.id+'\')" '+(gold()<p.price?'disabled':'')+'>购买住宅 · '+p.price+' 加隆</button></div></article>').join('');
+    const cards=LOCATIONS.map((p)=>'<article class="ph-property-card"><div class="ph-plan-wrap"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy" onerror="this.style.display=\'none\';this.parentNode.classList.add(\'ph-plan-fallback\')"><span class="ph-plan-label">FLOOR PLAN · 户型参考</span></div><div class="ph-property-copy"><div class="ph-property-top"><span>'+esc(p.tag)+'</span><b>'+p.price+' G</b></div><h4>'+esc(p.name)+'</h4><p class="ph-address">⌖ '+esc(p.address)+'</p><p>'+esc(p.desc)+'</p><div class="ph-property-detail"><p><b>周边环境</b> '+esc(p.environment)+'</p><p><b>户型结构</b> '+esc(p.layout)+'</p><p><b>建筑样式</b> '+esc(p.style)+'</p></div><div class="ph-property-spec"><span>⌂ '+esc(p.size)+'</span><span>▦ '+esc(p.rooms)+'</span></div><a href="'+p.source+'" target="_blank" rel="noopener noreferrer">查看平面图来源 ↗</a><button class="ph-primary" onclick="window.buyPersonalHome(\''+p.id+'\')" '+(gold()<p.price?'disabled':'')+'>购买住宅 · '+p.price+' 加隆</button></div></article>').join('');
     return '<section class="ph-market-hero"><div><span class="ph-eyebrow">THE WIZARDING RESIDENCE · PROPERTY OFFICE</span><h2>挑选你的下一处住所</h2><p>房产独立持有，买下新住宅不会出售或覆盖已有住宅。可随时切换名下房产。</p></div><div class="ph-wallet"><small>可用余额</small><strong>🪙 '+goldText()+'</strong></div></section><div class="ph-section-heading"><div><h3>待售住宅</h3><small>SELECT YOUR ADDRESS</small></div><span>3 个房源</span></div><div class="ph-property-grid">'+cards+'</div><p class="ph-market-note">平面图为真实住宅设计图参考，游戏内房屋按对应户型与房间数量进行魔法世界化呈现。</p>';
   }
   window.buyPersonalHome = function(id){
