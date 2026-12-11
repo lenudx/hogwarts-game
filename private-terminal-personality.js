@@ -7,7 +7,7 @@
  */
 (function (w) {
   'use strict';
-  const VERSION = 1;
+  const VERSION = 1;\n  let stateProvider = null;
   const DEFAULTS = {
     energy: 0.7, valence: 0, arousal: 0.2, resistance: 0,
     pastMood: 0, presentMood: 0, futureMood: 0,
@@ -36,7 +36,7 @@
     const t = root();
     if (!t || !name) return;
     t.personality[name] = state;
-    if (w.LS && typeof w.LS.set === 'function') w.LS.set('hp_state', w.gameState);
+    if (stateProvider && stateProvider.save) stateProvider.save();
   }
   function inferInteraction(text) {
     const s = String(text || '');
@@ -101,5 +101,5 @@
     s.relationshipNotes = s.relationshipNotes.slice(-30);
     save(name, s);
   }
-  w.HogwartsPrivatePersonality = Object.freeze({ version: VERSION, stateFor, update, buildPrompt, splitBubbles, addRelationshipNote });
+  w.HogwartsPrivatePersonality = Object.freeze({ version: VERSION, attachStateProvider(provider) { stateProvider = provider; }, stateFor, update, buildPrompt, splitBubbles, addRelationshipNote });
 })(window);
