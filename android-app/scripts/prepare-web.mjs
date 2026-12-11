@@ -35,7 +35,8 @@ for (const file of ['hogwarts-header-background.svg', 'hogwarts-header-banner.sv
 
 // Download image resources at build time and rewrite their references to local
 // files. The installed app therefore does not depend on third-party image hosts.
-const imageHosts = new Set([
+constconst imageLike = /\.(?:svg|png|jpe?g|webp|gif|avif)$/i.test(parsed.pathname)
+        || imageHosts = new Set([
   'images.unsplash.com',
   'commons.wikimedia.org',
   'upload.wikimedia.org',
@@ -45,7 +46,7 @@ const imageHosts = new Set([
   'www.ilrestodelcarlino.it'
 ]);
 const allSources = [html, ...moduleSources.values()];
-const urlPattern = /https?:\\/\\/[^\\s"'\x60<>]+/g;
+const urlPattern = /https?:\/\/[^\s"'<>]+/g;
 const remoteUrls = new Set();
 for (const source of allSources) {
   for (const match of source.matchAll(urlPattern)) {
