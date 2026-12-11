@@ -459,6 +459,16 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .msg-inline-btn.msg-action-delete{color:#b87972;border-color:rgba(190,125,117,.22);background:rgba(190,125,117,.06)}
 .msg-item.system .msg-inline-actions{display:none}
 @media(max-width:480px){.msg-inline-actions{gap:3px;margin-top:5px;max-width:96%}.msg-inline-btn{font-size:9px;padding:3px 6px;min-height:24px}.msg-item>.msg{max-width:96%}}
+
+/* Hogwarts Chronicle reply header */
+.hogwarts-reply-header{width:min(100%,900px);margin:0 auto 10px;overflow:hidden;border-radius:13px;border:1px solid rgba(190,151,88,.55);background:#0b1b31;box-shadow:0 5px 18px rgba(5,15,30,.18)}
+.hogwarts-reply-header img{display:block;width:100%;height:auto;aspect-ratio:1500/430;object-fit:cover}
+.hogwarts-reply-meta{display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;padding:7px 11px;background:linear-gradient(90deg,#10243b,#1b3450);color:#f1dfb8;font:12px/1.5 Georgia,'Songti SC',serif;letter-spacing:.3px}
+.hogwarts-reply-meta span{white-space:nowrap}
+.msg-item.assistant{display:flex;flex-direction:column;align-items:stretch}
+.msg-item.assistant .hogwarts-reply-header{align-self:stretch}
+@media(max-width:600px){.hogwarts-reply-header{border-radius:9px;margin-bottom:7px}.hogwarts-reply-meta{font-size:11px;padding:6px 8px;gap:4px 10px}}
+
 </style>
 
 <!-- INS-INSPIRED HOGWARTS UI REFRESH: visual layer only; gameplay logic untouched -->
