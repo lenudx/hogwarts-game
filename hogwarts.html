@@ -5574,7 +5574,8 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
 <script id="hp-ncm-account-client">
 (function(){
   const $id = id => document.getElementById(id);
-  const savedBase = () => { try{return localStorage.getItem('hp_ncm_api_base')||''}catch(e){return ''} };
+  const DEFAULT_MUSIC_BRIDGE = 'https://hogwarts-music-bridge.onrender.com';
+  const savedBase = () => { try{return localStorage.getItem('hp_ncm_api_base')||DEFAULT_MUSIC_BRIDGE}catch(e){return DEFAULT_MUSIC_BRIDGE} };
   const saveBase = v => { try{localStorage.setItem('hp_ncm_api_base',v)}catch(e){} };
   const newSession = () => {
     try { return crypto.randomUUID().replace(/-/g,''); }
