@@ -41,7 +41,6 @@ async function callApi(fn,params={}) {
   const result=await fn({...params,timestamp:Date.now()});
   if(!result || result.status>=400) throw new Error('网易云接口暂时不可用。');
   const body=result.body || {};
-  if(body.code && Number(body.code)>=400) throw new Error(body.message || '网易云接口返回错误 '+body.code);
   return body;
 }
 function requireLogin(session,res) {
@@ -105,9 +104,18 @@ app.get('/api/playlist/:id/tracks',async(req,res)=>{
   const id=String(req.params.id||'');
   if(!/^\d+$/.test(id))return res.status(400).json({error:'歌单 ID 不正确。'});
   try{
-    const data=await callApi(playlist_track_all,{id,limit:500,offset:0,cookie:session.data.cookie});
-    const tracks=(data.songs||[]).map(song=>({id:String(song.id),name:song.name,artist:(song.ar||song.artists||[]).map(a=>a.name).join(' / '),album:(song.al&&song.al.name)||(song.album&&song.album.name)||'',duration:song.dt||song.duration||0,cover:(song.al&&song.al.picUrl)||'',url:'https://music.163.com/#/song?id='+song.id}));
-    res.json({ok:true,tracks,returned:tracks.length,more:!!data.more});
+    const songs=[];
+    let offset=0,more=true;
+    while(more && songs.length<5000){
+      const page=await callApi(playlist_track_all,{id,limit:500,offset,cookie:session.data.cookie});
+      const batch=Array.isArray(page.songs)?page.songs:[];
+      songs.push(...batch);
+      more=!!page.more && batch.length>0;
+      offset+=batch.length;
+      if(batch.length===0)break;
+    }
+    const tracks=songs.map(song=>({id:String(song.id),name:song.name,artist:(song.ar||song.artists||[]).map(a=>a.name).join(' / '),album:(song.al&&song.al.name)||(song.album&&song.album.name)||'',duration:song.dt||song.duration||0,cover:(song.al&&song.al.picUrl)||'',url:'https://music.163.com/#/song?id='+song.id}));
+    res.json({ok:true,tracks,returned:tracks.length,more});
   }catch(err){res.status(502).json({error:safeMessage(err)});}
 });
 app.post('/api/logout',(req,res)=>{
