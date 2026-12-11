@@ -2000,7 +2000,7 @@ let displayHistory = LS.get('hp_display', []);
 let busy = false;
 let arcanovaArchiveMode = 'localstorage';
 function getArcanovaArchiveOwner(){const c=(gameState&&gameState.charCard)||{};return encodeURIComponent((c.name||gameState.name||'wizard')+'|'+(c.timeline||'child'));}
-window.persistDisplayHistory=function(){try{if(window.ArcanovaArchive&&arcanovaArchiveMode==='indexeddb'){window.ArcanovaArchive.save(getArcanovaArchiveOwner(),displayHistory).catch(function(e){console.warn('[Arcanova Archive] 写入失败，保留本地存储副本：',e);LS.set('hp_display',displayHistory);});}else{LS.set('hp_display',displayHistory);}}catch(e){console.warn('[Arcanova Archive] 保存失败：',e);}};
+window.persistDisplayHistory=function(){try{if(window.ArcanovaArchive&&arcanovaArchiveMode==='indexeddb'){window.ArcanovaArchive.save(getArcanovaArchiveOwner(),displayHistory).then(function(){try{localStorage.removeItem('hp_display');}catch(_){}}).catch(function(e){console.warn('[Arcanova Archive] 写入失败，保留本地存储副本：',e);LS.set('hp_display',displayHistory);});}else{LS.set('hp_display',displayHistory);}}catch(e){console.warn('[Arcanova Archive] 保存失败：',e);}};
 
 let playlist = LS.get('hp_playlist', []);
 let currentTrackIndex = -1;
