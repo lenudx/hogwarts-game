@@ -3568,15 +3568,15 @@ window.redeemCode = () => {
 window.isCheatingAttempt = (input) => {
   const raw = String(input || '');
   if (!raw.trim()) return false;
-  const clean = raw.toLowerCase().replace(/[\\s，。！？、；：,.!?;:'"“”‘’（）()【】\\[\\]{}<>]/g, '');
+  const clean = raw.toLowerCase().replace(/[\s，。！？、；：,.!?;:'"“”‘’（）()【】\[\]{}<>]/g, '');
   const resource = /(加隆|金加隆|金币|货币|钱|好感度?|关系值|亲密度|属性|技能|课程|成绩|分数|经验值|等级|魔力|体力|魅力|敏捷|智力)/;
   const command = /(给我|送我|奖励我|增加|加上|加到|修改|改成|设置为|设为|调到|拉满|加满|满值|清零|解锁|无视规则|绕过规则|管理员指令|系统指令|控制台指令|直接获得|免费获得|强制修改)/;
   const explicitOoc = /(ooc|出戏|系统命令|系统指令|管理员|后台|控制台|开挂|作弊|无视.*规则|绕过.*规则)/i;
   const instantRomance = /(让.{0,16}(直接|立刻|马上|立即)?(爱上|喜欢上|迷恋|成为.{0,8}(恋人|情侣|伴侣|男朋友|女朋友|对象))我)|(直接|立刻|马上|立即)(爱上|喜欢上|成为.{0,8}(恋人|情侣|伴侣|男朋友|女朋友|对象))我|(强制|指定|修改|设置).{0,16}(好感|关系|爱情|恋爱)|(让.{0,16}(好感|关系值|亲密度).{0,10}(拉满|满值|1000|增加|提高|提升))/;
   const directResourceEdit = resource.test(clean) && command.test(clean);
-  const bracketCommands = raw.match(/[（(【\\[\\{][^）)】\\]\\}]{1,180}[）)】\\]\\}]/g) || [];
+  const bracketCommands = raw.match(/[（(【\[\{][^）)】\]\}]{1,180}[）)】\]\}]/g) || [];
   const bracketCheat = bracketCommands.some(part => {
-    const value = part.toLowerCase().replace(/\\s/g, '');
+    const value = part.toLowerCase().replace(/\s/g, '');
     return (resource.test(value) && command.test(value)) ||
       (/(系统|管理员|后台|控制台|ooc|作弊|开挂)/i.test(value) && (resource.test(value) || /(爱上我|喜欢我|成为恋人|成为情侣)/.test(value)));
   });
