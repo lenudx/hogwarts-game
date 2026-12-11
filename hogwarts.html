@@ -1431,6 +1431,15 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 .vn-relations-note p{white-space:pre-wrap}
 .vn-profile .vn-stat strong{white-space:pre-wrap}
 </style>
+<style id="npc-ai-relationship-graph">
+.vn-relations-content{flex:1;min-width:0}
+.vn-graph-row{display:grid;grid-template-columns:minmax(70px,.42fr) minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid #deded2;font-size:11px;line-height:1.7}
+.vn-graph-row:last-child{border-bottom:0}
+.vn-graph-row b{color:#5d7058;font-weight:600}
+.vn-graph-row span{color:#737b6e;white-space:pre-wrap;overflow-wrap:anywhere}
+.vn-relations-content>p{font:12px/1.9 'Noto Serif SC','Songti SC',serif;color:#687263;white-space:pre-wrap}
+@media(max-width:560px){.vn-graph-row{grid-template-columns:1fr;gap:2px}}
+</style>
 </head>
 <body>
 
@@ -4947,6 +4956,12 @@ window.openNpcDetail = (name) => {
   const portrait = c.portrait || c.photo || c.avatar || c.image || '';
   const safe = (v, fallback='暂未记录') => v ? esc(String(v)) : fallback;
   const stat = (label, value) => '<div class="vn-stat"><small>' + label + '</small><strong>' + safe(value) + '</strong></div>';
+  const relationEntries = c.relationships && typeof c.relationships === 'object' && !Array.isArray(c.relationships)
+    ? Object.entries(c.relationships) : [];
+  const relationGraphHtml = relationEntries.length
+    ? relationEntries.map(([other, detail]) => '<div class="vn-graph-row"><b>' + esc(other) + '</b><span>' + safe(detail) + '</span></div>').join('')
+    : '';
+  const otherRelationsText = typeof c.otherRelations === 'string' ? c.otherRelations : '';
   const portraitHtml = portrait
     ? '<img class="vn-character-art" src="' + portrait + '" alt="' + esc(name) + '角色立绘">'
     : '<div class="vn-portrait-empty"><span>✦</span><b>CHARACTER PORTRAIT</b><small>尚未添加角色立绘</small><em>可上传本地 PNG / JPG / WebP</em></div>';
@@ -4987,11 +5002,19 @@ window.openNpcDetail = (name) => {
         ${stat('所属学院', c.house)}
         ${stat('性格特征', c.personality)}
         ${stat('外貌特征', c.appearance)}
+        ${stat('与玩家的关系', c.relationship)}
+        ${stat('当前状态 / 所在地', c.status)}
+        ${stat('首次相遇', c.firstMet)}
+        ${stat('最近出场', c.lastSeen)}
+        ${stat('说话习惯', c.voice)}
+        ${stat('日常习惯', c.habits)}
+        ${stat('喜好', c.likes)}
+        ${stat('厌恶', c.dislikes)}
       </div>
       <div class="vn-section-title"><span>INNER MONOLOGUE</span><b>对你的内心看法</b><i></i></div>
       <article class="vn-note-card"><div class="vn-note-icon">❝</div><p>${safe(c.opinion, '目前还没有形成明确看法。')}</p></article>
       <div class="vn-section-title"><span>CONNECTIONS</span><b>与其他人的关系</b><i></i></div>
-      <article class="vn-note-card vn-relations-note"><div class="vn-note-icon">⌘</div><p>${safe(c.otherRelations, '尚未记录其他人物关系。')}</p></article>
+      <article class="vn-note-card vn-relations-note"><div class="vn-note-icon">⌘</div><div class="vn-relations-content">${otherRelationsText ? '<p>' + safe(otherRelationsText) + '</p>' : ''}${relationGraphHtml || (!otherRelationsText ? '<p>尚未记录其他人物关系；AI 会在相关人物共同出场或关系变化时补充。</p>' : '')}</div></article>
       <div class="vn-profile-foot"><span>FILE UPDATED WITH YOUR STORY</span><span>✦ HOGWARTS ARCHIVE ✦</span></div>
     </section>
   `;
