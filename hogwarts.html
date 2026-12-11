@@ -5847,6 +5847,16 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
    <label for="hp-lg-email">邮箱</label><input id="hp-lg-email" type="email" autocomplete="email" placeholder="name@example.com">
    <label for="hp-lg-password">密码</label><input id="hp-lg-password" type="password" autocomplete="current-password" minlength="8" placeholder="至少 8 位">
    <button class="lg-primary" id="hp-lg-submit" type="button">登录并继续</button>
+   <button class="lg-secondary" id="hp-lg-buy" type="button">✦ 购买永久买断</button>
+   <div id="hp-lg-buy-panel" hidden style="margin-top:12px;padding:16px;border:1px solid rgba(195,164,111,.4);border-radius:12px;background:rgba(12,14,16,.72)">
+    <div style="text-align:center;color:#c8a96e;font-size:11px;letter-spacing:2px">HOGWARTS · LIFETIME ACCESS</div>
+    <div style="text-align:center;font-size:16px;margin:10px 0 6px;color:#eee5d4">购买永久买断授权</div>
+    <p style="text-align:center;color:#b7ad9d;font-size:12px;line-height:1.8;margin:0 0 12px">点击下方按钮联系管理员，咨询价格并完成线下付款。确认收款后，管理员会发给你一张一次性兑换卡密。</p>
+    <div style="text-align:center;padding:12px;background:#111417;border:1px dashed #806c4d;border-radius:9px;color:#e5d1a8;font:600 18px ui-monospace,monospace;letter-spacing:1px">2476953183</div>
+    <button class="lg-primary" id="hp-lg-qq-copy" type="button">复制 QQ 号码</button>
+    <a id="hp-lg-qq-open" href="https://wpa.qq.com/msgrd?v=3&amp;uin=2476953183&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none;margin-top:9px;padding:11px;border:1px solid #625b4d;border-radius:9px;color:#d5c9b4;font-size:13px">尝试打开 QQ 联系</a>
+    <p style="text-align:center;color:#918878;font-size:11px;line-height:1.7;margin:11px 0 0">付款前请先核实收款信息。请勿向任何人提供游戏账号密码。</p>
+   </div>
   </div>
   <div id="hp-lg-entitlement" hidden>
    <div class="lg-account" id="hp-lg-account"></div>
@@ -5874,6 +5884,14 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
  const say=(message,error=false)=>{status.textContent=message;status.classList.toggle('error',error)};
  const setMode=(next)=>{mode=next;loginTab.classList.toggle('active',mode==='login');signupTab.classList.toggle('active',mode==='signup');nameWrap.hidden=mode!=='signup';submit.textContent=mode==='login'?'登录并继续':'创建账号';document.getElementById('hp-lg-password').autocomplete=mode==='login'?'current-password':'new-password';say('');};
  loginTab.addEventListener('click',()=>setMode('login'));signupTab.addEventListener('click',()=>setMode('signup'));
+ const buyButton=document.getElementById('hp-lg-buy');
+ const buyPanel=document.getElementById('hp-lg-buy-panel');
+ buyButton.addEventListener('click',()=>{buyPanel.hidden=!buyPanel.hidden;});
+ document.getElementById('hp-lg-qq-copy').addEventListener('click',async()=>{
+  const button=document.getElementById('hp-lg-qq-copy');
+  try{await navigator.clipboard.writeText('2476953183');button.textContent='已复制 QQ 号码';}
+  catch(_){button.textContent='复制失败，请手动复制上方号码';}
+ });
  async function token(){
   const result=await auth.getSession();
   const session=result&&result.data&&result.data.session;
