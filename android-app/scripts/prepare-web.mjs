@@ -9,7 +9,7 @@ await mkdir(webDir, { recursive: true });
 
 const sourceHtml = await readFile(resolve(repoDir, 'hogwarts.html'), 'utf8');
 const html = sourceHtml
-  .replace(/<title>[^<]*<\\/title>/i, '<title>Arcanova</title>')
+  .replace('<title>霍格沃茨模拟器</title>', '<title>Arcanova</title>')
   .replace(
     /<meta name="viewport" content="([^"]*)">/i,
     '<meta name="viewport" content="$1, viewport-fit=cover"><meta name="theme-color" content="#0B211A">'
