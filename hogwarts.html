@@ -1532,6 +1532,43 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 @media(max-width:420px){.hp-ncm-server-row{flex-wrap:wrap}.hp-ncm-server-row input{flex-basis:100%}.hp-ncm-playlist{gap:6px}.hp-ncm-playlist button{font-size:10px;padding:6px}}
 </style>
 
+<style id="hogwarts-six-theme-polish">
+.daylight-swatch{background:linear-gradient(135deg,#f4fbf5 0 48%,#548363 49% 100%)}
+.starlight-swatch{background:linear-gradient(135deg,#111827 0 48%,#d6b878 49% 100%)}
+.theme-choice{min-height:62px;position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease,background .18s ease}
+.theme-choice:active{transform:scale(.985)}
+.theme-choice.selected:after{content:'✓';position:absolute;right:9px;top:7px;width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:var(--hp-accent);color:#fff;font:700 10px sans-serif}
+.theme-choice b{padding-right:18px}
+html[data-hp-theme="daylight"]{color-scheme:light}
+html[data-hp-theme="starlight"]{color-scheme:dark}
+html[data-hp-theme="starlight"] body{background-image:linear-gradient(135deg,rgba(7,12,27,.82),rgba(14,22,43,.70)),url("https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+html[data-hp-theme="daylight"] body{background-image:linear-gradient(135deg,rgba(237,247,239,.30),rgba(225,239,228,.12)),url("https://cdn.tangra.link/images/VerdantLibrary.webp")!important;background-size:cover!important;background-position:center!important;background-attachment:fixed!important}
+html[data-hp-theme="starlight"] .beautify-hero{background:linear-gradient(120deg,rgba(13,22,43,.94),rgba(50,57,82,.72)),url("https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg") center/cover!important}
+html[data-hp-theme="daylight"] .beautify-hero{background:linear-gradient(120deg,rgba(40,79,54,.88),rgba(85,129,94,.56)),url("https://cdn.tangra.link/images/VerdantLibrary.webp") center/cover!important}
+html[data-hp-theme="starlight"] .save-hero{background-image:linear-gradient(90deg,rgba(8,15,31,.92),rgba(20,32,58,.62)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg")!important}
+html[data-hp-theme="daylight"] .save-hero{background-image:linear-gradient(90deg,rgba(34,72,48,.86),rgba(62,105,70,.48)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Hogwarts_castle.jpg")!important}
+html[data-hp-theme="starlight"] .music-studio-head{background:linear-gradient(90deg,rgba(8,15,31,.92),rgba(25,36,62,.58)),url("https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg") center/cover!important}
+html[data-hp-theme="daylight"] .music-studio-head{background:linear-gradient(90deg,rgba(34,72,48,.88),rgba(67,111,76,.5)),url("https://cdn.tangra.link/images/VerdantLibrary.webp") center/cover!important}
+#app .panel-card,#app .dashboard-card,#app .section-card,#app .content-card,#app .info-panel,#app .profile-section,#app .profile-detail,#app .npc-card,#app .npc-profile-card,#app .relation-card,#app .relationship-card,#app .inventory-item,#app .item-card,#app .shop-item,#app .shop-category,#app .forum-composer,#app .forum-reply,#app .forum-comment,#app .news-card,#app .timetable,#app .classroom-card,#app .course-row,#app .map-detail-card,#app .map-location-card,#app .campus-event-card,#app .event-card,#app .notification-card{background:var(--hp-card);color:var(--text-main);border-color:var(--border-dim);box-shadow:0 7px 22px var(--hp-shadow)}
+#app table,#app th,#app td{border-color:var(--border-dim)!important}
+#app th{background:var(--hp-surface)!important;color:var(--text-main)!important}
+#app td{background:var(--hp-card);color:var(--text-main)}
+#app option{background:var(--hp-card);color:var(--text-main)}
+#app input[type=checkbox],#app input[type=radio],#app input[type=range]{accent-color:var(--hp-accent)}
+#app button:disabled{opacity:.48;cursor:not-allowed;filter:saturate(.55)}
+#app ::selection{background:var(--hp-accent-soft);color:var(--text-main)}
+#app ::-webkit-scrollbar{width:8px;height:8px}
+#app ::-webkit-scrollbar-track{background:var(--hp-input);border-radius:8px}
+#app ::-webkit-scrollbar-thumb{background:var(--hp-accent-soft);border:2px solid var(--hp-input);border-radius:8px}
+html[data-hp-theme="starlight"] .msg.user,html[data-hp-theme="starlight"] .message.user,html[data-hp-theme="starlight"] .user-message,html[data-hp-theme="starlight"] .msg-user{background:#35445d!important;color:#f2f0e9!important}
+html[data-hp-theme="starlight"] .msg.assistant,html[data-hp-theme="starlight"] .message.assistant,html[data-hp-theme="starlight"] .assistant-message{background:#202d45!important;color:#edf0f7!important}
+html[data-hp-theme="starlight"] .beautify-block,html[data-hp-theme="starlight"] .save-card,html[data-hp-theme="starlight"] .music-library,html[data-hp-theme="starlight"] .music-add-panel{background:var(--hp-card)!important}
+html[data-hp-theme="starlight"] .settings-tabs button.active,html[data-hp-theme="starlight"] .theme-choice.selected{background:color-mix(in srgb,var(--hp-accent) 16%,var(--hp-card))!important}
+html[data-hp-theme="daylight"] .theme-choice.selected{background:#f4fbf5!important}
+html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight"] textarea::placeholder{color:#9caac0!important}
+@media(max-width:600px){.theme-choice{min-height:58px;padding:9px}.theme-swatch{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.theme-choice{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -1793,6 +1830,8 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
             <button type="button" class="theme-choice" data-theme-choice="parchment" onclick="window.setBeautifyTheme('parchment')"><i class="theme-swatch parchment-swatch"></i><b>羊皮纸</b><small>复古 · 温暖</small></button>
             <button type="button" class="theme-choice" data-theme-choice="midnight" onclick="window.setBeautifyTheme('midnight')"><i class="theme-swatch midnight-swatch"></i><b>午夜图书馆</b><small>深色 · 静谧</small></button>
             <button type="button" class="theme-choice" data-theme-choice="rose" onclick="window.setBeautifyTheme('rose')"><i class="theme-swatch rose-swatch"></i><b>雾粉玫瑰</b><small>柔粉 · 雅致</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="daylight" onclick="window.setBeautifyTheme('daylight')"><i class="theme-swatch daylight-swatch"></i><b>晴日温室</b><small>日光 · 清新</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="starlight" onclick="window.setBeautifyTheme('starlight')"><i class="theme-swatch starlight-swatch"></i><b>星夜天文塔</b><small>夜色 · 香槟金</small></button>
           </div>
         </div>
         <div class="beautify-block"><div class="beautify-heading"><b>阅读体验</b><small>READING</small></div>
@@ -4310,13 +4349,17 @@ const BEAUTIFY_WALLPAPERS = {
   sage:'https://cdn.tangra.link/images/VerdantLibrary.webp',
   parchment:'https://www.ilrestodelcarlino.it/image-service/version/c%3AMzMyNmRmOWItZjA2ZS00%3AOWItZjA2ZS00YTk1NjIz/viaggio-nel-fascino-dei-documenti-dellarchivio-di-stato.jpeg',
   midnight:'https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg',
-  rose:'https://media-photos.depop.com/b1/16385824/1892299792_743e4c96d44848afb1face3df893af65/U6.jpg'
+  rose:'https://media-photos.depop.com/b1/16385824/1892299792_743e4c96d44848afb1face3df893af65/U6.jpg',
+  daylight:'https://cdn.tangra.link/images/VerdantLibrary.webp',
+  starlight:'https://astraname.com/cdn/images/blog/constellations-across-cultures2_size1170x600.jpg'
 };
 const BEAUTIFY_WALLPAPER_OVERLAYS = {
   sage:'linear-gradient(135deg,rgba(18,38,25,.34),rgba(28,43,30,.18))',
   parchment:'linear-gradient(135deg,rgba(54,34,17,.42),rgba(91,61,33,.18))',
   midnight:'linear-gradient(135deg,rgba(8,13,31,.52),rgba(20,25,52,.34))',
-  rose:'linear-gradient(135deg,rgba(61,35,52,.32),rgba(99,55,75,.16))'
+  rose:'linear-gradient(135deg,rgba(61,35,52,.32),rgba(99,55,75,.16))',
+  daylight:'linear-gradient(135deg,rgba(24,48,32,.28),rgba(61,83,48,.12))',
+  starlight:'linear-gradient(135deg,rgba(5,10,28,.76),rgba(14,22,49,.58))'
 };
 window.applyBeautifyWallpaper = (customUrl) => {
   const key=document.documentElement.dataset.hpTheme||beautifySettings.theme||'sage';
@@ -4332,7 +4375,9 @@ const BEAUTIFY_THEMES = {
   sage:{bg:'#eef1e9',mid:'#f8faf4',light:'#e3e9dc',border:'#d5ddce',text:'#344438',dim:'#788779',accent:'#617b60',accent2:'#9eaf91',surface:'#f8faf4',card:'#ffffff',input:'#f1f4ec',shadow:'rgba(49,75,52,.10)'},
   parchment:{bg:'#eee2cd',mid:'#fbf4e7',light:'#e6d5b9',border:'#d8c5a5',text:'#493a2b',dim:'#8d7a62',accent:'#80563d',accent2:'#b58a5a',surface:'#f8efdf',card:'#fffaf0',input:'#f1e6d2',shadow:'rgba(91,62,34,.13)'},
   midnight:{bg:'#171e31',mid:'#202a42',light:'#293650',border:'#3b4964',text:'#e9e8f3',dim:'#a7aec4',accent:'#a99bd8',accent2:'#6f8fc1',surface:'#202a42',card:'#27334e',input:'#1a243a',shadow:'rgba(0,0,0,.32)'},
-  rose:{bg:'#f2e9ed',mid:'#fff8fa',light:'#eadce3',border:'#dfcbd5',text:'#493b46',dim:'#917f8b',accent:'#98677f',accent2:'#c49aaa',surface:'#fff8fa',card:'#fffdfd',input:'#f5edf1',shadow:'rgba(99,58,79,.12)'}
+  rose:{bg:'#f2e9ed',mid:'#fff8fa',light:'#eadce3',border:'#dfcbd5',text:'#493b46',dim:'#917f8b',accent:'#98677f',accent2:'#c49aaa',surface:'#fff8fa',card:'#fffdfd',input:'#f5edf1',shadow:'rgba(99,58,79,.12)'},
+  daylight:{bg:'#eaf2ed',mid:'#f8fcf8',light:'#dce9df',border:'#cbdccf',text:'#30483a',dim:'#718879',accent:'#527d62',accent2:'#a6c4a8',surface:'#f7fbf7',card:'#ffffff',input:'#edf5ef',shadow:'rgba(39,79,53,.12)'},
+  starlight:{bg:'#111827',mid:'#1a2438',light:'#25324a',border:'#394760',text:'#edf0f7',dim:'#aab5c8',accent:'#d6b878',accent2:'#8298bb',surface:'#192338',card:'#202d45',input:'#151f32',shadow:'rgba(0,0,0,.42)'}
 };
 window.applyBeautifyTheme = (key) => {
   const activeKey=BEAUTIFY_THEMES[key]?key:'sage';
