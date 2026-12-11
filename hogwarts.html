@@ -2413,11 +2413,24 @@ if (c.relation_tags && typeof c.relation_tags === 'object') {
     }
   }
 }
-// ★ 处理 NPC 角色档案更新
-if (data.npc_profiles && typeof data.npc_profiles === 'object') {
-  for (const [charName, profile] of Object.entries(data.npc_profiles)) {
-    if (!gameState.characters[charName]) gameState.characters[charName] = { name: charName };
-    Object.assign(gameState.characters[charName], profile);
+// ★ 处理 NPC 角色档案更新：兼容顶层与 state_changes 两种 JSON 结构
+const npcProfiles = (c.npc_profiles && typeof c.npc_profiles === 'object')
+  ? c.npc_profiles
+  : ((data.npc_profiles && typeof data.npc_profiles === 'object') ? data.npc_profiles : null);
+if (npcProfiles) {
+  if (!gameState.characters || typeof gameState.characters !== 'object') gameState.characters = {};
+  for (const [charName, profile] of Object.entries(npcProfiles)) {
+    if (!charName || !profile || typeof profile !== 'object' || Array.isArray(profile)) continue;
+    const current = gameState.characters[charName] || { name: charName };
+    const allowed = ['gender', 'age', 'birthday', 'identity', 'outfit', 'opinion', 'otherRelations'];
+    for (const key of allowed) {
+      if (profile[key] !== undefined && profile[key] !== null && String(profile[key]).trim()) {
+        current[key] = String(profile[key]).trim();
+      }
+    }
+    current.name = charName;
+    current.profileUpdatedAt = gameState.time || new Date().toISOString();
+    gameState.characters[charName] = current;
   }
 }
       LS.set('hp_state', gameState);
@@ -3593,20 +3606,50 @@ if (addressRules) {
 4. 特殊剧情触发：当好感度处于150-260之间，且玩家主动表白或NPC主动表白时，请基于【百分之七十概率答应，百分之三十概率拒绝】这个硬性规则来推动剧情，不要自己随意决定。
 5. 特殊关系标签：剧情发展到一定阶段（如地下恋、异地恋、包办婚姻、假扮情侣、分手、和好、复合等），需在 state_changes 中提供 "relation_tags" 字段，格式如："relation_tags": {"角色名": ["地下恋", "异地恋"]}。前端会展示这些特殊关系。
 6. 【最终警告】：好感度最高为 1000，绝对不可超出。当好感度达到 1000（灵魂伴侣）时，NPC必须表现出极致的灵魂羁绊，不再仅仅是普通朋友的态度。
-7. 【强制命令：角色档案实时更新】必须在 state_changes 中提供 "npc_profiles" 字段，格式如下：
-"npc_profiles": {
-  "角色名": {
-    "gender": "性别",
-    "age": "年岁",
-    "birthday": "生日",
-    "identity": "身份",
-    "outfit": "衣着（必须完全根据当前剧情中的衣服描写动态更新，20字以内）",
-    "opinion": "对{{user}}的看法（不少于100字，必须基于当前好感度等级和最近的互动来表达内心独白，有情感倾向，不要复述玩家行为）",
-    "otherRelations": "与其他人物的关系，如：马尔福/死对头、邓布利多/敬畏"
+7. 【强制命令：人物档案与关系网每轮实时更新】必须在 JSON 的 state_changes.npc_profiles 中提供本轮人物档案，兼容顶层 npc_profiles，但优先放在 state_changes 内：
+"state_changes": {
+  "npc_profiles": {
+    "角色名": {
+      "gender": "性别",
+      "age": "年岁",
+      "birthday": "生日",
+      "identity": "身份",
+      "outfit": "当前剧情中实际穿着，20字以内",
+      "opinion": "对玩家的真实内心独白，至少100字；结合本轮互动、历史经历、当前好感度与关系阶段，写出具体情感、判断、顾虑和变化，不复述玩家行为",
+      "otherRelations": "与其他人物的关系网，逐一写明姓名、关系性质及近期变化"
+    }
   }
 }
-【警告】你必须在每轮对话的 state_changes 中，为当前场景的每一个 NPC（即 actors 列表里除了“你”以外的所有人）提供 npc_profiles 数据！即使该角色是老角色，你也必须结合最新剧情动态更新他的 opinion 和 outfit！如果某个人物档案为空，你必须发挥想象力，根据原著设定和当前剧情为他补全！绝对不允许省略这个字段！
+【必须执行】
+- 每一轮都要为 state_changes.actors 中除“你”和玩家姓名以外的每一位在场 NPC 输出完整 npc_profiles；若本轮没有 actors，则至少更新当前场景已记录的 NPC。
+- 必须先读取下方提供的【当前 NPC 档案与关系记忆】及当前好感度数值，延续旧信息，不得无故重置、遗忘或互相矛盾。
+- 每个 NPC 的 opinion 必须随好感度增减、剧情事件、冲突、秘密、承诺、误会和日常互动而改变；好感度不变时也要体现新剧情带来的细微认知变化，禁止每轮机械重复同一段话。
+- otherRelations 是 NPC 自己的人际关系网，不是只写 NPC 与玩家的关系。请根据本轮剧情更新相关人物之间的信任、亲疏、敌意、合作、亲属、师生等关系；未发生变化的关系要保留。
+- 不要把推测写成已确认事实；未知信息可标注“尚不清楚”，但已知人物不能整栏留空。
+- outfit 必须跟随当前场景和剧情变化；没有换装时可保持上一轮衣着，不得每轮随机换衣。
+- 只更新实际出场或本轮关系受到直接影响的人物，其他 NPC 的档案保留原值。
+- npc_profiles 必须是 JSON 对象，字段值均为字符串；不要把它放在 narration 文本里。
 `; // 👈 必须要有这个反引号，它是闭合字符串的！
+
+  // 将已有 NPC 档案与好感度注入上下文，保证模型能延续记忆而不是每轮重新编造
+  const npcNames = new Set([
+    ...Object.keys(gameState.characters || {}),
+    ...(Array.isArray(gameState.actors) ? gameState.actors : [])
+  ]);
+  npcNames.delete('你');
+  if (gameState.charCard && gameState.charCard.name) npcNames.delete(gameState.charCard.name);
+  const npcMemory = {};
+  npcNames.forEach(name => {
+    npcMemory[name] = {
+      affinity: Number((gameState.relations || {})[name]) || 0,
+      affinityLevel: getRelationLabel(Number((gameState.relations || {})[name]) || 0),
+      specialTags: (gameState.relationsTags || {})[name] || [],
+      profile: (gameState.characters || {})[name] || {}
+    };
+  });
+  finalPrompt += '\n【当前 NPC 档案与关系记忆｜必须作为连续存档读取】\\n' +
+    JSON.stringify(npcMemory) +
+    '\\n每轮更新时必须以上述存档为基准，保留未变化的人际关系，只修改本轮剧情真正改变的内容。\\n';
 
   // ========== 第三部分：预设注入（你原有的代码，保留） ==========
   if (preset && preset.prompts) {
@@ -4656,11 +4699,16 @@ if (!gameState.characters) gameState.characters = {};
 if (!gameState.relationsTags) gameState.relationsTags = {};
 
 window.openNpcDetail = (name) => {
+  if (!gameState.characters || typeof gameState.characters !== 'object') gameState.characters = {};
   if (!gameState.characters[name]) {
+    const initialAffinity = Number((gameState.relations || {})[name]) || 0;
     gameState.characters[name] = {
       name: name, gender: '待补充', age: '待补充', birthday: '待补充',
-      identity: '待补充', outfit: '待补充', opinion: '暂时还没有深入了解，不知全貌。', otherRelations: '暂无信息'
+      identity: '待补充', outfit: '待补充',
+      opinion: '目前对你的了解仍有限。当前好感度为 ' + initialAffinity + '，会在后续共同经历中逐步形成更具体的判断。',
+      otherRelations: '尚未掌握完整的人际关系；后续剧情中出现的关系会持续记录。'
     };
+    LS.set('hp_state', gameState);
   }
 
   const c = gameState.characters[name];
