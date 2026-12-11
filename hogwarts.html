@@ -2774,6 +2774,9 @@ window.menuRegen = async () => {
       if (typeof c.galleons === 'number') st.galleons = Math.max(0, st.galleons + c.galleons);
       if (c.scene) gameState.scene = c.scene;
       if (c.time) gameState.time = c.time;
+      if (c.weather) gameState.weather = c.weather;
+      if (c.year !== undefined && c.year !== null && c.year !== '') gameState.year = c.year;
+      if (c.term) gameState.term = c.term;
       if (c.house) gameState.house = c.house;
       if (Array.isArray(c.inventory_add)) c.inventory_add.forEach(i => { if(!gameState.inventory.includes(i)) gameState.inventory.push(i); });
       if (c.relations) {
@@ -3897,6 +3900,7 @@ function buildSystemPrompt(extra='') {
 - 格式：{"narration": "...", "state_changes": {...}}
 - narration 正文使用第二人称“你”叙述，沉浸式、有画面感。
 - 不要生成或输出可点击的行动选项；由玩家自行输入行动。
+- 每轮必须在 state_changes 中提供本轮版头状态：time（明确日期与时刻）、scene（具体地点）、weather（天气）、year（当前年级/年份）、term（学期或学段）。剧情时间、地点、天气、年级或学期没有变化时，也要回填当前值，不得省略；发生变化时必须同步更新。天气要符合场景与季节，不可每轮随意改变。
 `;
 
 // ========== 特殊添加：年份与称呼规则 ==========
