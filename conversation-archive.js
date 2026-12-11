@@ -19,11 +19,11 @@ function openDB(){
 }
 function done(tx){return new Promise(function(resolve,reject){tx.oncomplete=resolve;tx.onerror=function(){reject(tx.error||new Error('IndexedDB 事务失败'));};tx.onabort=function(){reject(tx.error||new Error('IndexedDB 事务中止'));};});}
 async function readBucket(bucket){
- var db=await openDB(), tx=db.transaction(['chunks','meta'],'readonly'), ms=tx.objectStore('meta'), cs=tx.objectStore('chunks');
+ var db=await openDB(), tx=db.transaction(['chunks','meta'],'readonly'), completed=done(tx), ms=tx.objectStore('meta'), cs=tx.objectStore('chunks');
  var meta=await new Promise(function(resolve,reject){var r=ms.get(bucket);r.onsuccess=function(){resolve(r.result||null);};r.onerror=function(){reject(r.error);};});
- if(!meta){await done(tx);return null;}
+ if(!meta){await completed;return null;}
  var all=await new Promise(function(resolve,reject){var r=cs.getAll();r.onsuccess=function(){resolve(r.result||[]);};r.onerror=function(){reject(r.error);};});
- await done(tx);
+ await completed;
  var rows=all.filter(function(x){return x.bucket===bucket;}).sort(function(a,b){return a.index-b.index;});
  var entries=[];rows.forEach(function(x){if(Array.isArray(x.entries))entries=entries.concat(x.entries);});
  if(entries.length!==meta.count)throw new Error('归档校验失败：记录数量不一致');
@@ -32,14 +32,14 @@ async function readBucket(bucket){
 async function writeBucket(bucket,entries){
  var db=await openDB(), safe=Array.isArray(entries)?entries:[], chunks=[];
  for(var i=0;i<safe.length;i+=CHUNK_SIZE)chunks.push({id:bucket+'::'+(i/CHUNK_SIZE),bucket:bucket,index:i/CHUNK_SIZE,entries:safe.slice(i,i+CHUNK_SIZE)});
- var tx=db.transaction(['chunks','meta'],'readwrite'), cs=tx.objectStore('chunks'), ms=tx.objectStore('meta');
+ var tx=db.transaction(['chunks','meta'],'readwrite'), completed=done(tx), cs=tx.objectStore('chunks'), ms=tx.objectStore('meta');
  var req=cs.getAll();
  req.onsuccess=function(){
   (req.result||[]).forEach(function(x){if(x.bucket===bucket)cs.delete(x.id);});
   chunks.forEach(function(x){cs.put(x);});
   ms.put({id:bucket,count:safe.length,chunkCount:chunks.length,updatedAt:Date.now(),version:1});
  };
- await done(tx);
+ await completed;
  var check=await readBucket(bucket);
  if(!check||check.length!==safe.length)throw new Error('归档写入后校验失败');
  return check.length;
@@ -70,9 +70,9 @@ function save(owner,entries){return enqueue(ownerKey(owner),entries);}
 function saveSnapshot(id,entries){return enqueue('snapshot:'+String(id),entries);}
 async function loadSnapshot(id){return await readBucket('snapshot:'+String(id));}
 async function removeSnapshot(id){
- var bucket='snapshot:'+String(id),db=await openDB(),tx=db.transaction(['chunks','meta'],'readwrite'),cs=tx.objectStore('chunks'),ms=tx.objectStore('meta'),req=cs.getAll();
+ var bucket='snapshot:'+String(id),db=await openDB(),tx=db.transaction(['chunks','meta'],'readwrite'),completed=done(tx),cs=tx.objectStore('chunks'),ms=tx.objectStore('meta'),req=cs.getAll();
  req.onsuccess=function(){(req.result||[]).forEach(function(x){if(x.bucket===bucket)cs.delete(x.id);});ms.delete(bucket);};
- await done(tx);return true;
+ await completed;return true;
 }
 window.ArcanovaArchive={init:init,save:save,saveSnapshot:saveSnapshot,loadSnapshot:loadSnapshot,removeSnapshot:removeSnapshot,chunkSize:CHUNK_SIZE};
 })();
