@@ -1517,6 +1517,21 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 .hp-terminal-settings{position:absolute;inset:68px 0 0;z-index:5;display:flex;justify-content:flex-end;background:#1c2a2055;backdrop-filter:blur(3px)}.hp-terminal-settings-card{width:min(430px,100%);height:100%;overflow:auto;background:#fff;padding:24px;box-shadow:-12px 0 35px #1c2c201c}.hp-terminal-settings-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.hp-terminal-settings-title h3{font:600 22px Georgia,'Songti SC',serif;color:#405744;margin-top:6px}.hp-terminal-settings-title>button{border:0;background:#f1f4ef;border-radius:50%;width:34px;height:34px;font-size:20px}.hp-terminal-api-toggle{display:flex;align-items:center;gap:10px;padding:14px;background:#f3f6f0;border-radius:12px;margin-bottom:18px}.hp-terminal-api-toggle input{accent-color:#59765d;width:17px;height:17px}.hp-terminal-api-toggle b,.hp-terminal-api-toggle small{display:block}.hp-terminal-api-toggle b{font-size:12px;color:#465a48}.hp-terminal-api-toggle small{font-size:10px;color:#8b9688;margin-top:4px}.hp-terminal-custom-api label{display:block;margin:13px 0;font-size:11px;color:#71806f}.hp-terminal-custom-api input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #e1e8df;border-radius:9px;background:#fafbf8;color:#334638}.hp-terminal-api-note{font-size:10px;line-height:1.7;color:#8b9688;margin:12px 0}.hp-terminal-settings-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.hp-terminal-settings-actions button{padding:10px 16px}.hp-terminal-foot{flex-shrink:0;text-align:center;padding:7px;background:#fff;border-top:1px solid #ecefe9;color:#a1a99d;font:8px Georgia,serif;letter-spacing:2px}
 @media(max-width:600px){#modal-personal-terminal .hp-terminal-head{height:58px;min-height:58px;grid-template-columns:1fr 1.5fr 1fr;padding:6px 8px;gap:4px}.hp-terminal-brand small{font-size:7px;letter-spacing:1px}.hp-terminal-brand h3{font-size:15px}.hp-terminal-back{font-size:15px!important;padding:7px 4px!important}.hp-terminal-back span{font-size:10px}.hp-terminal-head-actions{gap:4px}.hp-terminal-head-actions button{width:32px;height:32px}.hp-terminal-directory{padding:22px 14px}.hp-terminal-directory-title h2{font-size:26px}.hp-terminal-contact-row{padding:11px 10px;gap:9px}.hp-terminal-avatar{width:42px;height:42px;flex-basis:42px}.hp-terminal-contact-meta{font-size:9px}.hp-terminal-chat-head{height:58px;min-height:58px;padding:7px 12px}.hp-terminal-messages{padding:12px 10px}.hp-terminal-bubble{max-width:88%;font-size:13px}.hp-terminal-compose{padding:9px 8px 4px;gap:6px}.hp-terminal-attach{width:34px;flex:0 0 34px}.hp-terminal-compose button#hp-terminal-send{min-width:62px;padding:0 10px}.hp-terminal-compose-hint{padding-bottom:8px;font-size:8px}.hp-terminal-settings{inset:58px 0 0}.hp-terminal-settings-card{padding:18px}.hp-terminal-foot{font-size:7px}}
 </style>
+
+<style id="hp-ncm-account-style">
+.hp-ncm-account{margin-top:14px;border:1px solid var(--border-dim);border-radius:14px;background:var(--bg-light);padding:14px}
+.hp-ncm-server-row{display:flex;gap:7px;align-items:center}.hp-ncm-server-row input{min-width:0;flex:1;padding:10px 11px;border:1px solid var(--border-dim);border-radius:9px;background:var(--bg-mid);color:var(--text-main);font-size:12px}
+.hp-ncm-server-row button,.hp-ncm-login-row button,.hp-ncm-playlist button{border:1px solid var(--border-dim);border-radius:9px;padding:9px 11px;background:var(--bg-mid);color:var(--text-main);font-size:11px;white-space:nowrap}
+.hp-ncm-note{font-size:10px;line-height:1.6;color:var(--text-faint);margin:7px 0 10px}
+.hp-ncm-login-row{display:flex;gap:7px;flex-wrap:wrap}.hp-ncm-login-row button.primary{background:var(--accent-orange);color:#fff;border-color:var(--accent-orange)}
+.hp-ncm-status{font-size:11px;line-height:1.6;color:var(--text-dim);padding:9px 10px;margin-top:9px;border-radius:8px;background:rgba(0,0,0,.035)}
+.hp-ncm-qr-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px}.hp-ncm-qr-wrap img{width:190px;height:190px;object-fit:contain;background:#fff;padding:8px;border-radius:10px}.hp-ncm-qr-wrap small{font-size:10px;color:var(--text-dim);text-align:center}
+.hp-ncm-playlists{display:grid;gap:7px;margin-top:10px}.hp-ncm-playlist{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid var(--border-dim);border-radius:10px;background:var(--bg-mid)}
+.hp-ncm-playlist img{width:42px;height:42px;border-radius:7px;object-fit:cover;background:var(--bg-light)}.hp-ncm-playlist .hp-ncm-pl-info{min-width:0;flex:1}.hp-ncm-playlist b{display:block;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hp-ncm-playlist small{font-size:10px;color:var(--text-faint)}
+.hp-ncm-playlist button{padding:7px 8px}.hp-ncm-playlist button:disabled{opacity:.55}
+@media(max-width:420px){.hp-ncm-server-row{flex-wrap:wrap}.hp-ncm-server-row input{flex-basis:100%}.hp-ncm-playlist{gap:6px}.hp-ncm-playlist button{font-size:10px;padding:6px}}
+</style>
+
 </head>
 <body>
 
@@ -1836,6 +1851,25 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
     <div class="music-add-grid"><div class="field"><label>歌曲名称 / 歌手（可选）</label><input id="music-name" placeholder="留空则使用歌曲 ID"></div><div class="field"><label>网易云歌曲链接 / MP3 地址</label><input id="music-url" type="text" inputmode="url" placeholder="https://music.163.com/#/song?id=25906124"></div></div>
     <div class="music-import-hint">支持 music.163.com/#/song?id=歌曲ID、网易云歌曲页链接，以及 .mp3 等音频直链。</div>
     <button class="primary music-add-button" onclick="window.addMusic()">＋ 导入到歌单并播放</button>
+  </section>
+  <section class="music-add-panel hp-ncm-account" id="hp-ncm-account">
+    <div class="music-section-title"><div><b>网易云账号同步</b><small>扫码登录后，直接读取你账号里的个人歌单</small></div><span>ACCOUNT SYNC</span></div>
+    <div class="hp-ncm-server-row">
+      <input id="hp-ncm-api" type="url" inputmode="url" placeholder="部署完成后粘贴 Render 服务地址">
+      <button type="button" onclick="window.hpMusicSaveServer()">保存地址</button>
+    </div>
+    <div class="hp-ncm-note">服务地址由部署后生成；网易云密码和 Cookie 不会保存在游戏网页或 GitHub。</div>
+    <div class="hp-ncm-login-row">
+      <button type="button" class="primary" id="hp-ncm-login-btn" onclick="window.hpMusicStartQr()">✦ 扫码登录网易云</button>
+      <button type="button" id="hp-ncm-refresh-btn" onclick="window.hpMusicLoadPlaylists()" hidden>刷新我的歌单</button>
+      <button type="button" id="hp-ncm-logout-btn" onclick="window.hpMusicLogout()" hidden>退出登录</button>
+    </div>
+    <div class="hp-ncm-status" id="hp-ncm-status" role="status" aria-live="polite">尚未连接音乐同步服务。先填写服务地址。</div>
+    <div class="hp-ncm-qr-wrap" id="hp-ncm-qr-wrap" hidden>
+      <img id="hp-ncm-qr" alt="网易云音乐登录二维码">
+      <small>使用网易云音乐 App 扫描二维码，并在手机上确认登录。</small>
+    </div>
+    <div class="hp-ncm-playlists" id="hp-ncm-playlists"></div>
   </section>
 </div>
 
@@ -5536,5 +5570,121 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
 <script src="./personal-home.js?v=4"></script>
 <script src="./private-terminal-personality.js?v=1"></script>
 <script>if(window.HogwartsPrivatePersonality){const hpProvider=()=>gameState;hpProvider.save=()=>LS.set('hp_state',gameState);window.HogwartsPrivatePersonality.attachStateProvider(hpProvider);}</script>
+
+<script id="hp-ncm-account-client">
+(function(){
+  const $id = id => document.getElementById(id);
+  const savedBase = () => { try{return localStorage.getItem('hp_ncm_api_base')||''}catch(e){return ''} };
+  const saveBase = v => { try{localStorage.setItem('hp_ncm_api_base',v)}catch(e){} };
+  const newSession = () => {
+    try { return crypto.randomUUID().replace(/-/g,''); }
+    catch(e) { return 'hp'+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2); }
+  };
+  let sessionId = '';
+  try { sessionId=localStorage.getItem('hp_ncm_session')||''; if(!sessionId){sessionId=newSession();localStorage.setItem('hp_ncm_session',sessionId);} } catch(e){sessionId=newSession();}
+  let pollTimer=null;
+  const base = () => String(($id('hp-ncm-api')&&$id('hp-ncm-api').value)||savedBase()).trim().replace(/\/+$/,'');
+  const status = (message,error=false) => { const el=$id('hp-ncm-status'); if(el){el.textContent=message;el.style.color=error?'#b45353':'';} };
+  async function request(path,options={}){
+    const root=base();
+    if(!root) throw new Error('请先填写部署后的音乐同步服务地址。');
+    const response=await fetch(root+path,{...options,headers:{'X-HP-Session':sessionId,'Content-Type':'application/json',...(options.headers||{})}});
+    let data={}; try{data=await response.json()}catch(e){}
+    if(!response.ok) throw new Error(data.error||('服务请求失败：'+response.status));
+    return data;
+  }
+  window.hpMusicSaveServer=()=>{
+    const value=base();
+    if(!/^https:\/\//i.test(value)) return status('服务地址必须是 https:// 开头的完整 Render 地址。',true);
+    saveBase(value); status('服务地址已保存。现在可以开始扫码登录。');
+  };
+  window.hpMusicStartQr=async()=>{
+    if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
+    window.hpMusicSaveServer();
+    if(!savedBase()) return;
+    const btn=$id('hp-ncm-login-btn'); if(btn)btn.disabled=true;
+    status('正在向网易云申请登录二维码…');
+    try{
+      const data=await request('/api/login/qr',{method:'POST',body:'{}'});
+      const img=$id('hp-ncm-qr');
+      if(data.qrimg&&img){img.src=data.qrimg.startsWith('data:')?data.qrimg:'data:image/png;base64,'+data.qrimg;$id('hp-ncm-qr-wrap').hidden=false;}
+      else if(data.qrurl){$id('hp-ncm-qr-wrap').hidden=false;img.src='';status('服务没有返回二维码图片，请检查后端版本。',true);}
+      status('请用网易云音乐 App 扫码。扫码后记得在手机上确认。');
+      pollTimer=setInterval(window.hpMusicCheckQr,2500);
+    }catch(e){status(e.message,true);}
+    finally{if(btn)btn.disabled=false;}
+  };
+  window.hpMusicCheckQr=async()=>{
+    try{
+      const data=await request('/api/login/status');
+      if(data.status==='logged_in'||data.code===803){
+        if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
+        $id('hp-ncm-qr-wrap').hidden=true;
+        $id('hp-ncm-refresh-btn').hidden=false;$id('hp-ncm-logout-btn').hidden=false;
+        status('已登录网易云账号'+(data.nickname?'：'+data.nickname:'')+'。正在读取歌单…');
+        await window.hpMusicLoadPlaylists();
+      }else if(data.status==='expired'||data.code===800){
+        if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
+        status('二维码已过期，请重新生成。');
+      }else status(data.message||'等待扫码…');
+    }catch(e){status(e.message,true);}
+  };
+  window.hpMusicLoadPlaylists=async()=>{
+    try{
+      status('正在读取账号歌单…');
+      const data=await request('/api/playlists');
+      const box=$id('hp-ncm-playlists');
+      if(!box)return;
+      box.innerHTML='';
+      if(!data.playlists||!data.playlists.length){box.textContent='这个账号暂时没有可导入的歌单。';return;}
+      status('已读取 '+data.playlists.length+' 个歌单。点击「导入歌曲」即可加入游戏留声室。');
+      data.playlists.forEach(p=>{
+        const row=document.createElement('div');row.className='hp-ncm-playlist';
+        const cover=document.createElement('img');cover.src=p.cover||'';cover.alt='';
+        const info=document.createElement('div');info.className='hp-ncm-pl-info';
+        const name=document.createElement('b');name.textContent=p.name||'未命名歌单';
+        const meta=document.createElement('small');meta.textContent=(p.trackCount||0)+' 首歌曲'+(p.creator?' · '+p.creator:'');
+        info.append(name,meta);
+        const btn=document.createElement('button');btn.type='button';btn.textContent='导入歌曲';
+        btn.onclick=()=>window.hpMusicImportPlaylist(p.id,p.name,btn);
+        row.append(cover,info,btn);box.appendChild(row);
+      });
+    }catch(e){status(e.message,true);}
+  };
+  window.hpMusicImportPlaylist=async(id,name,button)=>{
+    if(button)button.disabled=true;
+    status('正在读取歌单「'+name+'」…');
+    try{
+      const data=await request('/api/playlist/'+encodeURIComponent(id)+'/tracks');
+      if(!Array.isArray(data.tracks)||!data.tracks.length) throw new Error('歌单没有返回可导入歌曲。');
+      let added=0;
+      const known=new Set(playlist.map(t=>String(t.neteaseId||'')));
+      data.tracks.forEach(t=>{
+        if(!t.id||known.has(String(t.id)))return;
+        playlist.push({name:t.name+(t.artist?' · '+t.artist:''),url:t.url,neteaseId:String(t.id),source:'netease',album:t.album||'',cover:t.cover||''});
+        known.add(String(t.id));added++;
+      });
+      LS.set('hp_playlist',playlist);
+      window.renderMusicPlaylist();
+      status('「'+name+'」读取完成：共 '+data.tracks.length+' 首，新增 '+added+' 首；重复歌曲已自动跳过。');
+    }catch(e){status(e.message,true);}
+    finally{if(button)button.disabled=false;}
+  };
+  window.hpMusicLogout=async()=>{
+    try{await request('/api/logout',{method:'POST',body:'{}'});}catch(e){}
+    if(pollTimer){clearInterval(pollTimer);pollTimer=null;}
+    sessionId=newSession();
+    try{localStorage.setItem('hp_ncm_session',sessionId)}catch(e){}
+    $id('hp-ncm-playlists').innerHTML='';$id('hp-ncm-qr-wrap').hidden=true;
+    $id('hp-ncm-refresh-btn').hidden=true;$id('hp-ncm-logout-btn').hidden=true;
+    status('已退出网易云账号。游戏里已导入的歌曲不会被删除。');
+  };
+  document.addEventListener('DOMContentLoaded',()=>{
+    const input=$id('hp-ncm-api');if(input)input.value=savedBase();
+    if(savedBase())status('音乐同步服务地址已保存，可以扫码登录。');
+  });
+})();
+</script>
+
 </body>
 </html>
