@@ -833,6 +833,36 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
  .pet-room-note{margin-top:11px;padding:10px 11px}
 }
 @media(min-width:601px) and (max-width:820px){.pet-hero{grid-template-columns:1fr 145px}.pet-portrait-ring{width:128px;height:128px}}
+
+.mobile-profile-trigger.daily-trigger{border:0;background:transparent;color:#657b68;font-family:'Noto Serif SC',serif}
+.daily-modal-box{width:min(760px,94vw);max-height:88vh;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#f7f5ed}
+.daily-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:#fffdf7;border-bottom:1px solid #e7e4d9}
+.daily-overline{font:600 9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#91a08d}
+.daily-modal-head h3{margin:4px 0 0;color:#405443;font:600 23px 'Noto Serif SC',serif}
+.daily-modal-body{padding:18px 20px 22px;overflow:auto;min-height:0}
+.daily-welcome{padding:20px;border-radius:14px;background:linear-gradient(120deg,#354e3e,#627963);color:#fff;position:relative;overflow:hidden}
+.daily-welcome:after{content:'✦';position:absolute;right:20px;top:4px;font-size:62px;color:rgba(239,224,181,.25)}
+.daily-welcome small{font:600 9px 'DM Sans',sans-serif;letter-spacing:.17em;color:#d9d2b7}
+.daily-welcome h4{font:600 22px 'Noto Serif SC',serif;margin:8px 0}
+.daily-welcome p{font-size:12px;line-height:1.7;color:#e5e8dc;max-width:85%}
+.daily-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.daily-meta span{padding:6px 9px;border:1px solid rgba(255,255,255,.22);border-radius:20px;font-size:10px;color:#f1eee2}
+.daily-section-title{display:flex;align-items:end;justify-content:space-between;margin:19px 1px 9px}
+.daily-section-title b{font:600 16px 'Noto Serif SC',serif;color:#465b49}
+.daily-section-title small{font-size:9px;color:#9a9e91;letter-spacing:.12em}
+.daily-course-list{display:grid;gap:7px}
+.daily-course-row{display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:10px;padding:11px 13px;border:1px solid #e8e5da;border-radius:10px;background:#fffdf8}
+.daily-course-row>span{font-size:10px;color:#92998c}
+.daily-course-row strong{font:600 12px 'Noto Serif SC',serif;color:#526653}
+.daily-course-row small{font:10px 'DM Sans',sans-serif;color:#8b9a82}
+.daily-empty{padding:16px;border-radius:10px;background:#fffdf8;color:#92998c;font-size:11px;text-align:center;border:1px dashed #dedfd2}
+.daily-quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.daily-quick-grid button{padding:13px 9px;border-radius:10px;border:1px solid #e6e3d8;background:#fffdf8;color:#586b57;text-align:left;box-shadow:none}
+.daily-quick-grid button span{display:block;font-size:18px;margin-bottom:7px}
+.daily-quick-grid button b{display:block;font:600 12px 'Noto Serif SC',serif}
+.daily-quick-grid button small{display:block;margin-top:3px;font-size:9px;color:#999e91}
+.daily-recent{padding:12px 14px;border-left:2px solid #b7c2ad;background:#eeefe6;border-radius:0 9px 9px 0;color:#707d6e;font-size:11px;line-height:1.7}
+@media(max-width:600px){.daily-modal-box{width:100%;height:100%;height:100dvh;max-height:100%;border-radius:0}.daily-modal-head{padding:calc(12px + env(safe-area-inset-top)) 15px 12px}.daily-modal-body{padding:13px 12px calc(18px + env(safe-area-inset-bottom))}.daily-welcome{padding:17px 15px}.daily-welcome h4{font-size:20px}.daily-quick-grid{grid-template-columns:1fr}.daily-quick-grid button{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:8px;padding:10px}.daily-quick-grid button span{grid-row:1/3;margin:0}.daily-quick-grid button small{grid-column:2}.daily-course-row{grid-template-columns:56px 1fr auto;padding:10px}}
 </style>
 
 </head>
@@ -863,7 +893,7 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
     </aside>
     <button id="sidebar-scrim" onclick="window.toggleSidebar()" aria-label="关闭导航"></button>
     <section id="main-content">
-      <div class="workspace-topline"><button class="mobile-profile-trigger" onclick="window.toggleSidebar()">☰ <span>角色档案</span></button><div class="workspace-kicker">THE GREAT HALL · ROLEPLAY</div><button class="workspace-settings" onclick="window.openModal('modal-settings')">⚙</button></div>
+      <div class="workspace-topline"><button class="mobile-profile-trigger daily-trigger" onclick="window.openModal('modal-daily')">▦ <span>今日简报</span></button><div class="workspace-kicker">THE GREAT HALL · ROLEPLAY</div><button class="workspace-settings" onclick="window.openModal('modal-settings')">⚙</button></div>
       <section id="welcome-guide" class="welcome-guide">
         <div class="welcome-copy"><span class="eyebrow">WELCOME TO HOGWARTS</span><h1>故事，从你的下一步开始。</h1><p>在这里书写行动、结识同伴、探索城堡。你不需要记住所有入口，常用功能都为你整理好了。</p></div>
         <div class="welcome-actions">
@@ -882,6 +912,12 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
       </div>
     </section>
   </main>
+  <div class="modal" id="modal-daily">
+    <div class="modal-box daily-modal-box">
+      <div class="modal-head daily-modal-head"><div><span class="daily-overline">YOUR DAY AT HOGWARTS</span><h3>今日简报</h3></div><button onclick="window.closeModal('modal-daily')">关闭</button></div>
+      <div class="modal-body daily-modal-body" id="daily-body"></div>
+    </div>
+  </div>
   <nav class="mobile-tabbar" aria-label="主导航">
     <button class="active" onclick="window.scrollToStory()"><span>✧</span><small>故事</small></button>
     <button onclick="window.toggleSidebar()"><span>♙</span><small>角色</small></button>
@@ -1331,6 +1367,40 @@ window.cleanPet = () => {
   window.renderPet(); window.renderStatus();
 };
 // ==================== 界面渲染 ====================
+window.renderDailyBoard = () => {
+  const box = $('daily-body');
+  if (!box) return;
+  const c = gameState.charCard || {};
+  const name = c.name || gameState.name || '年轻巫师';
+  const time = gameState.time || '时间尚未记录';
+  const scene = gameState.scene || '尚未记录地点';
+  const house = c.house || gameState.house || '尚未分院';
+  const actors = Array.isArray(gameState.actors) ? gameState.actors : (gameState.actors ? [gameState.actors] : []);
+  const companions = actors.filter(x => x && x !== '你').slice(0,4);
+  const memories = Array.isArray(gameState.memories) ? gameState.memories : [];
+  const recent = memories.length ? memories[memories.length-1] : null;
+  let gradeText = c.identityType === 'adult' ? (c.occupation || '成年巫师') : '在校学生';
+  let rows = '';
+  if (c.identityType !== 'adult' && typeof ccGradeCourses === 'function') {
+    try {
+      const birth = ccGetBirthYear();
+      const enroll = c.enrollYear ? parseInt(c.enrollYear,10) : (birth ? birth+11 : null);
+      const grade = enroll ? Math.max(1,Math.min(7,ccGetCurrentYear()-enroll+1)) : 1;
+      gradeText = grade + ' 年级';
+      rows = ccGradeCourses(grade).slice(0,6).map((subject,index) => {
+        const value = Math.max(0,Math.min(100,Number((gameState.courseProgress||{})[subject]||0)));
+        return '<div class="daily-course-row"><span>课程 '+(index+1)+'</span><strong>'+esc(subject)+'</strong><small>'+value+'% 已掌握</small></div>';
+      }).join('');
+    } catch(e) { rows = ''; }
+  }
+  if (!rows) rows = '<div class="daily-empty">今天暂时没有已记录的课程安排。你可以在故事中决定接下来要去哪里。</div>';
+  const recentHtml = recent ? '<div class="daily-recent">最近探索：'+esc(recent.location||'未知地点')+' · '+esc(recent.time||'时间未记录')+'</div>' : '<div class="daily-recent">你的霍格沃茨日记刚刚翻开新的一页。每一次探索与相遇，都会成为故事的一部分。</div>';
+  box.innerHTML = '<section class="daily-welcome"><small>THE DAILY CHRONICLE</small><h4>'+esc(name)+'，今天也有新的故事。</h4><p>不必急着赶路。先看看你身在何处、与谁同行，再决定今天的下一步。</p><div class="daily-meta"><span>⌁ '+esc(time)+'</span><span>⌖ '+esc(scene)+'</span><span>♜ '+esc(house)+'</span><span>✧ '+esc(gradeText)+'</span></div></section>'+
+  '<div class="daily-section-title"><b>今日课程与学习</b><small>ACADEMIC LIFE</small></div><div class="daily-course-list">'+rows+'</div>'+
+  '<div class="daily-section-title"><b>校园快捷入口</b><small>QUICK ACCESS</small></div><div class="daily-quick-grid"><button onclick="window.closeModal(\'modal-daily\');window.openModal(\'modal-map\')"><span>⌖</span><b>城堡地图</b><small>决定今天去哪里</small></button><button onclick="window.closeModal(\'modal-daily\');window.openModal(\'modal-forum\')"><span>✉</span><b>学院论坛</b><small>看看校园新消息</small></button><button onclick="window.closeModal(\'modal-daily\');window.openModal(\'modal-shop\')"><span>♧</span><b>巫师商店</b><small>补充旅途用品</small></button></div>'+
+  '<div class="daily-section-title"><b>旅途手记</b><small>RECENT NOTES</small></div>'+recentHtml+
+  (companions.length ? '<div class="daily-section-title"><b>此刻同行</b><small>IN THE SCENE</small></div><div class="daily-recent">'+esc(companions.join('、'))+'</div>' : '');
+};
 window.toggleSidebar = () => { $('sidebar').classList.toggle('hidden'); };
 window.openModal = (id) => { 
   const modalEl = $(id);
@@ -1366,6 +1436,7 @@ window.openModal = (id) => {
       // ★ 这里不要再写 renderMusicPlaylist() 和 renderSaveList()，等用户点进去再渲染！
     }
     if(id === 'modal-pet') { renderPet(); }
+    if(id === 'modal-daily') { window.renderDailyBoard(); }
     if(id === 'modal-forum') { renderForum(); }
   } catch (error) {
     console.error("弹窗渲染出错:", error);
