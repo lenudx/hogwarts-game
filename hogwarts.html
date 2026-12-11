@@ -304,6 +304,13 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .cc-sidebar-nick-item .who { color: var(--text-dim); flex-shrink: 0; min-width: 56px; }
 .cc-sidebar-nick-item .nick { color: var(--text-main); }
 /* ===== 人物卡 ===== */
+#modal-create .modal-box{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden}
+#modal-create .modal-head{flex:0 0 auto;position:sticky;top:0;z-index:2}
+#modal-create .modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px}
+#modal-create .field input,#modal-create .field select,#modal-create .field textarea{box-sizing:border-box;max-width:100%;min-width:0}
+#modal-create .field{min-width:0}
+@media(max-width:600px){#modal-create{padding:10px!important;align-items:center}#modal-create .modal-box{width:100%;max-height:calc(100dvh - 20px);border-radius:18px}#modal-create .modal-body{padding:14px}}
+
 .cc-photo-wrap { text-align: center; margin-bottom: 12px; }
 .cc-photo { width: 96px; height: 96px; border-radius: 50%; border: 2px solid var(--border-dim); object-fit: cover; background: var(--bg-light); cursor: pointer; }
 .cc-photo-empty { width: 96px; height: 96px; border-radius: 50%; border: 2px dashed var(--border-dim); display: inline-flex; align-items: center; justify-content: center; font-size: 28px; color: var(--text-faint); cursor: pointer; background: var(--bg-light); }
@@ -1157,7 +1164,7 @@ html.hp-reduce-motion .music-art{animation:none!important}
 </div>
 <div class="modal" id="modal-create">
   <div class="modal-box" style="max-width:560px;">
-    <div class="modal-head"><h3 id="cc-create-title">📝 建立档案</h3></div>
+    <div class="modal-head"><h3 id="cc-create-title">📝 建立档案</h3><button type="button" onclick="window.closeModal('modal-create')" aria-label="关闭人物设定">关闭 ×</button></div>
     <div class="modal-body" id="cc-create-body"></div>
   </div>
 </div>
@@ -3994,18 +4001,31 @@ let ccCreateStep = 'timeline';
 let ccCreateData = {};
 
 window.openCreateModal = () => {
-  ccCreateData = {};
-  if (gameState.charCard && gameState.charCard.created) {
-    // 如果已经建过卡，直接进入表单，跳过选时代
-    ccCreateData.timeline = gameState.charCard.timeline || 'child';
-    ccCreateData.identityType = gameState.charCard.identityType || 'student';
-    ccCreateStep = 'form';
-  } else {
-    ccCreateStep = 'timeline';
+  try {
+    const card = (gameState && gameState.charCard && typeof gameState.charCard === 'object') ? gameState.charCard : (gameState.charCard = JSON.parse(JSON.stringify(DEFAULT_CHARCARD)));
+    const fallbackTimeline = TIMELINES.find(t => t.id === 'child') || TIMELINES[0];
+    ccCreateData = {};
+    if (card.created) {
+      ccCreateData.timeline = TIMELINES.some(t => t.id === card.timeline) ? card.timeline : fallbackTimeline.id;
+      ccCreateData.identityType = card.identityType === 'adult' ? 'adult' : 'student';
+      ccCreateStep = 'form';
+    } else {
+      ccCreateData.timeline = fallbackTimeline.id;
+      ccCreateData.identityType = 'student';
+      ccCreateStep = 'timeline';
+    }
+    const modal = $('modal-create');
+    const title = $('cc-create-title');
+    if (!modal || !$('cc-create-body')) throw new Error('人物设定窗口结构缺失');
+    if (title) title.textContent = card.created ? '✎ 编辑人物设定' : '✦ 创建巫师档案';
+    modal.classList.add('show');
+    renderCreateStep();
+    const body = $('cc-create-body');
+    if (body) body.scrollTop = 0;
+  } catch (err) {
+    console.error('人物设定打开失败：', err);
+    alert('人物设定暂时无法打开：' + (err && err.message ? err.message : '未知错误'));
   }
-  $('cc-create-title').textContent = '📝 建立/修改档案';
-  renderCreateStep();
-  window.openModal('modal-create');
 };
 
 function renderCreateStep(){
@@ -4029,7 +4049,7 @@ function renderCreateStep(){
   }
 
   if (ccCreateStep === 'identity') {
-    const tl = TIMELINES.find(t => t.id === ccCreateData.timeline);
+    const tl = TIMELINES.find(t => t.id === ccCreateData.timeline) || TIMELINES.find(t => t.id === 'child') || TIMELINES[0];
     box.innerHTML = `
       <div style="font-size:12px;color:var(--accent-cyan);margin-bottom:6px;">时代：${tl.name} · ${tl.range}</div>
       <div style="font-size:12px;color:var(--text-dim);margin-bottom:14px;line-height:1.6;">你是以什么身份进入这个世界？</div>
