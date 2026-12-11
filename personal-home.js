@@ -817,10 +817,48 @@
 ];
   const LEGACY_FURNITURE = [{"id":"sofa","name":"旧版天鹅绒双人沙发","category":"旧版家具","icon":"🛋️","desc":"旧存档家具，继续保留。","price":0},{"id":"fireplace","name":"旧版壁炉与壁炉架","category":"旧版家具","icon":"🔥","desc":"旧存档家具，继续保留。","price":0},{"id":"bookshelf","name":"旧版深胡桃木书架","category":"旧版家具","icon":"📚","desc":"旧存档家具，继续保留。","price":0},{"id":"dining","name":"旧版四人餐桌","category":"旧版家具","icon":"🍽️","desc":"旧存档家具，继续保留。","price":0},{"id":"bed","name":"旧版雕花双人床","category":"旧版家具","icon":"🛏️","desc":"旧存档家具，继续保留。","price":0},{"id":"desk","name":"旧版黄铜台灯书桌","category":"旧版家具","icon":"🪑","desc":"旧存档家具，继续保留。","price":0},{"id":"plant","name":"旧版魔法盆栽组合","category":"旧版家具","icon":"🪴","desc":"旧存档家具，继续保留。","price":0},{"id":"petbed","name":"旧版宠物软垫与玩具","category":"旧版家具","icon":"🐾","desc":"旧存档家具，继续保留。","price":0},{"id":"kitchen","name":"旧版铜制魔法炊具","category":"旧版家具","icon":"🥘","desc":"旧存档家具，继续保留。","price":0},{"id":"bath","name":"旧版黄铜泡澡浴缸","category":"旧版家具","icon":"🛁","desc":"旧存档家具，继续保留。","price":0}];
   const RECIPES = [
-    {id:'stew',name:'香草炖菜',icon:'🥘',price:2,desc:'慢火炖煮的蔬菜与香料。'},
-    {id:'pie',name:'肉馅派与烤土豆',icon:'🥧',price:3,desc:'适合一家人围桌分享的晚餐。'},
-    {id:'tea',name:'蜂蜜花茶与司康饼',icon:'🫖',price:1,desc:'下午茶时间的小小甜点。'},
-    {id:'breakfast',name:'煎蛋与烤面包',icon:'🍳',price:1,desc:'简单温暖的早餐。'}
+    {"id":"fish-chips","name":"炸鱼薯条 Fish and Chips","icon":"🐟","price":5,"desc":"裹糊鳕鱼配粗薯条，撒盐和麦芽醋，纸包着吃最像街头货。","menu":"酒馆"},
+    {"id":"shepherd-pie","name":"牧羊人派 Shepherd’s Pie","icon":"🥧","price":6,"desc":"羊肉末炖蔬菜铺土豆泥烤到焦黄，农家剩菜改造的经典。","menu":"家庭餐桌"},
+    {"id":"cottage-pie","name":"农舍派 Cottage Pie","icon":"🥧","price":5,"desc":"和牧羊人派类似，但用牛肉末，便宜管饱。","menu":"家庭餐桌"},
+    {"id":"bangers-mash","name":"香肠土豆泥 Bangers and Mash","icon":"🌭","price":5,"desc":"烤香肠配奶油土豆泥和洋葱肉汁，酒馆常驻。","menu":"酒馆"},
+    {"id":"sunday-roast","name":"周日烤肉 Sunday Roast","icon":"🍖","price":12,"desc":"烤牛肉或羊肉配约克郡布丁、烤土豆和肉汁，周末全家菜。","menu":"家庭餐桌"},
+    {"id":"yorkshire-pudding","name":"约克郡布丁 Yorkshire Pudding","icon":"🥮","price":3,"desc":"面糊烤成空心小杯，吸肉汁吃，外脆内软。","menu":"家庭餐桌"},
+    {"id":"full-english","name":"全套英式早餐 Full English Breakfast","icon":"🍳","price":8,"desc":"培根、香肠、煎蛋、烤番茄、蘑菇、豆子和吐司，一盘顶到下午。","menu":"家庭餐桌"},
+    {"id":"black-pudding","name":"黑布丁 Black Pudding","icon":"🍽️","price":3,"desc":"猪血肠切片煎脆，早餐拼盘里最硬核的一件。","menu":"酒馆"},
+    {"id":"cornish-pasty","name":"康沃尔馅饼 Cornish Pasty","icon":"🥟","price":4,"desc":"牛肉、土豆、芜菁包进厚面皮烤，一头带褶，矿工便携午餐。","menu":"酒馆"},
+    {"id":"scotch-egg","name":"苏格兰蛋 Scotch Egg","icon":"🥚","price":4,"desc":"水煮蛋裹香肠肉再炸，切开断面好看，野餐常客。","menu":"茶馆"},
+    {"id":"welsh-rarebit","name":"威尔士兔子 Welsh Rarebit","icon":"🧀","price":4,"desc":"奶酪啤酒芥末酱浇在吐司上烤到冒泡，不是兔子。","menu":"茶馆"},
+    {"id":"lancashire-hotpot","name":"兰开夏火锅 Lancashire Hotpot","icon":"🍲","price":7,"desc":"羊肉和土豆片层层叠烤，盖着厚土豆盖，冬天菜。","menu":"家庭餐桌"},
+    {"id":"steak-kidney-pie","name":"牛肉腰子派 Steak and Kidney Pie","icon":"🥧","price":8,"desc":"牛肉和腰子浓汁炖好，盖酥皮烤，老式酒馆主菜。","menu":"酒馆"},
+    {"id":"fish-pie","name":"海鲜派 Fish Pie","icon":"🐠","price":8,"desc":"鱼块、虾和奶油汁铺土豆泥烤，海边家庭菜。","menu":"家庭餐桌"},
+    {"id":"stilton-soup","name":"斯蒂尔顿奶酪汤 Stilton Soup","icon":"🥣","price":4,"desc":"蓝纹奶酪加洋葱土豆煮浓，味道冲，配面包。","menu":"宴会厅"},
+    {"id":"mushy-peas","name":"豌豆泥 Mushy Peas","icon":"🫛","price":2,"desc":"干豌豆煮软捣泥，配炸鱼或派，颜色不太好看但很英国。","menu":"酒馆"},
+    {"id":"piccalilli","name":"皮卡利利泡菜 Piccalilli","icon":"🥒","price":2,"desc":"花菜、黄瓜、洋葱泡在芥末姜黄醋汁里，黄色酸辣配冷肉。","menu":"茶馆"},
+    {"id":"bread-butter-pudding","name":"面包黄油布丁 Bread and Butter Pudding","icon":"🍮","price":4,"desc":"剩面包抹黄油夹葡萄干，蛋奶液烤，淋卡仕达。","menu":"茶馆"},
+    {"id":"sticky-toffee","name":"太妃糖布丁 Sticky Toffee Pudding","icon":"🍮","price":5,"desc":"枣泥蛋糕淋热太妃酱，配凝脂奶油，甜到发昏。","menu":"茶馆"},
+    {"id":"eton-mess","name":"伊顿麦斯 Eton Mess","icon":"🍓","price":4,"desc":"草莓、蛋白酥和奶油胡乱拌一起，越碎越对。","menu":"茶馆"},
+    {"id":"boeuf-bourguignon","name":"红酒炖牛肉 Bœuf Bourguignon","icon":"🍷","price":14,"desc":"牛肉红酒慢炖加蘑菇培根，勃艮第农家菜。","menu":"宴会厅"},
+    {"id":"escargots","name":"勃艮第蜗牛 Escargots de Bourgogne","icon":"🐌","price":10,"desc":"蜗牛塞蒜香黄油烤，用专用夹子吃。","menu":"宴会厅"},
+    {"id":"onion-soup","name":"法式洋葱汤 Soupe à l’oignon","icon":"🧅","price":5,"desc":"洋葱慢炒焦糖色加牛肉汤，盖面包和奶酪烤。","menu":"宴会厅"},
+    {"id":"quiche-lorraine","name":"洛林咸派 Quiche Lorraine","icon":"🥧","price":7,"desc":"酥皮底填蛋奶液、培根和奶酪，切片当午餐。","menu":"茶馆"},
+    {"id":"ratatouille","name":"普罗旺斯炖菜 Ratatouille","icon":"🍆","price":7,"desc":"茄子、西葫芦、番茄和香草炖一锅，夏天菜。","menu":"家庭餐桌"},
+    {"id":"confit-duck","name":"油封鸭腿 Confit de Canard","icon":"🍗","price":13,"desc":"鸭腿用盐和鸭油慢封，皮煎脆，配土豆。","menu":"宴会厅"},
+    {"id":"omelette","name":"法式煎蛋卷 Omelette","icon":"🍳","price":3,"desc":"蛋液半凝固时卷起，内里软嫩，考验火候。","menu":"家庭餐桌"},
+    {"id":"creamy-chicken","name":"白汁炖鸡 Poulet à la Crème","icon":"🍗","price":9,"desc":"鸡肉加奶油白汁和蘑菇炖，配米饭或面包。","menu":"家庭餐桌"},
+    {"id":"bouillabaisse","name":"马赛鱼汤 Bouillabaisse","icon":"🍲","price":12,"desc":"多种鱼和藏红花番茄汤，汤和鱼分开上，配蒜香面包。","menu":"宴会厅"},
+    {"id":"cassoulet","name":"卡苏莱 Cassoulet","icon":"🍲","price":11,"desc":"白豆、鸭腿、香肠和猪肉慢炖，陶罐端上桌。","menu":"宴会厅"},
+    {"id":"steak-tartare","name":"鞑靼牛排 Steak Tartare","icon":"🥩","price":12,"desc":"生牛肉末拌酸豆、洋葱和蛋黄，敢吃才点。","menu":"宴会厅"},
+    {"id":"crepes","name":"可丽饼 Crêpes","icon":"🥞","price":4,"desc":"薄饼卷糖、柠檬或果酱，街头甜点。","menu":"茶馆"},
+    {"id":"souffle","name":"舒芙蕾 Soufflé","icon":"🍮","price":7,"desc":"蛋奶糊烤到高高鼓起，出炉就塌，趁热吃。","menu":"宴会厅"},
+    {"id":"creme-brulee","name":"焦糖布丁 Crème Brûlée","icon":"🍮","price":6,"desc":"冷蛋奶羹上脆焦糖壳，敲开吃。","menu":"宴会厅"},
+    {"id":"eclair","name":"闪电泡芙 Éclair","icon":"🍫","price":5,"desc":"长条泡芙填奶油，表面淋巧克力或咖啡糖霜。","menu":"茶馆"},
+    {"id":"nicoise","name":"尼斯沙拉 Salade Niçoise","icon":"🥗","price":8,"desc":"金枪鱼、番茄、橄榄、鸡蛋和豆角，南法夏天拼盘。","menu":"宴会厅"},
+    {"id":"lasagne","name":"意大利千层面 Lasagne","icon":"🍝","price":9,"desc":"肉酱、白汁和面皮层层叠烤，切块拉丝。","menu":"家庭餐桌"},
+    {"id":"paella","name":"西班牙海鲜饭 Paella","icon":"🥘","price":13,"desc":"藏红花米饭铺虾、贻贝和鸡肉，大平锅端上桌。","menu":"宴会厅"},
+    {"id":"pork-knuckle","name":"德式酸菜猪肘 Schweinshaxe mit Sauerkraut","icon":"🍖","price":12,"desc":"烤猪肘配酸菜和芥末，外皮脆。","menu":"酒馆"},
+    {"id":"swedish-meatballs","name":"瑞典肉丸 Köttbullar","icon":"🍡","price":8,"desc":"肉丸配奶油肉汁、土豆泥和越橘酱，自助餐常客。","menu":"家庭餐桌"},
+    {"id":"hamburger","name":"美式汉堡 Hamburger","icon":"🍔","price":6,"desc":"牛肉饼夹面包，配芝士、生菜和薯条，麻瓜快餐代表。","menu":"酒馆"},
+    {"id":"greek-salad","name":"希腊沙拉 Horiatiki","icon":"🥗","price":7,"desc":"番茄、黄瓜、洋葱、橄榄和菲达奶酪，淋橄榄油，不放假生菜。","menu":"宴会厅"}
   ];
   let activeTab = 'rooms';
   const homeStyle=document.createElement('style');
@@ -904,30 +942,38 @@
     if(activeTab==='kitchen')body=renderKitchen(h);
     if(activeTab==='market')body=renderMarket(box);
     const ownedHomes=h.houses.map(x=>{const q=LOCATIONS.find(z=>z.id===x.locationId);return q?'<button class="ph-quiet" style="'+(x.id===h.activeHouseId?'border-color:var(--accent-orange);font-weight:700;':'')+'" onclick="window.switchPersonalHome(\''+x.id+'\')">'+esc(q.name)+(x.id===h.activeHouseId?' · 当前':'')+'</button>':'';}).join('');
-    box.innerHTML='<section class="ph-house-hero"><div class="ph-house-image" style="background-image:linear-gradient(90deg,rgba(26,34,27,.86),rgba(26,34,27,.18)),url(\''+p.image+'\')"><span class="ph-eyebrow">YOUR PRIVATE RESIDENCE</span><h2>'+esc(p.name)+'</h2><p>⌖ '+esc(h.address||p.address)+'</p><small>'+esc(p.environment)+'</small></div><div class="ph-house-meta"><span>⌂ '+esc(p.size)+'</span><span>▦ '+esc(p.rooms)+'</span><span>🪙 '+goldText()+'</span></div></section><div class="ph-owned-homes"><b>名下房产</b>'+ownedHomes+'</div><nav class="ph-tabs">'+tabHtml+'</nav><div class="ph-tab-content">'+body+'</div>';
+    box.innerHTML='<section class="ph-house-hero"><div class="ph-house-image" style="background-image:linear-gradient(90deg,rgba(26,34,27,.86),rgba(26,34,27,.18)),url(\''+p.image+'\')"><span class="ph-eyebrow">YOUR PRIVATE RESIDENCE</span><h2>'+esc(p.name)+'</h2><p>⌖ '+esc(h.address||p.address)+'</p><small>'+esc(p.environment)+'</small></div><div class="ph-house-meta"><span>⌂ '+esc(p.size)+'</span><span>▦ '+esc(p.rooms)+'</span><span>🪙 '+goldText()+'</span></div></section><div class="ph-owned-homes"><b>名下房产</b>'+ownedHomes+'</div><div class="ph-house-sale-list">'+h.houses.map(x=>{const q=LOCATIONS.find(z=>z.id===x.locationId);return q?'<button class="ph-quiet" onclick="window.sellPersonalHome(&quot;'+x.id+'&quot;)">出售 '+esc(q.name)+'</button>':'';}).join('')+'</div><nav class="ph-tabs">'+tabHtml+'</nav><div class="ph-tab-content">'+body+'</div>';
   }
   window.personalHomeTab=function(tab){activeTab=tab;window.renderPersonalHome();};
   window.switchPersonalHome=function(id){const h=ensure(),home=h.houses.find(x=>x.id===id);if(!home)return;h.activeHouseId=home.id;h.locationId=home.locationId;h.address=home.address||((LOCATIONS.find(p=>p.id===home.locationId)||{}).address||'');save();activeTab='rooms';window.renderPersonalHome();};
+  window.sellPersonalHome=function(id){
+    const h=ensure(),home=h.houses.find(x=>x.id===id);if(!home)return;const p=LOCATIONS.find(x=>x.id===home.locationId);if(!p)return;
+    const refund=Math.floor((Number(p.price)||0)*0.7);h.houses=h.houses.filter(x=>x.id!==id);
+    if(!h.houses.length){h.activeHouseId='';h.owned=false;h.locationId='';h.address='';h.furniture=[];}
+    else if(h.activeHouseId===id){h.activeHouseId=h.houses[0].id;h.locationId=h.houses[0].locationId;h.address=h.houses[0].address||((LOCATIONS.find(x=>x.id===h.locationId)||{}).address||'');}
+    gameState.stats.galleons=(Number(gameState.stats.galleons)||0)+refund;save();if(typeof window.renderStatus==='function')window.renderStatus();if(typeof window.renderPersonalHomeNav==='function')window.renderPersonalHomeNav();window.renderPersonalHome();
+  };
   function renderRooms(h,p){
-    const home=h.houses.find(x=>x.id===h.activeHouseId)||h.houses[0]||h;
-    const ownedIds=home.furniture||h.furniture||[];
-    const all=FURNITURE.concat(LEGACY_FURNITURE);
-    const owned=ownedIds.map(id=>all.find(x=>x.id===id)).filter(Boolean);
-    const categories=['睡眠类','储物类','座椅类','桌几类','厨房与餐厅类','照明与装饰','特殊与杂项'];
-    const ownedHtml=owned.length?'<div class="ph-owned-furniture">'+owned.map(x=>'<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+' · '+esc(x.desc)+'</small></div><span class="ph-owned-mark">已拥有</span></div>').join('')+'</div>':'<div class="ph-empty">这处住宅还没有添置家具。所有家具都可以自由组合，不限制房型或房间。</div>';
-    const catalog=categories.map(category=>{
-      const rows=FURNITURE.filter(x=>x.category===category&&!ownedIds.includes(x.id));
-      return rows.length?'<section class="ph-furniture-category"><div class="ph-section-heading"><div><h4>'+category+'</h4><small>FURNITURE COLLECTION</small></div><span>'+rows.length+' 件</span></div><div class="ph-furniture-grid">'+rows.map(x=>'<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small></div><strong>'+x.price+' G</strong><button onclick="window.buyHomeFurniture(&quot;'+x.id+'&quot;)" '+(gold()<x.price?'disabled':'')+'>添置</button></div>').join('')+'</div></section>':'';
-    }).join('');
-    return '<div class="ph-content-heading"><div><h3>家具与陈设</h3><small>100 PIECES · MIX & MATCH FREELY</small></div><span>'+owned.length+' 件已拥有</span></div><div class="ph-layout-card"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy"><div><b>自由布置，不限房型</b><p>家具不绑定卧室、客厅或厨房，也不受住宅户型限制。无论阁楼还是庄园，都可以按自己的喜好自由添置与组合；贫富差异体现在材质、配套程度和修补痕迹。</p></div></div><div class="ph-content-heading"><div><h3>当前住宅已拥有</h3><small>YOUR COLLECTION</small></div></div>'+ownedHtml+'<div class="ph-content-heading"><div><h3>全部家具目录</h3><small>100 ITEMS · SEVEN CATEGORIES</small></div><span>余额 '+goldText()+'</span></div>'+catalog;
+    const home=h.houses.find(x=>x.id===h.activeHouseId)||h.houses[0]||h,ids=Array.isArray(home.furniture)?home.furniture:[];
+    const all=FURNITURE.concat(LEGACY_FURNITURE),owned=ids.map(id=>all.find(x=>x.id===id)).filter(Boolean),cats=['睡眠类','储物类','座椅类','桌几类','厨房与餐厅类','照明与装饰','特殊与杂项'];
+    const ownedHtml=owned.length?'<div class="ph-owned-furniture">'+owned.map(x=>'<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+' · '+esc(x.desc)+'</small></div><button class="ph-quiet" onclick="window.sellHomeFurniture(&quot;'+x.id+'&quot;)">出售</button></div>').join('')+'</div>':'<div class="ph-empty">这处住宅还没有添置家具。所有家具都可以自由组合，不限制房型或房间。</div>';
+    const catalog=cats.map(c=>{const rows=FURNITURE.filter(x=>x.category===c);return rows.length?'<section class="ph-furniture-category"><div class="ph-section-heading"><div><h4>'+c+'</h4><small>FURNITURE COLLECTION</small></div><span>'+rows.length+' 件</span></div><div class="ph-furniture-grid">'+rows.map(x=>{const has=ids.includes(x.id);return '<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small></div><strong>'+x.price+' G</strong>'+(has?'<span class="ph-owned-mark">已拥有</span>':'<button onclick="window.buyHomeFurniture(&quot;'+x.id+'&quot;)" '+(gold()<x.price||ids.length>=10?'disabled':'')+'>添置</button>')+'</div>';}).join('')+'</div></section>':'';}).join('');
+    return '<div class="ph-content-heading"><div><h3>家具与陈设</h3><small>100 PIECES · MIX & MATCH FREELY</small></div><span>'+owned.length+' / 10 件</span></div><div class="ph-layout-card"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy"><div><b>自由布置，不限房型</b><p>家具不绑定卧室、客厅或厨房；每栋住宅最多购入十件。出售家具可回收部分加隆，完整目录会一直保留，已购入家具不会消失。</p></div></div><div class="ph-content-heading"><div><h3>当前住宅已拥有</h3><small>YOUR COLLECTION</small></div><button class="ph-quiet" onclick="window.refreshHomeFurniture()">↻ 刷新家具目录</button></div>'+ownedHtml+'<div class="ph-content-heading"><div><h3>全部家具目录</h3><small>100 ITEMS · SEVEN CATEGORIES</small></div><span>余额 '+goldText()+'</span></div>'+catalog;
   }
   window.buyHomeFurniture=function(id){
-    const item=FURNITURE.find(x=>x.id===id),h=ensure(),home=h.houses.find(x=>x.id===h.activeHouseId)||h;if(!item||!h.owned||(home.furniture||[]).includes(id))return;
+    const item=FURNITURE.find(x=>x.id===id),h=ensure(),home=h.houses.find(x=>x.id===h.activeHouseId)||h;if(!item||!h.owned)return;
+    if(!Array.isArray(home.furniture))home.furniture=[];if(home.furniture.includes(id))return;
+    if(home.furniture.length>=10)return alert('每栋住宅最多购入十件家具，请先出售已有家具。');
     if(gold()<item.price)return alert('加隆不足，还差 '+(item.price-gold())+' 加隆。');
-    gameState.stats.galleons=gold()-item.price;if(!Array.isArray(home.furniture))home.furniture=[];home.furniture.push(id);save();
-    if(typeof window.renderStatus==='function')window.renderStatus();
-    window.renderPersonalHome();
+    gameState.stats.galleons=gold()-item.price;home.furniture.push(id);save();if(typeof window.renderStatus==='function')window.renderStatus();window.renderPersonalHome();
   };
+  window.sellHomeFurniture=function(id){
+    const h=ensure(),home=h.houses.find(x=>x.id===h.activeHouseId)||h,item=FURNITURE.concat(LEGACY_FURNITURE).find(x=>x.id===id);
+    if(!item||!Array.isArray(home.furniture)||!home.furniture.includes(id))return;
+    home.furniture=home.furniture.filter(x=>x!==id);gameState.stats.galleons=(Number(gameState.stats.galleons)||0)+Math.max(1,Math.floor((Number(item.price)||0)*0.5));
+    save();if(typeof window.renderStatus==='function')window.renderStatus();window.renderPersonalHome();
+  };
+  window.refreshHomeFurniture=function(){window.renderPersonalHome();};
   function eligiblePartners(){
     const chars=gameState.characters||{},relations=gameState.relations||{};
     return [...new Set([...Object.keys(chars),...Object.keys(relations)])].filter(name=>name&&name!=='你'&&name!==(gameState.charCard||{}).name&&Number(relations[name])>=800);
@@ -991,19 +1037,23 @@
     if(action!=='talk')window.renderPersonalHome();
   };
   function renderKitchen(h){
-    const meals=h.meals.slice(-5).reverse().map(m=>'<div class="ph-meal-row"><span>'+esc(m.icon)+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.time||'刚刚')+'</small></div><em>已完成</em></div>').join('');
-    const recipes=RECIPES.map(r=>'<div class="ph-recipe"><span>'+r.icon+'</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.desc)+'</small></div><strong>'+r.price+' G</strong><button onclick="window.cookHomeMeal(\''+r.id+'\')" '+(gold()<r.price?'disabled':'')+'>制作</button></div>').join('');
-    return '<div class="ph-kitchen-hero"><span>♨</span><div><span class="ph-eyebrow">THE LITTLE KITCHEN</span><h3>厨房里有家的味道</h3><p>选一道菜，慢慢准备一顿饭。做好后可以邀请家人一起用餐。</p></div></div><div class="ph-content-heading"><div><h3>今日菜单</h3><small>COOK SOMETHING WARM</small></div><span>余额 '+goldText()+'</span></div><div class="ph-recipe-grid">'+recipes+'</div><div class="ph-content-heading"><div><h3>最近做过的饭</h3><small>MEAL JOURNAL</small></div></div>'+(meals||'<div class="ph-empty">还没有留下厨房记录。</div>')+(h.lastMeal?'<button class="ph-primary ph-invite" onclick="window.inviteHomeFamilyToMeal()">邀请家人一起吃饭</button>':'');
+    if(!h.mealPeriod)h.mealPeriod='晚餐';if(!h.menuType)h.menuType='家庭餐桌';
+    const periodHtml=['早餐','午餐','晚餐'].map(x=>'<button class="ph-quiet '+(h.mealPeriod===x?'active':'')+'" onclick="window.setHomeMealPeriod(&quot;'+x+'&quot;)">'+x+'</button>').join('');
+    const menuHtml=['家庭餐桌','茶馆','宴会厅','酒馆'].map(x=>'<button class="ph-quiet '+(h.menuType===x?'active':'')+'" onclick="window.setHomeMenuType(&quot;'+x+'&quot;)">'+x+'</button>').join('');
+    const recipes=RECIPES.filter(r=>r.menu===h.menuType).map(r=>'<div class="ph-recipe"><span>'+r.icon+'</span><div><b>'+esc(r.name)+'</b><small>'+esc(r.desc)+'</small><em>'+esc(r.menu)+'</em></div><strong>'+r.price+' G</strong><button onclick="window.cookHomeMeal(&quot;'+r.id+'&quot;)" '+(gold()<r.price?'disabled':'')+'>制作</button></div>').join('');
+    const meals=h.meals.slice().reverse().map(m=>'<div class="ph-meal-row"><span>'+esc(m.icon||'🍽️')+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.period||'晚餐')+' · '+esc(m.time||'刚刚')+'</small></div><button class="ph-quiet" onclick="window.discardHomeMeal('+Number(m.id)+')">倒掉</button></div>').join('');
+    return '<div class="ph-kitchen-hero"><span>♨</span><div><span class="ph-eyebrow">THE LITTLE KITCHEN</span><h3>家庭厨房与欧洲餐桌</h3><p>选择早餐、午餐或晚餐，再挑选适合家庭、茶馆、宴会厅或酒馆的菜品；做好的饭可以邀请家人，也可以倒掉。</p></div></div><div class="ph-content-heading"><div><h3>用餐时段</h3><small>BREAKFAST · LUNCH · DINNER</small></div></div><div class="ph-kitchen-filters">'+periodHtml+'</div><div class="ph-content-heading"><div><h3>菜单场合</h3><small>FOUR TABLES · 42 DISHES</small></div><span>余额 '+goldText()+'</span></div><div class="ph-kitchen-filters">'+menuHtml+'</div><div class="ph-recipe-grid">'+(recipes||'<div class="ph-empty">这个菜单暂时没有菜品。</div>')+'</div><div class="ph-content-heading"><div><h3>餐桌记录</h3><small>MEAL JOURNAL</small></div></div>'+(meals||'<div class="ph-empty">还没有做过饭。</div>')+(h.meals.length?'<button class="ph-primary ph-invite" onclick="window.inviteHomeFamilyToMeal()">邀请家人一起用餐</button>':'');
   }
+  window.setHomeMealPeriod=function(period){const h=ensure();if(!['早餐','午餐','晚餐'].includes(period))return;h.mealPeriod=period;save();window.renderPersonalHome();};
+  window.setHomeMenuType=function(type){const h=ensure();if(!['家庭餐桌','茶馆','宴会厅','酒馆'].includes(type))return;h.menuType=type;save();window.renderPersonalHome();};
   window.cookHomeMeal=function(id){
-    const r=RECIPES.find(x=>x.id===id),h=ensure();if(!r||!h.owned)return;
-    if(gold()<r.price)return alert('加隆不足，还差 '+(r.price-gold())+' 加隆。');
-    gameState.stats.galleons=gold()-r.price;
-    const entry={id:Date.now(),name:r.name,icon:r.icon,time:gameState.time||'今日',price:r.price};
-    h.meals.push(entry);h.lastMeal=r.name;save();
-    if(typeof window.renderStatus==='function')window.renderStatus();
-    if(typeof window.pushDisplay==='function')window.pushDisplay('system','🍲 你在自己的厨房做了'+r.name+'。香气慢慢飘满了屋子。');
-    window.renderPersonalHome();
+    const r=RECIPES.find(x=>x.id===id),h=ensure();if(!r||!h.owned)return;if(gold()<r.price)return alert('加隆不足，还差 '+(r.price-gold())+' 加隆。');
+    gameState.stats.galleons=gold()-r.price;h.meals.push({id:Date.now(),name:r.name,icon:r.icon,time:gameState.time||'今日',price:r.price,period:h.mealPeriod||'晚餐',menu:r.menu});h.lastMeal=r.name;save();
+    if(typeof window.renderStatus==='function')window.renderStatus();window.renderPersonalHome();
+  };
+  window.discardHomeMeal=function(id){
+    const h=ensure(),before=h.meals.length;h.meals=h.meals.filter(m=>Number(m.id)!==Number(id));if(h.meals.length===before)return;
+    if(h.lastMeal&&!h.meals.some(m=>m.name===h.lastMeal))h.lastMeal=h.meals.length?h.meals[h.meals.length-1].name:'';save();window.renderPersonalHome();
   };
   window.inviteHomeFamilyToMeal=function(){
     const h=ensure();sendHomeAction('玩家刚刚做了「'+(h.lastMeal||'一顿家常饭')+'」，准备邀请'+([h.partner].concat(h.children).filter(Boolean).join('、')||'家人')+'一起吃饭。请描写家人如何回应、餐桌上的自然交流。');
