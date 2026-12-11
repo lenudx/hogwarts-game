@@ -4217,14 +4217,41 @@ window.playTrack = (index) => {
   if (isNetEase) {
     const parsed = track.neteaseId ? {id:String(track.neteaseId)} : window.parseNetEaseMusic(track.url);
     track.neteaseId = parsed.id; track.source = 'netease'; LS.set('hp_playlist',playlist);
-    isPlaying = true;
-    if (deck) deck.classList.add('music-netease');
-    if (wrap) wrap.hidden = false;
-    if (frame) frame.src = 'https://music.163.com/outchain/player?type=2&id=' + encodeURIComponent(parsed.id) + '&auto=0&height=66';
+    if (deck) deck.classList.remove('music-netease');
+    if (wrap) wrap.hidden = true;
+    if (frame) frame.src = 'about:blank';
+    isPlaying = false;
     $('music-title').textContent = track.name || ('网易云歌曲 · ' + parsed.id);
-    $('music-artist').textContent = '已载入网易云官方播放器，请点击播放器内的播放按钮';
-    $('music-status-label').textContent = 'NETEASE PLAYER READY';
-    $('music-play-btn').textContent = '♫';
+    $('music-artist').textContent = '正在向网易云获取播放地址…';
+    $('music-status-label').textContent = 'RESOLVING AUDIO';
+    $('music-play-btn').textContent = 'Ⅱ';
+    if (window.hpMusicResolveAudioUrl) {
+      window.hpMusicResolveAudioUrl(parsed.id).then(url => {
+        if (currentTrackIndex !== index) return;
+        audio.src = url;
+        audio.load();
+        return audio.play();
+      }).then(() => {
+        if (currentTrackIndex !== index) return;
+        isPlaying = true;
+        $('music-artist').textContent = '正在播放 · Hogwarts Radio';
+        $('music-status-label').textContent = 'NOW PLAYING';
+        $('music-play-btn').textContent = 'Ⅱ';
+        window.renderMusicPlaylist();
+      }).catch(err => {
+        if (currentTrackIndex !== index) return;
+        isPlaying = false;
+        $('music-artist').textContent = err && err.message ? err.message : '这首歌暂时无法播放，请检查版权或登录状态。';
+        $('music-status-label').textContent = 'PLAYBACK UNAVAILABLE';
+        $('music-play-btn').textContent = '▶';
+        window.renderMusicPlaylist();
+      });
+    } else {
+      isPlaying = false;
+      $('music-artist').textContent = '播放服务尚未加载，请刷新页面重试。';
+      $('music-status-label').textContent = 'PLAYER NOT READY';
+      $('music-play-btn').textContent = '▶';
+    }
   } else {
     if (deck) deck.classList.remove('music-netease');
     if (wrap) wrap.hidden = true;
@@ -4254,9 +4281,6 @@ window.togglePlay = () => {
   if (playlist.length === 0) return alert('请先添加音乐');
   if (currentTrackIndex === -1) { window.playTrack(0); return; }
   const track=playlist[currentTrackIndex];
-  if (track && (track.neteaseId || window.parseNetEaseMusic(track.url))) {
-    return; // 网易云 iframe 跨域，播放/暂停由官方播放器内部按钮控制
-  }
   if (isPlaying) {
     audio.pause(); isPlaying=false; $('music-play-btn').textContent='▶'; $('music-artist').textContent='已暂停';
     const st=$('music-status-label');if(st)st.textContent='PAUSED';
@@ -5652,6 +5676,11 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
         row.append(cover,info,btn);box.appendChild(row);
       });
     }catch(e){status(e.message,true);}
+  };
+  window.hpMusicResolveAudioUrl=async(id)=>{
+    const data=await request('/api/song/'+encodeURIComponent(id)+'/url');
+    if(!data.url) throw new Error(data.error||'网易云没有返回可播放地址。');
+    return data.url;
   };
   window.hpMusicImportPlaylist=async(id,name,button)=>{
     if(button)button.disabled=true;
