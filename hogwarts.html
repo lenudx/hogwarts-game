@@ -865,6 +865,58 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 @media(max-width:600px){.daily-modal-box{width:100%;height:100%;height:100dvh;max-height:100%;border-radius:0}.daily-modal-head{padding:calc(12px + env(safe-area-inset-top)) 15px 12px}.daily-modal-body{padding:13px 12px calc(18px + env(safe-area-inset-bottom))}.daily-welcome{padding:17px 15px}.daily-welcome h4{font-size:20px}.daily-quick-grid{grid-template-columns:1fr}.daily-quick-grid button{display:grid;grid-template-columns:30px 1fr;align-items:center;column-gap:8px;padding:10px}.daily-quick-grid button span{grid-row:1/3;margin:0}.daily-quick-grid button small{grid-column:2}.daily-course-row{grid-template-columns:56px 1fr auto;padding:10px}}
 </style>
 
+<style id="hogwarts-settings-upgrade">
+:root{--hp-font-scale:1;--hp-story-width:900px}
+#story{font-size:calc(1em * var(--hp-font-scale));max-width:min(100%,var(--hp-story-width));margin-left:auto;margin-right:auto}
+.hp-reduce-motion *, .hp-reduce-motion *:before,.hp-reduce-motion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+#tab-beautify,#tab-save{padding:4px 1px 18px}
+.beautify-hero,.save-hero{position:relative;overflow:hidden;padding:20px;border-radius:16px;background:linear-gradient(125deg,#3f5947,#78927b);color:#fff;margin:2px 0 18px}
+.beautify-kicker,.save-kicker{font:600 9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#dbe4d5}
+.beautify-hero h4,.save-hero h4{font:600 21px 'Noto Serif SC',serif;margin:8px 0}
+.beautify-hero p,.save-hero p{font-size:11px;line-height:1.75;color:#e7ede3;max-width:88%}
+.beautify-block{padding:15px;margin:12px 0;border:1px solid var(--border-dim);border-radius:14px;background:var(--bg-mid)}
+.beautify-heading,.save-list-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.beautify-heading b,.save-list-heading b{font:600 15px 'Noto Serif SC',serif;color:var(--text-main)}
+.beautify-heading small,.save-list-heading span{font:600 9px 'DM Sans',sans-serif;letter-spacing:.13em;color:var(--text-dim)}
+.theme-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.theme-choice{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;gap:1px 9px;padding:11px;border:1px solid var(--border-dim);background:var(--bg-light);border-radius:11px;box-shadow:none}
+.theme-choice.selected{border:1.5px solid var(--accent-blue);background:var(--bg-mid);box-shadow:0 0 0 2px var(--accent-glow)}
+.theme-choice b{font:600 12px 'Noto Serif SC',serif}.theme-choice small{font-size:9px;color:var(--text-dim)}
+.theme-swatch{grid-row:1/3;width:32px;height:32px;border-radius:10px;border:1px solid #0001}
+.sage-swatch{background:linear-gradient(135deg,#f6f5ef 50%,#829783 50%)}.parchment-swatch{background:linear-gradient(135deg,#f3ead9 50%,#9a7952 50%)}
+.midnight-swatch{background:linear-gradient(135deg,#202a2a 50%,#91ad91 50%)}.rose-swatch{background:linear-gradient(135deg,#f5eeee 50%,#b58b96 50%)}
+.beautify-control{margin:13px 0}.beautify-control>label{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-main);margin-bottom:7px}.beautify-control label strong{font-size:11px;color:var(--accent-blue)}
+.beautify-control input[type=range]{width:100%;accent-color:var(--accent-blue)}
+.beautify-range-note{display:flex;justify-content:space-between;font-size:9px;color:var(--text-dim);margin-top:3px}
+.beautify-check{display:flex!important;justify-content:flex-start!important;gap:9px;align-items:center}.beautify-check input{accent-color:var(--accent-blue)}
+.beautify-control>small,.beautify-advanced small{font-size:10px;color:var(--text-dim);line-height:1.6}
+.beautify-reset-wall{width:100%;margin-top:4px}
+.beautify-advanced{padding:13px;border:1px dashed var(--border-glow);border-radius:12px;color:var(--text-main);font-size:12px}
+.beautify-advanced summary{cursor:pointer;font-weight:600}.beautify-advanced .field{margin-top:12px}
+.beautify-actions{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:14px}.beautify-actions button{padding:12px}
+.save-emblem{position:absolute;right:20px;top:16px;font-size:58px;color:#ffffff35}
+.save-toolbar{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin:12px 0}
+.save-toolbar button{padding:12px 8px;font-size:12px}
+.save-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 20px}
+.save-summary>div{padding:10px 7px;background:var(--bg-light);border:1px solid var(--border-dim);border-radius:11px;min-width:0}
+.save-summary strong{display:block;font:600 15px 'DM Sans','Noto Serif SC',sans-serif;color:var(--accent-blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.save-summary small{display:block;font-size:9px;color:var(--text-dim);margin-top:4px}
+.save-list-heading{margin:18px 2px 9px}
+.save-search input{width:100%}
+.save-card{padding:14px;margin:9px 0;border:1px solid var(--border-dim);border-radius:14px;background:var(--bg-mid);box-shadow:0 5px 16px rgba(48,58,45,.045)}
+.save-card-top{display:flex;justify-content:space-between;gap:8px;color:var(--text-dim);font-size:9px}
+.save-index{letter-spacing:.13em;font-weight:700;color:var(--accent-blue)}
+.save-date{text-align:right}
+.save-card h5{font:600 16px 'Noto Serif SC',serif;color:var(--text-main);margin:9px 0 4px;overflow-wrap:anywhere}
+.save-card p{font-size:10px;color:var(--text-dim);line-height:1.6;overflow-wrap:anywhere}
+.save-card-meta{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0;color:var(--text-dim);font-size:9px}
+.save-card-actions{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:6px}
+.save-card-actions button{padding:9px 5px;font-size:10px;min-width:0}
+.save-empty{padding:30px 12px;text-align:center;border:1px dashed var(--border-glow);border-radius:14px;color:var(--text-dim);background:var(--bg-light)}
+.save-empty span{display:block;font-size:30px;color:var(--accent-blue);margin-bottom:8px}.save-empty b{display:block;color:var(--text-main);font:600 15px 'Noto Serif SC',serif}.save-empty small{display:block;margin-top:6px;font-size:10px}
+.save-safety-note{display:flex;flex-direction:column;gap:4px;padding:12px;margin-top:14px;border-radius:11px;background:var(--bg-light);color:var(--text-dim);font-size:10px;line-height:1.65}.save-safety-note b{color:var(--text-main)}
+@media(max-width:600px){.beautify-hero,.save-hero{padding:17px}.beautify-block{padding:12px}.save-card{padding:12px}.save-card-actions{grid-template-columns:1.2fr 1fr 1fr}.save-card-actions button:last-child{grid-column:3}.save-summary{gap:5px}.save-summary>div{padding:9px 5px}.save-summary strong{font-size:12px}.theme-choice-grid{gap:7px}.theme-choice{padding:9px}.beautify-actions{grid-template-columns:1fr}.save-toolbar{grid-template-columns:1.2fr 1fr}}
+</style>
 </head>
 <body>
 
@@ -1090,45 +1142,44 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 
       <!-- 美化 -->
       <div class="tab-pane" id="tab-beautify">
-        <div class="field"><label>全局亮度</label><input type="range" id="ui-brightness" min="50" max="150" value="100" oninput="window.applyFilter('brightness', this.value)"><span id="val-brightness" style="float:right;font-size:11px;color:var(--text-dim);">100%</span></div>
-        <div class="field"><label>对比度 (清晰度)</label><input type="range" id="ui-contrast" min="50" max="150" value="100" oninput="window.applyFilter('contrast', this.value)"><span id="val-contrast" style="float:right;font-size:11px;color:var(--text-dim);">100%</span></div>
-        <div class="field"><label>模糊度 (氛围)</label><input type="range" id="ui-blur" min="0" max="10" value="0" oninput="window.applyFilter('blur', this.value)"><span id="val-blur" style="float:right;font-size:11px;color:var(--text-dim);">0px</span></div>
-        <hr style="border:0;border-top:1px solid var(--border-dim);margin:15px 0;">
-        <div class="field"><label>壁纸链接</label><input id="cfg-wallpaper" placeholder="输入图片 URL" onchange="window.applyWallpaper(this.value)"></div>
-        <div class="field"><label>或上传本地图片</label><input type="file" id="wallpaper-file" accept="image/*" onchange="window.uploadWallpaper(event)"></div>
-        <hr style="border:0;border-top:1px solid var(--border-dim);margin:15px 0;">
-        <div class="field"><label>导入 JSON 美化 (兼容酒馆主题)</label><input type="file" id="import-css-json" accept=".json" onchange="window.importBeautifyJSON(event)"><div style="font-size:11px;color:var(--text-faint);margin-top:4px;">上传 SillyTavern 的 JSON 主题文件，系统会自动提取 CSS 并尽量适配</div></div>
-        <button class="primary" style="width:100%;padding:10px" onclick="window.saveBeautify()">保存美化设置</button>
-        <button class="danger" style="width:100%;padding:10px;margin-top:8px;" onclick="window.resetBeautify()">↺ 回到最初美化设置</button>
+        <section class="beautify-hero"><span class="beautify-kicker">PERSONALISE YOUR JOURNAL</span><h4>把魔法世界调成你喜欢的样子。</h4><p>选择界面氛围、阅读尺寸与背景。修改会即时预览，保存后下次打开仍会保留。</p></section>
+        <div class="beautify-block"><div class="beautify-heading"><b>界面主题</b><small>CHOOSE YOUR MOOD</small></div>
+          <div class="theme-choice-grid">
+            <button type="button" class="theme-choice" data-theme-choice="sage" onclick="window.setBeautifyTheme('sage')"><i class="theme-swatch sage-swatch"></i><b>鼠尾草日记</b><small>柔和 · 默认</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="parchment" onclick="window.setBeautifyTheme('parchment')"><i class="theme-swatch parchment-swatch"></i><b>羊皮纸</b><small>复古 · 温暖</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="midnight" onclick="window.setBeautifyTheme('midnight')"><i class="theme-swatch midnight-swatch"></i><b>午夜图书馆</b><small>深色 · 静谧</small></button>
+            <button type="button" class="theme-choice" data-theme-choice="rose" onclick="window.setBeautifyTheme('rose')"><i class="theme-swatch rose-swatch"></i><b>雾粉玫瑰</b><small>柔粉 · 雅致</small></button>
+          </div>
+        </div>
+        <div class="beautify-block"><div class="beautify-heading"><b>阅读体验</b><small>READING</small></div>
+          <div class="beautify-control"><label for="ui-font-scale">界面文字大小 <strong id="val-font-scale">100%</strong></label><input type="range" id="ui-font-scale" min="90" max="120" step="5" value="100" oninput="window.applyBeautifyOption('fontScale',this.value)"><div class="beautify-range-note"><span>紧凑</span><span>舒适</span><span>更易阅读</span></div></div>
+          <div class="beautify-control"><label for="ui-story-width">故事阅读宽度 <strong id="val-story-width">标准</strong></label><input type="range" id="ui-story-width" min="680" max="1100" step="40" value="900" oninput="window.applyBeautifyOption('storyWidth',this.value)"><div class="beautify-range-note"><span>窄版</span><span>标准</span><span>宽版</span></div></div>
+          <div class="beautify-control"><label class="beautify-check"><input type="checkbox" id="ui-reduce-motion" onchange="window.applyBeautifyOption('reduceMotion',this.checked)"><span>减少动态效果</span></label><small>降低过渡与动画，适合偏好简洁或设备性能有限的情况。</small></div>
+        </div>
+        <div class="beautify-block"><div class="beautify-heading"><b>画面微调</b><small>DISPLAY</small></div>
+          <div class="beautify-control"><label for="ui-brightness">全局亮度 <strong id="val-brightness">100%</strong></label><input type="range" id="ui-brightness" min="70" max="130" value="100" oninput="window.applyFilter('brightness', this.value)"></div>
+          <div class="beautify-control"><label for="ui-contrast">对比度 <strong id="val-contrast">100%</strong></label><input type="range" id="ui-contrast" min="80" max="125" value="100" oninput="window.applyFilter('contrast', this.value)"></div>
+          <div class="beautify-control"><label for="ui-blur">背景柔化 <strong id="val-blur">0px</strong></label><input type="range" id="ui-blur" min="0" max="4" value="0" oninput="window.applyFilter('blur', this.value)"><small>仅作用于背景氛围，不会模糊正文内容。</small></div>
+        </div>
+        <div class="beautify-block"><div class="beautify-heading"><b>专属背景</b><small>YOUR WALLPAPER</small></div>
+          <div class="field"><label>图片链接</label><input id="cfg-wallpaper" placeholder="粘贴图片 URL" onchange="window.applyWallpaper(this.value)"></div>
+          <div class="field"><label>上传自己的图片</label><input type="file" id="wallpaper-file" accept="image/*" onchange="window.uploadWallpaper(event)"></div>
+          <button type="button" class="beautify-reset-wall" onclick="window.clearBeautifyWallpaper()">移除自定义背景</button>
+        </div>
+        <details class="beautify-advanced"><summary>高级导入 · 酒馆主题 JSON</summary><div class="field"><label>导入 JSON 美化主题</label><input type="file" id="import-css-json" accept=".json" onchange="window.importBeautifyJSON(event)"><small>兼容包含 CSS 字段的主题文件；导入后会立即预览。</small></div></details>
+        <div class="beautify-actions"><button class="primary" onclick="window.saveBeautify()">保存美化设置</button><button onclick="window.resetBeautify()">恢复默认</button></div>
       </div>
 
 <!-- 存档 -->
 <div class="tab-pane" id="tab-save">
-  <div style="display:flex;gap:6px;margin-bottom:12px;">
-    <button class="primary" style="flex:1;padding:10px;" onclick="window.createSave()">+ 新建存档</button>
-    <button style="padding:10px;" onclick="document.getElementById('save-import-input').click()">导入</button>
-  </div>
-  <div style="font-size:12px;color:var(--text-main);line-height:1.7;padding:12px;background:#f4f4f9;border:1px dashed #c7c7cc;border-radius:10px;margin-bottom:12px;">
-    ▸ 存档保存在浏览器本地，清缓存会丢。<br>
-    ▸ 点「导出」会下载成 JSON 文件，可备份或分享。<br>
-    ▸ 读档会覆盖当前进度。
-  </div>
+  <section class="save-hero"><div><span class="save-kicker">YOUR MAGICAL JOURNEY</span><h4>旅程备份室</h4><p>把重要的故事妥善收藏。建议定期导出备份，避免浏览器清理数据后丢失进度。</p></div><div class="save-emblem">✧</div></section>
+  <div class="save-toolbar"><button class="primary" onclick="window.createSave()">＋ 创建新存档</button><button onclick="document.getElementById('save-import-input').click()">↓ 导入备份</button></div>
+  <div class="save-summary" id="save-summary"></div>
+  <div class="save-list-heading"><b>已保存的旅程</b><span>YOUR ARCHIVE</span></div>
+  <div class="field save-search"><input id="save-search" placeholder="搜索存档名称、地点或时间…" oninput="window.renderSaveList()"></div>
   <div id="save-list"></div>
+  <div class="save-safety-note"><b>备份提醒</b><span>存档保存在当前浏览器本地。导出 JSON 可转移到其他设备；读取存档会覆盖当前游戏进度。</span></div>
   <input type="file" id="save-import-input" accept=".json" style="display:none;" onchange="window.importSaveFile(event)">
-</div>
-
-<div class="tab-pane" id="tab-redeem">
-  <div style="font-size:12px;color:var(--text-main);margin-bottom:12px;line-height:1.7;padding:12px;background:#f4f4f9;border:1px dashed #c7c7cc;border-radius:10px;">
-    ▸ 输入特定兑换码获得系统奖励。<br>
-    ▸ 每个兑换码只能使用一次。<br>
-    ▸ 不要试图在聊天中索要金币，系统会拦截。
-  </div>
-  <div class="field">
-    <label style="color:var(--text-main);font-weight:600;">输入卡密</label>
-    <input id="redeem-code-input" placeholder="请输入神秘代码..." style="color:var(--text-main);background:#fff;border:1px solid #e5e5ea;border-radius:10px;padding:12px;">
-  </div>
-  <button class="primary" style="width:100%;padding:12px;border-radius:10px;font-size:15px;" onclick="window.redeemCode()">立即兑换</button>
-  <div id="redeem-status" style="margin-top:12px;font-size:13px;text-align:center;font-weight:600;"></div>
 </div>
 
 <div class="tab-pane" id="tab-music">
@@ -1198,6 +1249,7 @@ let currentTrackIndex = -1;
 let isPlaying = false;
 let audio = new Audio();
 let beautifySettings = LS.get('hp_beautify', { brightness: 100, contrast: 100, blur: 0, wallpaper: '' });
+beautifySettings = Object.assign({brightness:100,contrast:100,blur:0,wallpaper:'',theme:'sage',fontScale:100,storyWidth:900,reduceMotion:false},beautifySettings||{});
 
 // 数据安全兜底：如果读取的数据被损坏，强制回退到默认值
 if (!gameState || !gameState.stats) gameState = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -3440,14 +3492,43 @@ audio.addEventListener('timeupdate', () => {
 audio.addEventListener('ended', () => { window.nextTrack(); });
 function formatTime(seconds) { if (isNaN(seconds)) return '0:00'; const m = Math.floor(seconds / 60); const s = Math.floor(seconds % 60); return `${m}:${s < 10 ? '0' : ''}${s}`; }
 
+// ==================== 主题与阅读偏好 ====================
+const BEAUTIFY_THEMES = {
+  sage:{bg:'#f6f5ef',mid:'#fffefa',light:'#eff1e9',border:'#e3e5da',text:'#3c493e',dim:'#879184',accent:'#829783',accent2:'#9caf9b'},
+  parchment:{bg:'#f3ead9',mid:'#fff8eb',light:'#eee2cc',border:'#dfd0b8',text:'#554633',dim:'#9b896f',accent:'#9a7952',accent2:'#c1a47d'},
+  midnight:{bg:'#202a2a',mid:'#2b3835',light:'#34433e',border:'#46564e',text:'#e8e7d9',dim:'#aab4a6',accent:'#91ad91',accent2:'#b9c6a6'},
+  rose:{bg:'#f5eeee',mid:'#fffafa',light:'#f2e6e7',border:'#e7d8d9',text:'#55464a',dim:'#9a898e',accent:'#b58b96',accent2:'#d0aeb5'}
+};
+window.applyBeautifyTheme = (key) => {
+  const t=BEAUTIFY_THEMES[key]||BEAUTIFY_THEMES.sage, root=document.documentElement;
+  root.style.setProperty('--bg-deep',t.bg);root.style.setProperty('--bg-mid',t.mid);root.style.setProperty('--bg-light',t.light);
+  root.style.setProperty('--border-dim',t.border);root.style.setProperty('--border-glow',t.accent2);
+  root.style.setProperty('--text-main',t.text);root.style.setProperty('--text-dim',t.dim);
+  root.style.setProperty('--accent-blue',t.accent);root.style.setProperty('--accent-cyan',t.accent2);root.style.setProperty('--accent-orange',t.accent);
+  root.style.setProperty('--success',t.accent);root.style.setProperty('--accent-glow',t.accent+'22');
+  document.body.style.backgroundColor=t.bg;
+  if(!beautifySettings.wallpaper) document.body.style.backgroundImage='radial-gradient(ellipse at 50% -15%,'+t.mid+' 0%,'+t.bg+' 72%)';
+  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===key));
+};
+window.setBeautifyTheme = (key) => {beautifySettings.theme=key;window.applyBeautifyTheme(key);};
+window.applyBeautifyOption = (key,value) => {
+  if(key==='fontScale'){beautifySettings.fontScale=Number(value);document.documentElement.style.setProperty('--hp-font-scale',(Number(value)/100));const el=$('val-font-scale');if(el)el.textContent=value+'%';}
+  if(key==='storyWidth'){beautifySettings.storyWidth=Number(value);document.documentElement.style.setProperty('--hp-story-width',value+'px');const el=$('val-story-width');if(el)el.textContent=Number(value)<=760?'窄版':Number(value)>=1000?'宽版':'标准';}
+  if(key==='reduceMotion'){beautifySettings.reduceMotion=!!value;document.documentElement.classList.toggle('hp-reduce-motion',!!value);}
+};
+window.clearBeautifyWallpaper = () => {beautifySettings.wallpaper='';document.body.style.backgroundImage='';window.applyBeautifyTheme(beautifySettings.theme||'sage');const el=$('cfg-wallpaper');if(el)el.value='';};
 // ==================== 美化设置 ====================
 window.renderBeautifyUI = () => {
-  $('ui-brightness').value = beautifySettings.brightness; $('val-brightness').textContent = beautifySettings.brightness + '%';
-  $('ui-contrast').value = beautifySettings.contrast; $('val-contrast').textContent = beautifySettings.contrast + '%';
-  $('ui-blur').value = beautifySettings.blur; $('val-blur').textContent = beautifySettings.blur + 'px';
-  $('cfg-wallpaper').value = beautifySettings.wallpaper;
-  applyFilter('brightness', beautifySettings.brightness); applyFilter('contrast', beautifySettings.contrast); applyFilter('blur', beautifySettings.blur);
-  if (beautifySettings.wallpaper) document.body.style.backgroundImage = `radial-gradient(circle at 50% 0%, rgba(26,40,72,0.8) 0%, rgba(10,15,28,0.95) 80%), url('${beautifySettings.wallpaper}')`;
+  beautifySettings = Object.assign({brightness:100,contrast:100,blur:0,wallpaper:'',theme:'sage',fontScale:100,storyWidth:900,reduceMotion:false},beautifySettings||{});
+  $('ui-brightness').value=beautifySettings.brightness;$('val-brightness').textContent=beautifySettings.brightness+'%';
+  $('ui-contrast').value=beautifySettings.contrast;$('val-contrast').textContent=beautifySettings.contrast+'%';
+  $('ui-blur').value=beautifySettings.blur;$('val-blur').textContent=beautifySettings.blur+'px';
+  $('cfg-wallpaper').value=beautifySettings.wallpaper||'';
+  $('ui-font-scale').value=beautifySettings.fontScale;$('ui-story-width').value=beautifySettings.storyWidth;$('ui-reduce-motion').checked=!!beautifySettings.reduceMotion;
+  window.applyBeautifyTheme(beautifySettings.theme);
+  window.applyBeautifyOption('fontScale',beautifySettings.fontScale);window.applyBeautifyOption('storyWidth',beautifySettings.storyWidth);window.applyBeautifyOption('reduceMotion',beautifySettings.reduceMotion);
+  applyFilter('brightness',beautifySettings.brightness);applyFilter('contrast',beautifySettings.contrast);applyFilter('blur',beautifySettings.blur);
+  if(beautifySettings.wallpaper) document.body.style.backgroundImage='linear-gradient(135deg,rgba(30,40,34,.12),rgba(30,40,34,.2)),url("'+String(beautifySettings.wallpaper).replace(/"/g,'%22')+'")';
 };
 window.applyFilter = (type, value) => {
   if (type === 'brightness') { document.documentElement.style.setProperty('--app-brightness', value + '%'); $('val-brightness').textContent = value + '%'; beautifySettings.brightness = parseInt(value); }
@@ -3561,29 +3642,26 @@ function getSaves(){ return LS.get('hp_saves', []); }
 function setSaves(arr){ LS.set('hp_saves', arr); }
 
 window.renderSaveList = () => {
-  const box = $('save-list');
-  if(!box) return;
-  const saves = getSaves().slice().sort((a,b)=>b.ts-a.ts);
+  const box = $('save-list'); if(!box) return;
+  const all = getSaves().slice().sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const search = (($('save-search') && $('save-search').value) || '').trim().toLowerCase();
+  const currentName = (gameState.charCard && gameState.charCard.name) || gameState.name || '尚未创建角色';
+  const summary = $('save-summary');
+  if(summary) summary.innerHTML = '<div><strong>'+all.length+'</strong><small>份已保存</small></div><div><strong>'+esc(currentName)+'</strong><small>当前角色</small></div><div><strong>'+(all.length?new Date(all[0].ts).toLocaleDateString():'—')+'</strong><small>最近备份</small></div>';
+  const saves = all.filter(s=>!search || [s.name,s.subtitle].join(' ').toLowerCase().includes(search));
   if(!saves.length){
-    box.innerHTML = '<div style="text-align:center;color:var(--text-dim);font-size:13px;padding:30px 10px;line-height:1.8;">还没有存档。<br>点上方「+ 新建存档」创建第一个。</div>';
+    box.innerHTML = '<div class="save-empty"><span>▤</span><b>'+(all.length?'没有找到匹配的存档':'这里还空着')+'</b><small>'+(all.length?'换个关键词试试看。':'创建第一份存档，把此刻的旅程留存下来。')+'</small></div>';
     return;
   }
-  box.innerHTML = saves.map(s=>`
-    <div style="display:flex;gap:10px;padding:12px;background:rgba(13,20,36,.85);border:1px solid var(--border-dim);border-radius:8px;margin-bottom:8px;align-items:center;">
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;color:var(--accent-cyan);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.name)}</div>
-        <div style="font-size:10px;color:var(--text-dim);margin-top:3px;line-height:1.5;">
-          ${esc(s.subtitle || '')}<br>
-          ${new Date(s.ts).toLocaleString()}
-        </div>
-      </div>
-      <div style="display:flex;gap:4px;flex-shrink:0;">
-        <button class="primary" style="padding:6px 10px;font-size:11px;" onclick="window.loadSave('${s.id}')">读</button>
-        <button style="padding:6px 10px;font-size:11px;" onclick="window.exportSave('${s.id}')">导出</button>
-        <button class="danger" style="padding:6px 10px;font-size:11px;" onclick="window.deleteSave('${s.id}')">删</button>
-      </div>
-    </div>
-  `).join('');
+  box.innerHTML = saves.map((s,index)=>{
+    const safeId = String(s.id||'').replace(/[^a-zA-Z0-9_-]/g,'');
+    const gs = s.data && s.data.gameState || {};
+    const card = gs.charCard || {};
+    const title = s.name || '未命名存档';
+    const sub = s.subtitle || [card.house,gs.time,gs.scene].filter(Boolean).join(' · ');
+    const size = (()=>{try{return Math.max(1,Math.round(JSON.stringify(s.data||{}).length/1024))+' KB'}catch(e){return '—'}})();
+    return '<article class="save-card"><div class="save-card-top"><span class="save-index">ARCHIVE '+String(all.indexOf(s)+1).padStart(2,'0')+'</span><span class="save-date">'+(s.ts?new Date(s.ts).toLocaleString():'时间未知')+'</span></div><h5>'+esc(title)+'</h5><p>'+esc(sub)+'</p><div class="save-card-meta"><span>♙ '+esc(card.name||gs.name||'未命名角色')+'</span><span>▧ '+size+'</span></div><div class="save-card-actions"><button class="primary" onclick="window.loadSave(\''+safeId+'\')">读取旅程</button><button onclick="window.exportSave(\''+safeId+'\')">导出</button><button onclick="window.renameSave(\''+safeId+'\')">重命名</button><button class="danger" onclick="window.deleteSave(\''+safeId+'\')">删除</button></div></article>';
+  }).join('');
 };
 
 window.createSave = () => {
@@ -3669,15 +3747,27 @@ window.importSaveFile = (e) => {
   e.target.value = '';
 };
 
+window.renameSave = (id) => {
+  const saves=getSaves(); const item=saves.find(x=>x.id===id); if(!item)return;
+  const name=prompt('为这段旅程取一个新名字：',item.name||'未命名存档');
+  if(name===null)return; item.name=name.trim()||item.name; setSaves(saves); window.renderSaveList();
+};
+window.deleteSave = (id) => {
+  const saves=getSaves(); const item=saves.find(x=>x.id===id); if(!item)return;
+  if(!confirm('确定删除「'+item.name+'」？删除后无法恢复，请先导出备份。'))return;
+  setSaves(saves.filter(x=>x.id!==id)); window.renderSaveList();
+};
+
 // ==================== 美化重置 ====================
 window.resetBeautify = () => {
   if(!confirm('重置所有美化设置（亮度、对比度、模糊、壁纸、导入的 CSS）？')) return;
-  beautifySettings = { brightness: 100, contrast: 100, blur: 0, wallpaper: '' };
+  beautifySettings = { brightness:100,contrast:100,blur:0,wallpaper:'',theme:'sage',fontScale:100,storyWidth:900,reduceMotion:false };
   LS.set('hp_beautify', beautifySettings);
   document.documentElement.style.setProperty('--app-brightness', '100%');
   document.documentElement.style.setProperty('--app-contrast', '100%');
   document.documentElement.style.setProperty('--app-blur', '0px');
-  document.body.style.backgroundImage = '';
+  document.documentElement.style.setProperty('--hp-font-scale','1');document.documentElement.style.setProperty('--hp-story-width','900px');document.documentElement.classList.remove('hp-reduce-motion');
+  document.body.style.backgroundImage = '';window.applyBeautifyTheme('sage');
   const importedStyle = $('imported-css');
   if(importedStyle) importedStyle.textContent = '';
   window.renderBeautifyUI();
