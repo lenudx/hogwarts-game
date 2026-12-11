@@ -3607,6 +3607,9 @@ window.applyBeautifyTheme = (key) => {
   if(!beautifySettings.wallpaper) document.body.style.setProperty('background-image','radial-gradient(ellipse at 50% -15%,'+t.mid+' 0%,'+t.bg+' 72%)','important');
   document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.themeChoice===key));
 };
+// 页面载入时立即应用已保存的全站主题，不必先打开设置窗口。
+window.applyBeautifyTheme(beautifySettings.theme||'sage');
+if(beautifySettings.wallpaper) document.body.style.setProperty('background-image','linear-gradient(135deg,rgba(30,40,34,.12),rgba(30,40,34,.2)),url("'+String(beautifySettings.wallpaper).replace(/"/g,'%22')+'")','important');
 window.setBeautifyTheme = (key) => {beautifySettings.theme=key;window.applyBeautifyTheme(key);LS.set('hp_beautify',beautifySettings);};
 window.applyBeautifyOption = (key,value) => {
   if(key==='fontScale'){beautifySettings.fontScale=Number(value);document.documentElement.style.setProperty('--hp-font-scale',(Number(value)/100));const el=$('val-font-scale');if(el)el.textContent=value+'%';}
