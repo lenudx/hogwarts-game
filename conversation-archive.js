@@ -90,7 +90,7 @@ async function loadSnapshot(id){return await readBucket('snapshot:'+String(id));
 async function removeSnapshot(id){
  var bucket='snapshot:'+String(id),db=await openDB(),tx=db.transaction(['chunks','meta'],'readwrite'),completed=done(tx),cs=tx.objectStore('chunks'),ms=tx.objectStore('meta'),req=cs.getAll();
  req.onsuccess=function(){(req.result||[]).forEach(function(x){if(x.bucket===bucket)cs.delete(x.id);});ms.delete(bucket);};
- await completed;return true;
+ await completed;delete cache[bucket];return true;
 }
 window.ArcanovaArchive={init:init,save:save,saveSnapshot:saveSnapshot,loadSnapshot:loadSnapshot,removeSnapshot:removeSnapshot,chunkSize:CHUNK_SIZE};
 })();
