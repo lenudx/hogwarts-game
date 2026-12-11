@@ -758,6 +758,84 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
 }
 @media(min-width:821px){#sidebar{position:relative!important;transform:none!important;left:auto!important;top:auto!important;bottom:auto!important}}
 </style>
+
+<style id="hogwarts-pet-lounge">
+#modal-pet.pet-modal{padding:18px;background:rgba(31,39,33,.58);backdrop-filter:blur(12px);align-items:center}
+#modal-pet .pet-modal-box{width:min(790px,100%);max-width:790px;max-height:min(92dvh,900px);background:#f7f5ed;border:1px solid rgba(255,255,255,.8);border-radius:24px;overflow:hidden;box-shadow:0 28px 90px rgba(24,35,26,.28)}
+.pet-modal-top{display:flex;justify-content:space-between;align-items:center;padding:20px 26px 17px;background:#fffefa;border-bottom:1px solid #e8e5da}
+.pet-overline,.pet-kicker,.pet-section-heading>div>span{font:600 9px 'DM Sans',sans-serif;letter-spacing:.2em;color:#899b86}
+.pet-modal-top h3{font:600 22px 'Noto Serif SC',serif;color:#405443;margin:5px 0 1px}
+.pet-modal-top p{font:9px 'DM Sans',sans-serif;letter-spacing:.18em;color:#a6aa9d}
+.pet-close{width:38px;height:38px;border-radius:50%;border:1px solid #e7e5dc;background:#fffefa;color:#637763;font-size:24px;line-height:1;padding:0;box-shadow:none}
+.pet-modal-body{padding:22px 26px 26px!important;background:#f7f5ed}
+.pet-hero{position:relative;display:grid;grid-template-columns:1fr 220px;gap:22px;align-items:center;min-height:240px;padding:27px 30px;border-radius:18px;overflow:hidden;background:linear-gradient(115deg,#263d34 0%,#405b49 58%,#75866c 100%);color:#fff}
+.pet-hero:before{content:"";position:absolute;width:310px;height:310px;border:1px solid rgba(244,232,195,.15);border-radius:50%;right:175px;top:-150px;box-shadow:0 0 0 25px rgba(244,232,195,.035),0 0 0 55px rgba(244,232,195,.025)}
+.pet-hero-copy,.pet-portrait-wrap{position:relative;z-index:1}
+.pet-kicker{color:#d6cba9}
+.pet-name-line{display:flex;align-items:center;gap:9px;margin:9px 0 5px}
+.pet-name-line h2{font:600 clamp(24px,4vw,34px) 'Noto Serif SC',serif;color:#fff}
+.pet-icon-btn{width:27px;height:27px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;box-shadow:none}
+.pet-type-line{font-size:12px;color:#e5e7d9}.pet-type-line b{padding:0 5px;color:#c9b77f}
+.pet-mood{margin-top:19px;color:#e4dfc8;font-size:12px}.pet-mood span{color:#e7cf8c;margin-right:5px}
+.pet-upload-btn{margin-top:18px;padding:8px 13px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:11px;box-shadow:none}
+.pet-portrait-wrap{justify-self:center;text-align:center}
+.pet-portrait-ring{width:174px;height:174px;padding:7px;border-radius:50%;border:1px solid rgba(235,220,174,.65);background:rgba(255,255,255,.09);box-shadow:0 10px 35px rgba(0,0,0,.18)}
+.pet-portrait-img,.pet-portrait-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.pet-portrait-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#e8dfc8,#b6c0a7 75%);color:#53644f}
+.pet-portrait-placeholder span{font-size:64px;filter:drop-shadow(0 7px 5px rgba(40,50,38,.18))}
+.pet-portrait-placeholder small{font:600 7px 'DM Sans',sans-serif;letter-spacing:.16em;margin-top:5px}
+.pet-portrait-caption{display:block;margin-top:10px;font:8px 'DM Sans',sans-serif;letter-spacing:.22em;color:#e4dfc8}
+.pet-hero-deco{position:absolute;right:15px;top:10px;font-size:28px;color:#e6d49b;opacity:.7}
+.pet-section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 2px 12px}
+.pet-section-heading h3{font:600 19px 'Noto Serif SC',serif;color:#3e5141;margin-top:3px}
+.pet-section-heading>small{font-size:10px;color:#9a9d90}
+.pet-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pet-stat-card{padding:14px 15px 12px;background:#fffefa;border:1px solid #e9e6dc;border-radius:13px;min-width:0}
+.pet-stat-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pet-stat-icon{color:#829783;font-size:16px}.pet-stat-label{font-size:12px;color:#687467;flex:1}
+.pet-stat-head strong{font:600 16px 'DM Sans',sans-serif;color:#455747;white-space:nowrap}
+.pet-stat-head strong i{font-style:normal;font-size:9px;color:#a3a79d;margin-left:2px}
+.pet-stat-track{height:6px;border-radius:10px;background:#eeeee7;margin:12px 0 8px;overflow:hidden}
+.pet-stat-track span{display:block;height:100%;border-radius:10px;transition:width .35s}
+.pet-fill-affinity{background:linear-gradient(90deg,#c99a91,#d8b7a7)}.pet-fill-hunger{background:linear-gradient(90deg,#a9a96f,#7f9a76)}.pet-fill-clean{background:linear-gradient(90deg,#8da9a0,#a8c4b7)}
+.pet-stat-card>small{font-size:9px;color:#a0a397;line-height:1.5}
+.pet-actions-heading{margin-top:25px}
+.pet-actions-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pet-action-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:146px;padding:15px 16px;border-radius:13px;border:1px solid #e8e5db;background:#fffefa;color:#465648;box-shadow:0 4px 12px rgba(50,60,45,.035)}
+.pet-action-card:hover{transform:translateY(-2px);border-color:#c4cebd;color:#405a45;background:#fff}
+.pet-action-art{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#f0eee3;font-size:19px;margin-bottom:10px}
+.pet-action-title{font:600 14px 'Noto Serif SC',serif}
+.pet-action-card small{font-size:9px;color:#9a9e91;margin-top:5px;line-height:1.4;min-height:24px}
+.pet-action-card b{font:600 10px 'DM Sans',sans-serif;color:#829783;margin-top:auto;padding-top:10px;letter-spacing:.04em}
+.pet-action-feed .pet-action-art{background:#f7eee1}.pet-action-touch .pet-action-art{background:#f2e9e8}.pet-action-clean .pet-action-art{background:#eaf0ec}
+.pet-room-note{display:flex;gap:11px;align-items:flex-start;margin-top:17px;padding:13px 15px;border-radius:11px;background:#eeeee5;color:#82897d}
+.pet-room-note>span{color:#a99563;font-size:16px}.pet-room-note p{font-size:10px;line-height:1.7}.pet-room-note strong{color:#627360;font-size:11px}
+@media(max-width:600px){
+ #modal-pet.pet-modal{padding:0;align-items:stretch}
+ #modal-pet .pet-modal-box{width:100%;height:100dvh;max-height:100dvh;border-radius:0;border:0}
+ .pet-modal-top{padding:calc(13px + env(safe-area-inset-top)) 17px 12px}
+ .pet-modal-top h3{font-size:19px}
+ .pet-modal-body{padding:13px 13px calc(18px + env(safe-area-inset-bottom))!important;overflow-y:auto}
+ .pet-hero{grid-template-columns:minmax(0,1fr) 116px;gap:8px;min-height:180px;padding:19px 15px;border-radius:15px}
+ .pet-name-line h2{font-size:23px}.pet-type-line{font-size:10px}.pet-mood{font-size:10px;margin-top:14px}
+ .pet-upload-btn{font-size:10px;padding:7px 10px;margin-top:13px}
+ .pet-portrait-ring{width:108px;height:108px;padding:5px}
+ .pet-portrait-placeholder span{font-size:43px}.pet-portrait-placeholder small{font-size:5px}
+ .pet-portrait-caption{font-size:6px}
+ .pet-section-heading{margin:19px 2px 10px;align-items:end}.pet-section-heading h3{font-size:17px}.pet-section-heading>small{font-size:9px;text-align:right}
+ .pet-stats-grid{grid-template-columns:1fr;gap:7px}
+ .pet-stat-card{padding:11px 12px}
+ .pet-stat-head{flex-wrap:nowrap}.pet-stat-track{margin:8px 0 5px}
+ .pet-stat-card>small{font-size:9px}
+ .pet-actions-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .pet-action-card{min-height:132px;padding:11px 9px;border-radius:11px}
+ .pet-action-title{font-size:12px}.pet-action-card small{font-size:8px;min-height:31px}
+ .pet-action-art{width:31px;height:31px;font-size:17px;margin-bottom:8px}
+ .pet-room-note{margin-top:13px;padding:11px 12px}
+}
+@media(min-width:601px) and (max-width:820px){.pet-hero{grid-template-columns:1fr 165px}.pet-portrait-ring{width:145px;height:145px}}
+</style>
+
 </head>
 <body>
 
@@ -890,13 +968,13 @@ body{font-family:"DM Sans","PingFang SC",sans-serif!important;background:var(--p
     </div>
   </div>
 </div>
-<div class="modal" id="modal-pet">
-  <div class="modal-box" style="max-width:560px; background:#111a2e; border:1px solid var(--border-glow);">
-    <div class="modal-head">
-      <h3 style="color:var(--accent-cyan); font-family:'Cinzel',serif;">🐾 宠物养成</h3>
-      <button onclick="window.closeModal('modal-pet')">关闭</button>
+<div class="modal pet-modal" id="modal-pet">
+  <div class="modal-box pet-modal-box">
+    <div class="pet-modal-top">
+      <div><span class="pet-overline">HOGWARTS · MAGICAL CREATURES</span><h3>魔法宠物休息室</h3><p>MAGICAL COMPANION ROOM</p></div>
+      <button class="pet-close" onclick="window.closeModal('modal-pet')" aria-label="关闭">×</button>
     </div>
-    <div class="modal-body" id="pet-body" style="padding:20px; text-align:center;"></div>
+    <div class="modal-body pet-modal-body" id="pet-body"></div>
   </div>
 </div>
 <div class="modal" id="modal-npc">
@@ -1125,26 +1203,58 @@ if (!gameState.pet) {
 window.renderPet = () => {
   const box = $('pet-body');
   if (!box) return;
-  
-  // ★ 核心修复：防止 pet 对象或属性丢失导致渲染崩溃
-  if (!gameState.pet) {
-    gameState.pet = { name: '未命名宠物', type: '猫头鹰', image: '', affinity: 50, hunger: 100, cleanliness: 100 };
-  }
+  if (!gameState.pet) gameState.pet = {name:'未命名宠物',type:'猫头鹰',image:'',affinity:50,hunger:100,cleanliness:100};
   const p = gameState.pet;
-  if (typeof p.affinity !== 'number' || isNaN(p.affinity)) p.affinity = 50;
-  if (typeof p.hunger !== 'number' || isNaN(p.hunger)) p.hunger = 100;
-  if (typeof p.cleanliness !== 'number' || isNaN(p.cleanliness)) p.cleanliness = 100;
+  ['affinity','hunger','cleanliness'].forEach(k => {
+    if (typeof p[k] !== 'number' || isNaN(p[k])) p[k] = k === 'affinity' ? 50 : 100;
+    p[k] = Math.max(0,Math.min(100,p[k]));
+  });
   if (typeof p.type !== 'string') p.type = '猫头鹰';
-
-  const avatarHtml = p.image
-    ? `<img src="${p.image}" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border:3px solid var(--accent-blue); margin-bottom:10px;">`
-    : `<div style="width:120px; height:120px; border-radius:50%; border:3px dashed var(--accent-blue); display:inline-flex; align-items:center; justify-content:center; font-size:40px; margin-bottom:10px;">${p.type === '猫头鹰' ? '🦉' : (p.type === '猫' ? '🐱' : (p.type === '蟾蜍' ? '🐸' : '🐍'))}</div>`;
-
+  const icons = {'猫头鹰':'🦉','猫':'🐈','蟾蜍':'🐸','蛇':'🐍','老鼠':'🐁'};
+  const emoji = icons[p.type] || '🐾';
+  const avatar = p.image
+    ? `<img class="pet-portrait-img" src="${p.image}" alt="宠物照片">`
+    : `<div class="pet-portrait-placeholder"><span>${emoji}</span><small>YOUR MAGICAL COMPANION</small></div>`;
+  const stat = (key,label,sub,color,icon) => {
+    const val = Math.round(p[key]);
+    return `<div class="pet-stat-card"><div class="pet-stat-head"><span class="pet-stat-icon">${icon}</span><span class="pet-stat-label">${label}</span><strong>${val}<i>/100</i></strong></div><div class="pet-stat-track"><span class="${color}" style="width:${val}%"></span></div><small>${sub}</small></div>`;
+  };
+  const foodList = ['蜂蜜公爵经典糖果袋','巧克力蛙','黄油啤酒','巧克力'];
+  const food = foodList.find(x => (gameState.inventory || []).includes(x));
+  const mood = p.affinity >= 80 ? '很喜欢和你待在一起' : p.affinity >= 50 ? '正在慢慢熟悉你' : '还有些怕生，需要耐心';
+  const moodIcon = p.affinity >= 80 ? '✦' : p.affinity >= 50 ? '☾' : '♡';
   box.innerHTML = `
-    ${avatarHtml}
-    <div style="margin-bottom:12px;">
-      <button class="primary" style="padding:6px 12px; font-size:11px;" onclick="document.getElementById('pet-photo-input').click()">📷 上传宠物照片</button>
-      <input type="file" id="pet-photo-input" accept="image/*" style="display:none;" onchange="window.uploadPetPhoto(event)">
+    <section class="pet-hero">
+      <div class="pet-hero-copy"><span class="pet-kicker">YOUR LITTLE COMPANION</span><div class="pet-name-line"><h2>${esc(p.name || '未命名宠物')}</h2><button class="pet-icon-btn" onclick="window.renamePet()" title="修改名字">✎</button></div><div class="pet-type-line"><span>${emoji}</span> ${esc(p.type)} <b>·</b> 霍格沃茨伙伴</div><div class="pet-mood"><span>${moodIcon}</span> ${mood}</div><button class="pet-upload-btn" onclick="document.getElementById('pet-photo-input').click()">↥ 更换宠物照片</button><input type="file" id="pet-photo-input" accept="image/*" hidden onchange="window.uploadPetPhoto(event)"></div>
+      <div class="pet-portrait-wrap"><div class="pet-portrait-ring">${avatar}</div><span class="pet-portrait-caption">MAGICALLY YOURS</span></div>
+      <div class="pet-hero-deco">✧</div>
+    </section>
+    <div class="pet-section-heading"><div><span>COMPANION CARE</span><h3>今日状态</h3></div><small>悉心照料，让羁绊慢慢生长</small></div>
+    <section class="pet-stats-grid">
+      ${stat('affinity','亲密度','你们之间的信任与默契','pet-fill-affinity','♡')}
+      ${stat('hunger','饱食度',p.hunger < 30 ? '它好像饿了，记得准备食物' : '保持好胃口，才有好心情','pet-fill-hunger','♨')}
+      ${stat('cleanliness','清洁度',p.cleanliness < 30 ? '需要一次舒服的清洁' : '干干净净，精神十足','pet-fill-clean','✧')}
+    </section>
+    <div class="pet-section-heading pet-actions-heading"><div><span>A LITTLE TIME TOGETHER</span><h3>陪伴时刻</h3></div><small>选择一项互动</small></div>
+    <section class="pet-actions-grid">
+      <button class="pet-action-card pet-action-feed" onclick="window.feedPet()"><span class="pet-action-art">🍬</span><span class="pet-action-title">分享点心</span><small>${food ? '背包里有 ' + esc(food) : '需要准备宠物喜欢的食物'}</small><b>喂食 ↗</b></button>
+      <button class="pet-action-card pet-action-touch" onclick="window.petPet()"><span class="pet-action-art">🤍</span><span class="pet-action-title">温柔抚摸</span><small>花一点时间陪伴它</small><b>抚摸 ↗</b></button>
+      <button class="pet-action-card pet-action-clean" onclick="window.cleanPet()"><span class="pet-action-art">🫧</span><span class="pet-action-title">清理打理</span><small>让它恢复清爽状态</small><b>清洁 ↗</b></button>
+    </section>
+    <div class="pet-room-note"><span>✦</span><p><strong>照料小贴士</strong><br>宠物喜欢规律的陪伴。分享食物能提升亲密度与饱食度，抚摸能增进感情，清洁则能让它保持舒适。你们的关系会随着每一次相处逐渐加深。</p></div>
+  `;
+};
+window.renamePet = () => {
+  const current = gameState.pet && gameState.pet.name || '未命名宠物';
+  const next = prompt('给你的魔法伙伴取一个新名字：', current);
+  if (next === null) return;
+  const name = next.trim().slice(0,24);
+  if (!name) return alert('名字不能为空。');
+  gameState.pet.name = name;
+  LS.set('hp_state',gameState);
+  window.renderPet();
+};
+window.uploadPetPhoto(event)">
     </div>
     <div style="font-size:16px; font-weight:600; color:var(--accent-cyan); margin-bottom:4px;">${esc(p.name || '未命名宠物')}</div>
     <div style="font-size:12px; color:var(--text-dim); margin-bottom:16px;">种类：${esc(p.type)}</div>
