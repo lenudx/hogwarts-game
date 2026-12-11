@@ -14,17 +14,808 @@
     {id:'laurel-manor',name:'月桂丘小庄园',address:'英格兰，威尔特郡，月桂丘小庄园，私人车道尽头',price:1000,size:'乡绅级小庄园',rooms:'五间卧室 · 两间浴室 · 地窖 · 马厩 · 温室 · 园丁小屋',tag:'私人小庄园',environment:'威尔特郡起伏绿地中，石墙围出车道和草坪，门前有喷泉和修剪整齐的月桂篱，屋后是果园和温室。远离村庄，安静、私密，能看到大片天空。',layout:'一层门厅、客厅、餐厅、厨房、书房；二层五间卧室和两间浴室；地窖有酒窖和储藏室；屋侧有马厩、温室和园丁小屋。',style:'乔治式石宅，深绿色大门，锻铁门，常春藤爬满侧墙。乡绅级别的小庄园，从贫到富梯度里的最富一档，但不是原著任何角色的庄园。',image:'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1000',source:'',imageAlt:'乔治式乡间小庄园'}
   ];
   const FURNITURE = [
-    {id:'sofa',name:'天鹅绒双人沙发',room:'客厅',price:12,icon:'🛋️',desc:'适合两个人并肩坐下。'},
-    {id:'fireplace',name:'壁炉与壁炉架',room:'客厅',price:18,icon:'🔥',desc:'冬夜里让整个房间暖起来。'},
-    {id:'bookshelf',name:'深胡桃木书架',room:'客厅',price:9,icon:'📚',desc:'可以收纳书籍与纪念品。'},
-    {id:'dining',name:'四人餐桌',room:'餐厅',price:14,icon:'🍽️',desc:'留出一起吃饭的位置。'},
-    {id:'bed',name:'雕花双人床',room:'卧室',price:20,icon:'🛏️',desc:'柔软床垫与厚实床帐。'},
-    {id:'desk',name:'黄铜台灯书桌',room:'卧室',price:8,icon:'🪑',desc:'适合阅读、写信与整理日记。'},
-    {id:'plant',name:'魔法盆栽组合',room:'窗边',price:6,icon:'🪴',desc:'会随季节开花的小型植物。'},
-    {id:'petbed',name:'宠物软垫与玩具',room:'宠物角',price:7,icon:'🐾',desc:'给小动物留一个专属位置。'},
-    {id:'kitchen',name:'铜制魔法炊具',room:'厨房',price:16,icon:'🥘',desc:'能自动搅拌与控温的炊具。'},
-    {id:'bath',name:'黄铜泡澡浴缸',room:'浴室',price:22,icon:'🛁',desc:'带有恒温与清洁咒的浴缸。'}
-  ];
+  {
+    "id": "furn-001",
+    "category": "睡眠类",
+    "name": "铁架单人床",
+    "desc": "掉漆的铁管床架，床垫塌陷，翻身会吱呀响。",
+    "price": 8,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-002",
+    "category": "睡眠类",
+    "name": "箱式弹簧床座（divan）",
+    "desc": "1990年代英国出租房常见的无床架床座，面料起球。",
+    "price": 12,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-003",
+    "category": "睡眠类",
+    "name": "松木双人床架",
+    "desc": "厚实松木框架，床头有简单车木装饰，用久了会松。",
+    "price": 22,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-004",
+    "category": "睡眠类",
+    "name": "铸铁床架",
+    "desc": "床柱带球形装饰，刷黑漆，冬天碰到会冰手。",
+    "price": 28,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-005",
+    "category": "睡眠类",
+    "name": "黄铜床架",
+    "desc": "擦得发亮的黄铜管床架，床头板有弧形装饰，显得体面。",
+    "price": 55,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-006",
+    "category": "睡眠类",
+    "name": "四柱床",
+    "desc": "红木床柱配亚麻帷幔，帷幔可拉合，挡光也挡风。",
+    "price": 130,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-007",
+    "category": "睡眠类",
+    "name": "箱式储物床",
+    "desc": "床座下带两个大抽屉，塞被褥和换季衣物。",
+    "price": 42,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-008",
+    "category": "睡眠类",
+    "name": "折叠行军床",
+    "desc": "铁架帆布床，收起来靠墙，给临时留宿的人用。",
+    "price": 10,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-009",
+    "category": "睡眠类",
+    "name": "婴儿摇篮",
+    "desc": "编藤篮配木摇架，篮边挂着一串会轻轻响的银铃。",
+    "price": 35,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-010",
+    "category": "睡眠类",
+    "name": "吊床",
+    "desc": "粗棉绳编的网兜床，两头系在墙钩上，夏天搬到窗边睡。",
+    "price": 18,
+    "icon": "🛏️"
+  },
+  {
+    "id": "furn-011",
+    "category": "储物类",
+    "name": "松木五斗柜",
+    "desc": "五层抽屉，木滑轨拉起来发涩，抽屉底常塞着旧信。",
+    "price": 24,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-012",
+    "category": "储物类",
+    "name": "两门刨花板衣柜",
+    "desc": "白色贴皮，柜门内侧贴一面全身镜。",
+    "price": 18,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-013",
+    "category": "储物类",
+    "name": "橡木大衣柜",
+    "desc": "深色橡木，带雕花顶檐，柜门很重，合上会闷响。",
+    "price": 95,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-014",
+    "category": "储物类",
+    "name": "木箱",
+    "desc": "装货用的旧木箱，盖子合不严，当凳子也当柜子。",
+    "price": 5,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-015",
+    "category": "储物类",
+    "name": "床尾毯箱",
+    "desc": "松木长箱，箱盖内侧贴着一张褪色的种子目录。",
+    "price": 22,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-016",
+    "category": "储物类",
+    "name": "高窄五斗柜",
+    "desc": "白色贴皮配木纹面板，省空间，适合窄墙。",
+    "price": 20,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-017",
+    "category": "储物类",
+    "name": "床下收纳盒",
+    "desc": "带轮扁铁盒，塞在床底，拉出来全是灰。",
+    "price": 6,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-018",
+    "category": "储物类",
+    "name": "墙角置物架",
+    "desc": "四层三角架，塞在墙角放小物件和盆栽。",
+    "price": 12,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-019",
+    "category": "储物类",
+    "name": "开放式松木搁架",
+    "desc": "没背板的松木架，摆陶瓷罐、茶杯和食谱。",
+    "price": 16,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-020",
+    "category": "储物类",
+    "name": "玻璃门展示柜",
+    "desc": "深色木框配玻璃门，里面摆瓷盘和银器。",
+    "price": 65,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-021",
+    "category": "储物类",
+    "name": "嵌入式书架",
+    "desc": "从地板到天花板的木架，塞满旧书和卷轴。",
+    "price": 80,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-022",
+    "category": "储物类",
+    "name": "门厅边桌",
+    "desc": "窄深色木桌，桌面放银托盘和名片碗。",
+    "price": 28,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-023",
+    "category": "储物类",
+    "name": "伞架",
+    "desc": "黄铜或木制圆筒，插着几把旧伞和一根手杖。",
+    "price": 15,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-024",
+    "category": "储物类",
+    "name": "衣帽架",
+    "desc": "木柱带弯钩，挂斗篷、围巾和帽子。",
+    "price": 12,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-025",
+    "category": "储物类",
+    "name": "鞋柜",
+    "desc": "矮木柜，柜门是百叶，里面常有一股皮革味。",
+    "price": 18,
+    "icon": "🗄️"
+  },
+  {
+    "id": "furn-026",
+    "category": "座椅类",
+    "name": "温莎椅",
+    "desc": "整块厚木坐板，梯背横档，坐久了硌人但结实。",
+    "price": 12,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-027",
+    "category": "座椅类",
+    "name": "梯背椅",
+    "desc": "椅背横档磨得发亮，配长餐桌最顺手。",
+    "price": 10,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-028",
+    "category": "座椅类",
+    "name": "车木靠背椅",
+    "desc": "细车木腿配软包坐面，1990年代目录款。",
+    "price": 22,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-029",
+    "category": "座椅类",
+    "name": "叠放椅",
+    "desc": "轻便木椅，不用时叠起来靠墙，省地方。",
+    "price": 8,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-030",
+    "category": "座椅类",
+    "name": "编藤扶手椅",
+    "desc": "藤编靠背配碎花坐垫，放在窗边晒太阳。",
+    "price": 24,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-031",
+    "category": "座椅类",
+    "name": "翼背椅",
+    "desc": "高靠背带两侧“耳朵”，挡风，壁炉边标配。",
+    "price": 68,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-032",
+    "category": "座椅类",
+    "name": "仿皮双人沙发",
+    "desc": "深棕色仿皮，扶手裂口用胶带粘过。",
+    "price": 18,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-033",
+    "category": "座椅类",
+    "name": "布艺双人沙发",
+    "desc": "浅色布套可拆洗，坐垫偏软，下陷明显。",
+    "price": 42,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-034",
+    "category": "座椅类",
+    "name": "深色皮革扶手椅",
+    "desc": "厚牛皮配黄铜铆钉，坐下去有皮革味。",
+    "price": 88,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-035",
+    "category": "座椅类",
+    "name": "储物脚凳",
+    "desc": "布面方凳，掀开盖子里面塞毯子和杂志。",
+    "price": 16,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-036",
+    "category": "座椅类",
+    "name": "长凳",
+    "desc": "厚木板配粗腿，放壁炉边或餐桌旁，能坐也能堆东西。",
+    "price": 18,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-037",
+    "category": "座椅类",
+    "name": "摇椅",
+    "desc": "木摇椅配藤编坐面，晚上坐着会自己轻轻晃。",
+    "price": 36,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-038",
+    "category": "座椅类",
+    "name": "蒲团",
+    "desc": "厚棉布套填碎泡沫，扔在地上当临时座位。",
+    "price": 8,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-039",
+    "category": "座椅类",
+    "name": "厨房高脚凳",
+    "desc": "木圆凳，坐面有烫痕，放在操作台边。",
+    "price": 10,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-040",
+    "category": "座椅类",
+    "name": "花园折叠椅",
+    "desc": "铁架帆布椅，夏天搬到院子里，收起来靠墙。",
+    "price": 14,
+    "icon": "🪑"
+  },
+  {
+    "id": "furn-041",
+    "category": "桌几类",
+    "name": "厚木板长餐桌",
+    "desc": "粗桌腿，表面全是划痕和烫印，传了几代。",
+    "price": 48,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-042",
+    "category": "桌几类",
+    "name": "松木圆餐桌",
+    "desc": "桌面可拉开加一块板，来客人时变长桌。",
+    "price": 35,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-043",
+    "category": "桌几类",
+    "name": "折叠餐桌",
+    "desc": "浅木色薄桌面，平时靠墙，吃饭时支起来。",
+    "price": 14,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-044",
+    "category": "桌几类",
+    "name": "乔治式长餐桌",
+    "desc": "红木桌面配车木腿，可拼拆，正式宴客用。",
+    "price": 180,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-045",
+    "category": "桌几类",
+    "name": "咖啡桌",
+    "desc": "深色木厚桌面，边角磕碰后露白。",
+    "price": 25,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-046",
+    "category": "桌几类",
+    "name": "玻璃面咖啡桌",
+    "desc": "钢架配厚玻璃，擦起来方便，但容易留指纹。",
+    "price": 38,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-047",
+    "category": "桌几类",
+    "name": "仿木纹贴皮茶几",
+    "desc": "边角磕碰后露出刨花板，垫一块布遮丑。",
+    "price": 12,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-048",
+    "category": "桌几类",
+    "name": "边桌",
+    "desc": "小圆桌或方桌，放台灯、茶杯和眼镜。",
+    "price": 15,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-049",
+    "category": "桌几类",
+    "name": "书桌",
+    "desc": "深色木桌面有墨渍，抽屉里塞着旧羽毛笔。",
+    "price": 32,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-050",
+    "category": "桌几类",
+    "name": "大班台式书桌",
+    "desc": "宽桌面铺绿色皮革，配黄铜拉手，坐后面显得有分量。",
+    "price": 145,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-051",
+    "category": "桌几类",
+    "name": "梳妆台",
+    "desc": "带三面镜，抽屉里塞着发卡和旧香水瓶。",
+    "price": 55,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-052",
+    "category": "桌几类",
+    "name": "床头柜",
+    "desc": "小木柜或小圆桌，放水杯、书和闹钟。",
+    "price": 12,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-053",
+    "category": "桌几类",
+    "name": "缝纫桌",
+    "desc": "带踏板的旧木桌，桌面能翻开，里面全是线轴。",
+    "price": 42,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-054",
+    "category": "桌几类",
+    "name": "熨衣板",
+    "desc": "折叠铁架配布面，用完靠墙，常被当成临时置物架。",
+    "price": 8,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-055",
+    "category": "桌几类",
+    "name": "折叠牌桌",
+    "desc": "绿色绒面方桌，四角有放杯子的凹槽，打牌专用。",
+    "price": 30,
+    "icon": "🪵"
+  },
+  {
+    "id": "furn-056",
+    "category": "厨房与餐厅类",
+    "name": "铸铁灶（range cooker）",
+    "desc": "老式大铁灶，兼做取暖，灶边常年坐着一把水壶。",
+    "price": 110,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-057",
+    "category": "厨房与餐厅类",
+    "name": "白色贴皮橱柜",
+    "desc": "台面仿石纹，柜门合不严，铰链会松。",
+    "price": 25,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-058",
+    "category": "厨房与餐厅类",
+    "name": "哑光深色橱柜",
+    "desc": "深灰或深木纹柜门，配石材台面，铜锅挂在上方。",
+    "price": 95,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-059",
+    "category": "厨房与餐厅类",
+    "name": "贝壳边水槽（butler sink）",
+    "desc": "白色陶瓷大单槽，嵌在松木台面里。",
+    "price": 52,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-060",
+    "category": "厨房与餐厅类",
+    "name": "松木搁板",
+    "desc": "开放式厚木板，摆陶瓷罐、茶杯和食谱。",
+    "price": 12,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-061",
+    "category": "厨房与餐厅类",
+    "name": "挂杆",
+    "desc": "铁杆配S钩，挂锅铲、杯子和抹布。",
+    "price": 8,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-062",
+    "category": "厨房与餐厅类",
+    "name": "餐具柜（dresser）",
+    "desc": "上层开放式摆盘，下层柜门塞桌布。",
+    "price": 65,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-063",
+    "category": "厨房与餐厅类",
+    "name": "乔治式餐具柜（sideboard）",
+    "desc": "红木长柜，柜面摆银烛台，抽屉里是餐具。",
+    "price": 150,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-064",
+    "category": "厨房与餐厅类",
+    "name": "酒架",
+    "desc": "木格架，斜放在地窖或墙角，塞着落灰的酒瓶。",
+    "price": 20,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-065",
+    "category": "厨房与餐厅类",
+    "name": "面包箱",
+    "desc": "木制翻盖箱，里面常有一块硬面包和一把面包刀。",
+    "price": 9,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-066",
+    "category": "厨房与餐厅类",
+    "name": "垃圾桶",
+    "desc": "铁皮或塑料脚踏桶，盖子合上会“咔”一声。",
+    "price": 5,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-067",
+    "category": "厨房与餐厅类",
+    "name": "食品柜",
+    "desc": "带透气孔的木柜，门上有纱网，防虫也防地精。",
+    "price": 30,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-068",
+    "category": "厨房与餐厅类",
+    "name": "厨房推车",
+    "desc": "三层铁架带轮，放蔬菜、锅和调料罐。",
+    "price": 18,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-069",
+    "category": "厨房与餐厅类",
+    "name": "茶具托盘",
+    "desc": "木托盘上摆茶壶、奶盅和两只杯子，端进客厅用。",
+    "price": 14,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-070",
+    "category": "厨房与餐厅类",
+    "name": "烛台",
+    "desc": "铜或银质，插着用了一半的蜡烛，蜡油滴在桌布上。",
+    "price": 18,
+    "icon": "🍽️"
+  },
+  {
+    "id": "furn-071",
+    "category": "照明与装饰",
+    "name": "裸灯泡",
+    "desc": "一根电线垂下来，没有灯罩，开关是拉线。",
+    "price": 3,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-072",
+    "category": "照明与装饰",
+    "name": "布灯罩台灯",
+    "desc": "暖光，灯罩边缘泛黄，放在床头或边桌上。",
+    "price": 16,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-073",
+    "category": "照明与装饰",
+    "name": "黄铜壁灯",
+    "desc": "小灯罩朝上，光线打在墙上，显得屋子暖和。",
+    "price": 32,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-074",
+    "category": "照明与装饰",
+    "name": "水晶吊灯",
+    "desc": "成串玻璃坠子，开灯后满屋碎光，擦起来极麻烦。",
+    "price": 160,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-075",
+    "category": "照明与装饰",
+    "name": "壁炉围栏",
+    "desc": "黄铜细杆围住炉前，防止火星蹦出来。",
+    "price": 35,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-076",
+    "category": "照明与装饰",
+    "name": "壁炉台",
+    "desc": "石或木制窄台，摆瓷盘、烛台和一张小像。",
+    "price": 38,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-077",
+    "category": "照明与装饰",
+    "name": "镀金框镜子",
+    "desc": "挂在门厅或客厅，镜面有斑点，框角掉金粉。",
+    "price": 42,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-078",
+    "category": "照明与装饰",
+    "name": "肖像画框",
+    "desc": "空画框或普通风景画，人物偶尔会打哈欠。",
+    "price": 26,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-079",
+    "category": "照明与装饰",
+    "name": "挂钟",
+    "desc": "木壳圆钟，指针有时会自己跳一下。",
+    "price": 22,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-080",
+    "category": "照明与装饰",
+    "name": "落地钟",
+    "desc": "高木壳钟，钟摆很重，整点报时会吓人一跳。",
+    "price": 125,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-081",
+    "category": "照明与装饰",
+    "name": "魔法钟",
+    "desc": "表盘上多根指针写着“家”“学校”“危险”，不指时间。",
+    "price": 190,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-082",
+    "category": "照明与装饰",
+    "name": "盆栽架",
+    "desc": "三层木架，摆天竺葵、常春藤和会动的草药。",
+    "price": 24,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-083",
+    "category": "照明与装饰",
+    "name": "窗帘",
+    "desc": "印花棉布带衬里，拉上后屋里暗一半。",
+    "price": 15,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-084",
+    "category": "照明与装饰",
+    "name": "卷帘",
+    "desc": "浅色布卷帘，拉绳一拽就上去，省空间。",
+    "price": 12,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-085",
+    "category": "照明与装饰",
+    "name": "东方地毯",
+    "desc": "深红或深蓝底，花纹磨得发白，边缘起毛。",
+    "price": 48,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-086",
+    "category": "照明与装饰",
+    "name": "碎布地毯（rag rug）",
+    "desc": "手织长条，铺在床边或灶前，踩上去很软。",
+    "price": 14,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-087",
+    "category": "照明与装饰",
+    "name": "剑麻地毯",
+    "desc": "浅色粗纤维，耐磨，但扎脚。",
+    "price": 22,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-088",
+    "category": "照明与装饰",
+    "name": "门垫",
+    "desc": "椰棕粗垫，印着“欢迎”或一只歪扭的猫。",
+    "price": 7,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-089",
+    "category": "照明与装饰",
+    "name": "照片墙",
+    "desc": "大小不一的木框，挂满楼梯墙，照片里的人偶尔换位置。",
+    "price": 35,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-090",
+    "category": "照明与装饰",
+    "name": "标本架",
+    "desc": "玻璃罩里摆着甲虫、羽毛和一块“龙鳞”。",
+    "price": 65,
+    "icon": "💡"
+  },
+  {
+    "id": "furn-091",
+    "category": "特殊与杂项",
+    "name": "会自己合盖的木箱",
+    "desc": "旧木箱，盖子会趁人伸手时“啪”地合上。",
+    "price": 28,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-092",
+    "category": "特殊与杂项",
+    "name": "追人茶壶",
+    "desc": "陶壶，倒完茶会自己跳回托盘，偶尔追着人倒。",
+    "price": 42,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-093",
+    "category": "特殊与杂项",
+    "name": "自卷地毯",
+    "desc": "地毯边缘会自己卷起来，绊脚，早上尤其明显。",
+    "price": 36,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-094",
+    "category": "特殊与杂项",
+    "name": "打瞌睡提灯",
+    "desc": "门口挂灯，没人时会变暗，有人靠近才亮。",
+    "price": 32,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-095",
+    "category": "特殊与杂项",
+    "name": "乌鸦门环",
+    "desc": "铜制乌鸦头，敲门时它会哑着嗓子问口令。",
+    "price": 55,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-096",
+    "category": "特殊与杂项",
+    "name": "魔法穿衣镜",
+    "desc": "会点评衣服，心情好夸两句，心情差直接说“换掉”。",
+    "price": 115,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-097",
+    "category": "特殊与杂项",
+    "name": "会吵架的肖像",
+    "desc": "两幅小肖像挂得太近，半夜会互相指责。",
+    "price": 75,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-098",
+    "category": "特殊与杂项",
+    "name": "魁地奇练习桩",
+    "desc": "后院木桩，被游走球砸得坑坑洼洼。",
+    "price": 30,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-099",
+    "category": "特殊与杂项",
+    "name": "扫帚架",
+    "desc": "门后木架，横杆上搁着扫帚和一把旧伞。",
+    "price": 15,
+    "icon": "✨"
+  },
+  {
+    "id": "furn-100",
+    "category": "特殊与杂项",
+    "name": "魔宠睡篮",
+    "desc": "编藤圆篮，垫旧毯子，篮边有抓痕和几根羽毛。",
+    "price": 22,
+    "icon": "✨"
+  }
+];
+  const LEGACY_FURNITURE = [{"id":"sofa","name":"旧版天鹅绒双人沙发","category":"旧版家具","icon":"🛋️","desc":"旧存档家具，继续保留。","price":0},{"id":"fireplace","name":"旧版壁炉与壁炉架","category":"旧版家具","icon":"🔥","desc":"旧存档家具，继续保留。","price":0},{"id":"bookshelf","name":"旧版深胡桃木书架","category":"旧版家具","icon":"📚","desc":"旧存档家具，继续保留。","price":0},{"id":"dining","name":"旧版四人餐桌","category":"旧版家具","icon":"🍽️","desc":"旧存档家具，继续保留。","price":0},{"id":"bed","name":"旧版雕花双人床","category":"旧版家具","icon":"🛏️","desc":"旧存档家具，继续保留。","price":0},{"id":"desk","name":"旧版黄铜台灯书桌","category":"旧版家具","icon":"🪑","desc":"旧存档家具，继续保留。","price":0},{"id":"plant","name":"旧版魔法盆栽组合","category":"旧版家具","icon":"🪴","desc":"旧存档家具，继续保留。","price":0},{"id":"petbed","name":"旧版宠物软垫与玩具","category":"旧版家具","icon":"🐾","desc":"旧存档家具，继续保留。","price":0},{"id":"kitchen","name":"旧版铜制魔法炊具","category":"旧版家具","icon":"🥘","desc":"旧存档家具，继续保留。","price":0},{"id":"bath","name":"旧版黄铜泡澡浴缸","category":"旧版家具","icon":"🛁","desc":"旧存档家具，继续保留。","price":0}];
   const RECIPES = [
     {id:'stew',name:'香草炖菜',icon:'🥘',price:2,desc:'慢火炖煮的蔬菜与香料。'},
     {id:'pie',name:'肉馅派与烤土豆',icon:'🥧',price:3,desc:'适合一家人围桌分享的晚餐。'},
@@ -33,7 +824,7 @@
   ];
   let activeTab = 'rooms';
   const homeStyle=document.createElement('style');
-  homeStyle.textContent='.ph-owned-homes{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 2px}.ph-owned-homes>b{font-size:12px;color:var(--text-dim);margin-right:4px}.ph-property-detail{display:grid;gap:6px;margin:10px 0;padding:10px 12px;background:rgba(120,110,90,.07);border-radius:10px}.ph-property-detail p{font-size:11px;line-height:1.65;color:var(--text-dim)}.ph-property-detail b{color:var(--text-main)}.ph-house-image small{display:block;max-width:680px;margin-top:8px;color:#fff;line-height:1.6;font-size:11px}#ph-partner-select{min-width:0;flex:1;padding:9px;border:1px solid var(--border-dim);border-radius:9px;background:var(--bg-mid);color:var(--text-main)}';
+  homeStyle.textContent='.ph-owned-furniture{display:grid;gap:7px;margin:8px 0 18px}.ph-owned-mark{font-size:10px;color:var(--text-dim);white-space:nowrap}.ph-furniture-category{margin:16px 0}.ph-furniture-category .ph-section-heading h4{margin:0}.ph-furniture-item{min-width:0}.ph-owned-homes{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px 2px}.ph-owned-homes>b{font-size:12px;color:var(--text-dim);margin-right:4px}.ph-property-detail{display:grid;gap:6px;margin:10px 0;padding:10px 12px;background:rgba(120,110,90,.07);border-radius:10px}.ph-property-detail p{font-size:11px;line-height:1.65;color:var(--text-dim)}.ph-property-detail b{color:var(--text-main)}.ph-house-image small{display:block;max-width:680px;margin-top:8px;color:#fff;line-height:1.6;font-size:11px}#ph-partner-select{min-width:0;flex:1;padding:9px;border:1px solid var(--border-dim);border-radius:9px;background:var(--bg-mid);color:var(--text-main)}';
   if(!document.getElementById('personal-home-extra-style')){homeStyle.id='personal-home-extra-style';document.head.appendChild(homeStyle);}
   const $ = id => document.getElementById(id);
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -118,13 +909,17 @@
   window.personalHomeTab=function(tab){activeTab=tab;window.renderPersonalHome();};
   window.switchPersonalHome=function(id){const h=ensure(),home=h.houses.find(x=>x.id===id);if(!home)return;h.activeHouseId=home.id;h.locationId=home.locationId;h.address=home.address||((LOCATIONS.find(p=>p.id===home.locationId)||{}).address||'');save();activeTab='rooms';window.renderPersonalHome();};
   function renderRooms(h,p){
-    const currentHome=h.houses.find(x=>x.id===h.activeHouseId)||h.houses[0]||h;
-    const placed=(currentHome.furniture||h.furniture).map(id=>FURNITURE.find(x=>x.id===id)).filter(Boolean);
-    const furniture=FURNITURE.filter(x=>!(currentHome.furniture||[]).includes(x.id)).map(x=>'<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.room)+' · '+esc(x.desc)+'</small></div><strong>'+x.price+' G</strong><button onclick="window.buyHomeFurniture(\''+x.id+'\')" '+(gold()<x.price?'disabled':'')+'>添置</button></div>').join('');
-    const roomGroups={};
-    placed.forEach(x=>{(roomGroups[x.room]||(roomGroups[x.room]=[])).push(x);});
-    const roomHtml=Object.keys(roomGroups).map(room=>'<div class="ph-room"><div class="ph-room-title">'+esc(room)+'</div><div class="ph-room-items">'+roomGroups[room].map(x=>'<span>'+x.icon+' '+esc(x.name)+'</span>').join('')+'</div></div>').join('');
-    return '<div class="ph-content-heading"><div><h3>房间与装修</h3><small>MAKE THIS PLACE YOURS</small></div><span>'+placed.length+' 件家具</span></div><div class="ph-layout-card"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy"><div><b>住宅平面参考</b><p>'+esc(p.rooms)+'。房间按户型开放，家具可持续添置。</p></div></div><div class="ph-room-preview">'+(roomHtml||'<div class="ph-empty">房间还空着。挑几件家具，让它慢慢有家的样子。</div>')+'</div><div class="ph-content-heading"><div><h3>家具目录</h3><small>FURNITURE & DECOR</small></div><span>购买后永久收纳</span></div><div class="ph-furniture-grid">'+furniture+'</div>';
+    const home=h.houses.find(x=>x.id===h.activeHouseId)||h.houses[0]||h;
+    const ownedIds=home.furniture||h.furniture||[];
+    const all=FURNITURE.concat(LEGACY_FURNITURE);
+    const owned=ownedIds.map(id=>all.find(x=>x.id===id)).filter(Boolean);
+    const categories=['睡眠类','储物类','座椅类','桌几类','厨房与餐厅类','照明与装饰','特殊与杂项'];
+    const ownedHtml=owned.length?'<div class="ph-owned-furniture">'+owned.map(x=>'<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.category)+' · '+esc(x.desc)+'</small></div><span class="ph-owned-mark">已拥有</span></div>').join('')+'</div>':'<div class="ph-empty">这处住宅还没有添置家具。所有家具都可以自由组合，不限制房型或房间。</div>';
+    const catalog=categories.map(category=>{
+      const rows=FURNITURE.filter(x=>x.category===category&&!ownedIds.includes(x.id));
+      return rows.length?'<section class="ph-furniture-category"><div class="ph-section-heading"><div><h4>'+category+'</h4><small>FURNITURE COLLECTION</small></div><span>'+rows.length+' 件</span></div><div class="ph-furniture-grid">'+rows.map(x=>'<div class="ph-furniture-item"><span class="ph-furniture-icon">'+x.icon+'</span><div><b>'+esc(x.name)+'</b><small>'+esc(x.desc)+'</small></div><strong>'+x.price+' G</strong><button onclick="window.buyHomeFurniture(&quot;'+x.id+'&quot;)" '+(gold()<x.price?'disabled':'')+'>添置</button></div>').join('')+'</div></section>':'';
+    }).join('');
+    return '<div class="ph-content-heading"><div><h3>家具与陈设</h3><small>100 PIECES · MIX & MATCH FREELY</small></div><span>'+owned.length+' 件已拥有</span></div><div class="ph-layout-card"><img src="'+p.image+'" alt="'+esc(p.imageAlt)+'" loading="lazy"><div><b>自由布置，不限房型</b><p>家具不绑定卧室、客厅或厨房，也不受住宅户型限制。无论阁楼还是庄园，都可以按自己的喜好自由添置与组合；贫富差异体现在材质、配套程度和修补痕迹。</p></div></div><div class="ph-content-heading"><div><h3>当前住宅已拥有</h3><small>YOUR COLLECTION</small></div></div>'+ownedHtml+'<div class="ph-content-heading"><div><h3>全部家具目录</h3><small>100 ITEMS · SEVEN CATEGORIES</small></div><span>余额 '+goldText()+'</span></div>'+catalog;
   }
   window.buyHomeFurniture=function(id){
     const item=FURNITURE.find(x=>x.id===id),h=ensure(),home=h.houses.find(x=>x.id===h.activeHouseId)||h;if(!item||!h.owned||(home.furniture||[]).includes(id))return;
