@@ -1,0 +1,16 @@
+{
+  "appId": "com.arcanova.wizardingworld",
+  "appName": "Arcanova",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0B211A",
+      "showSpinner": false
+    }
+  }
+}
