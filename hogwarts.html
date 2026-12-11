@@ -3202,131 +3202,81 @@ function getGiftReaction(charName, itemName) {
 }
 // ==================== 兑换码系统 ====================
 const REDEEM_CODES = {
-  'Raine': { galleons: 10000, desc: '神秘创始人的馈赠' },
-  'Hogwarts': { galleons: 5000, desc: '霍格沃茨入学大礼包' },
-  'Magic': { galleons: 1000, desc: '魔法学徒津贴' },
-  'Gryffindor': { galleons: 500, desc: '格兰芬多公共休息室基金' }
+  'Raine': { galleons: 10000, desc: 'Raine 的专属馈赠' }
 };
 
-// ==================== 卡密系统 ====================
-// ==================== 卡密系统（兼容作者后门） ====================
+// ==================== 口令兑换 ====================
 window.redeemCode = () => {
   const input = $('redeem-code-input');
   const status = $('redeem-status');
-  if (!input || !status) return; 
-  const code = input.value.trim();
-  
-  if (!code) { status.innerHTML = '<span style="color:#ff3b30;">请输入卡密</span>'; return; }
-
-  // ==================== 🛠️ 开发者专属后台 ====================
-  if (code === '莱茵' || code === '塔斯维尔') {
-    if (!gameState.characters) gameState.characters = {};
-    if (!gameState.relationsTags) gameState.relationsTags = {};
-    if (!gameState.courseProgress) gameState.courseProgress = {};
-    if (!gameState.stats) gameState.stats = {};
-
-    let menu = `👑 欢迎回来，开发者！请选择要修改的内容（输入序号）：\n\n` +
-               `1. 所有课程进度拉满 (100)\n` +
-               `2. 所有属性拉满 (100)\n` +
-               `3. 无限金币 (999999)\n` +
-               `4. 所有好感度拉满 (1000)\n` +
-               `5. 自由修改单项属性\n` +
-               `6. 解锁全部物品\n` +
-               `7. 取消`;
-
-    let choice = prompt(menu);
-    if (!choice) return;
-
-    switch(choice.trim()) {
-      case '1': {
-        const allCourses = ['魔药学', '魔咒学', '魔法史', '变形术', '草药学', '天文学', '黑魔法防御术', '飞行课'];
-        allCourses.forEach(c => { gameState.courseProgress[c] = 100; });
-        window.pushDisplay('system', '👑 管理员操作：所有课程进度已拉满 (100)');
-        break;
-      }
-      case '2':
-        ['mana', 'stamina', 'charm', 'agility', 'social', 'intellect'].forEach(k => {
-          if (gameState.stats[k] !== undefined) gameState.stats[k] = 100;
-        });
-        gameState.stats.maxMana = 100; gameState.stats.maxStamina = 100;
-        window.pushDisplay('system', '👑 管理员操作：所有属性已拉满 (100)');
-        break;
-      case '3':
-        gameState.stats.galleons = 999999;
-        window.pushDisplay('system', '👑 管理员操作：金币已修改为 999999');
-        break;
-      case '4':
-        Object.keys(gameState.relations).forEach(k => { gameState.relations[k] = 1000; });
-        window.pushDisplay('system', '👑 管理员操作：所有好感度已拉满 (1000)');
-        break;
-      case '5': {
-        let attr = prompt("请输入要修改的属性名（如：mana, stamina, galleons, charm, agility, social, intellect）：");
-        if (!attr) return;
-        if (gameState.stats[attr] === undefined) {
-          alert("属性不存在！请检查拼写。");
-          return;
-        }
-        let val = parseInt(prompt("请输入新的数值："));
-        if (isNaN(val)) { alert("请输入数字！"); return; }
-        gameState.stats[attr] = val;
-        window.pushDisplay('system', `👑 管理员操作：属性【${attr}】已修改为 ${val}`);
-        break;
-      }
-      case '6':
-        gameState.inventory = ['魔杖', '校服', '课本', '巧克力蛙', '金色飞贼模型', '时间转换器模型', '隐身衣'];
-        window.pushDisplay('system', '👑 管理员操作：已解锁全套神装');
-        break;
-      default:
-        return;
-    }
-
-    // 保存修改并刷新 UI
-    LS.set('hp_state', gameState);
-    window.renderStatus();
-    window.renderCharSidebar();
-    input.value = '';
-    status.innerHTML = '<span style="color:#34c759;">✅ 开发者特权已执行！</span>';
-    return; // 直接结束，不走后面的普通兑换码逻辑
+  if (!input || !status) return;
+  const code = String(input.value || '').trim();
+  if (!code) {
+    status.innerHTML = '<span style="color:#ff3b30;">请输入兑换口令</span>';
+    return;
   }
-  // ==========================================================
-
+  if (!gameState.stats || typeof gameState.stats !== 'object') gameState.stats = {};
+  if (!gameState.flags || typeof gameState.flags !== 'object') gameState.flags = {};
   if (!gameState.usedCodes) gameState.usedCodes = [];
-  if (gameState.usedCodes.includes(code)) {
-    status.innerHTML = '<span style="color:#ff3b30;">❌ 该卡密已被使用过</span>';
+
+  // 塔斯维尔：永久开发者标记，并将当前存档中所有已知 NPC 好感设为满值。
+  if (code === '塔斯维尔') {
+    if (!gameState.characters || typeof gameState.characters !== 'object') gameState.characters = {};
+    if (!gameState.relations || typeof gameState.relations !== 'object') gameState.relations = {};
+    const knownNpcs = new Set([
+      ...Object.keys(gameState.relations),
+      ...Object.keys(gameState.characters),
+      ...(Array.isArray(gameState.actors) ? gameState.actors : [])
+    ]);
+    knownNpcs.delete('你');
+    knownNpcs.delete(gameState.name || '你');
+    for (const name of knownNpcs) gameState.relations[name] = 1000;
+
+    gameState.flags.developerMode = true;
+    gameState.flags.developerPrivileges = true;
+    gameState.flags.allAffectionMaxed = true;
+    gameState.developerMode = true;
+
+    LS.set('hp_state', gameState);
+    if (typeof window.renderStatus === 'function') window.renderStatus();
+    if (typeof window.renderCharSidebar === 'function') window.renderCharSidebar();
+    input.value = '';
+    status.innerHTML = '<span style="color:#34c759;">👑 开发者特权已开启！当前存档中已知 NPC 好感度全部提升至 1000。</span>';
     return;
   }
 
-  // 原有的作者隐藏兑换码
+  // Raine：每个存档限用一次，固定增加 10,000 加隆。
   if (REDEEM_CODES[code]) {
+    if (gameState.usedCodes.includes(code)) {
+      status.innerHTML = '<span style="color:#ff3b30;">该兑换码在当前存档中已经使用过。</span>';
+      return;
+    }
     const reward = REDEEM_CODES[code];
-    gameState.stats.galleons += reward.galleons;
+    gameState.stats.galleons = (Number(gameState.stats.galleons) || 0) + reward.galleons;
     gameState.usedCodes.push(code);
     LS.set('hp_state', gameState);
-    window.renderStatus();
-    status.innerHTML = `<span style="color:#34c759;">✅ 兑换成功！获得 ${reward.galleons} 加隆（${reward.desc}）</span>`;
+    if (typeof window.renderStatus === 'function') window.renderStatus();
     input.value = '';
-    window.pushDisplay('system', `🎁 系统提示：成功使用隐藏兑换码【${code}】，获得 ${reward.galleons} 加隆！`);
-    return; 
-  }
-  
-  // 原有的HP-卡密验证逻辑
-  if (!code.startsWith('HP-')) {
-    status.innerHTML = '<span style="color:#ff3b30;">❌ 无效的卡密格式</span>';
+    status.innerHTML = '<span style="color:#34c759;">兑换成功！获得 ' + reward.galleons.toLocaleString('zh-CN') + ' 加隆。</span>';
     return;
   }
-  
+
+  // 保留原有 HP- 卡密校验与奖励机制。
+  if (!code.startsWith('HP-')) {
+    status.innerHTML = '<span style="color:#ff3b30;">无效的兑换口令</span>';
+    return;
+  }
   const parts = code.split('-');
   if (parts.length !== 3) {
-    status.innerHTML = '<span style="color:#ff3b30;">❌ 无效的卡密格式</span>';
+    status.innerHTML = '<span style="color:#ff3b30;">无效的卡密格式</span>';
     return;
   }
-  
   try {
-    const rawData = atob(parts[1]); 
+    const rawData = atob(parts[1]);
     const [amountStr, rand] = rawData.split(':');
-    const amount = parseInt(amountStr);
-    
-    const secret = 'HOGWARTS_2026_SECRET'; 
+    const amount = parseInt(amountStr, 10);
+    if (!Number.isFinite(amount) || amount <= 0 || !rand) throw new Error('invalid payload');
+    const secret = 'HOGWARTS_2026_SECRET';
     const str = amountStr + ':' + rand + secret;
     let hash = 0;
     for (let j = 0; j < str.length; j++) {
@@ -3334,23 +3284,22 @@ window.redeemCode = () => {
       hash = hash & hash;
     }
     const check = Math.abs(hash).toString(36);
-    
     if (check !== parts[2]) {
-      status.innerHTML = '<span style="color:#ff3b30;">❌ 无效的卡密（验证失败）</span>';
+      status.innerHTML = '<span style="color:#ff3b30;">无效的卡密（验证失败）</span>';
       return;
     }
-    
-    gameState.stats.galleons += amount;
+    if (gameState.usedCodes.includes(code)) {
+      status.innerHTML = '<span style="color:#ff3b30;">该卡密在当前存档中已经使用过。</span>';
+      return;
+    }
+    gameState.stats.galleons = (Number(gameState.stats.galleons) || 0) + amount;
     gameState.usedCodes.push(code);
     LS.set('hp_state', gameState);
-    window.renderStatus();
-    
-    status.innerHTML = `<span style="color:#34c759;">✅ 兑换成功！获得 ${amount} 加隆</span>`;
+    if (typeof window.renderStatus === 'function') window.renderStatus();
     input.value = '';
-    window.pushDisplay('system', `🎁 系统提示：成功使用卡密，获得 ${amount} 加隆！`);
-    
+    status.innerHTML = '<span style="color:#34c759;">兑换成功！获得 ' + amount.toLocaleString('zh-CN') + ' 加隆。</span>';
   } catch (e) {
-    status.innerHTML = '<span style="color:#ff3b30;">❌ 无效的卡密</span>';
+    status.innerHTML = '<span style="color:#ff3b30;">无效的卡密</span>';
   }
 };
 // ==================== 反作弊检测函数 ====================
