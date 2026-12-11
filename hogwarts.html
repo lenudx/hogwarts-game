@@ -1174,7 +1174,121 @@ html.hp-reduce-motion .music-art{animation:none!important}
 #modal-forum .modal-box{width:min(820px,calc(100vw - 20px))!important;background:#f8f8f2!important}#modal-forum .modal-body{padding:16px!important;background:#f8f8f2}
 .forum-photo-hero{background-image:linear-gradient(90deg,rgba(20,31,25,.82),rgba(20,31,25,.12)),url('https://images.unsplash.com/photo-1530608031805-8e170c1b793a?auto=format&fit=crop&w=1400&q=85');background-size:cover;background-position:center;height:190px;border-radius:15px;position:relative;margin-bottom:16px}.forum-category{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf1e8;color:#75846d;font-size:9px}.forum-post-card{padding:17px!important;border-radius:15px!important;background:#fffefa!important;border:1px solid #e6e5da!important;box-shadow:0 5px 18px #35442c0a!important}.forum-post-content{white-space:pre-wrap;font-size:12px;line-height:1.9;color:#70796e}.forum-replies{margin-top:12px;background:#f4f6ef!important;padding:12px!important;border-radius:12px!important}.forum-replies>strong{font:600 12px 'Noto Serif SC',serif;color:#5b6e59}.forum-replies .reply{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #e6e9df;font-size:11px;color:#687365}.forum-replies .reply b{min-width:65px;color:#71816b}.forum-reply-compose{display:flex;gap:7px;margin-top:10px}.forum-reply-compose input{flex:1;min-width:0;border:1px solid #e2e5d9;border-radius:9px;padding:10px;background:#fffefa;font-size:11px}
 @media(max-width:600px){.hp-paper{padding:13px}.hp-paper-grid{grid-template-columns:1fr}.hp-paper-actions{align-items:flex-start;flex-direction:column}.forum-photo-hero{height:170px}}
-</style><style id="hp-forum-compose-style">.hp-forum-compose-box{width:min(540px,calc(100vw - 22px))!important;background:#fbfaf5!important}.hp-forum-compose-body{display:grid;gap:9px;padding:18px!important}.hp-forum-compose-body label{font-size:10px;color:#71806d;font-weight:600}.hp-forum-compose-body input,.hp-forum-compose-body textarea,.hp-forum-compose-body select{width:100%;box-sizing:border-box;border:1px solid #e2e4d9;border-radius:10px;padding:12px;background:#fffefa;color:#4b594b;font-size:12px}.hp-forum-compose-body textarea{resize:vertical;line-height:1.8}.hp-forum-publish{padding:13px;border:0;border-radius:10px;background:#465b49;color:#fff}</style></head>
+</style><style id="hp-forum-compose-style">.hp-forum-compose-box{width:min(540px,calc(100vw - 22px))!important;background:#fbfaf5!important}.hp-forum-compose-body{display:grid;gap:9px;padding:18px!important}.hp-forum-compose-body label{font-size:10px;color:#71806d;font-weight:600}.hp-forum-compose-body input,.hp-forum-compose-body textarea,.hp-forum-compose-body select{width:100%;box-sizing:border-box;border:1px solid #e2e4d9;border-radius:10px;padding:12px;background:#fffefa;color:#4b594b;font-size:12px}.hp-forum-compose-body textarea{resize:vertical;line-height:1.8}.hp-forum-publish{padding:13px;border:0;border-radius:10px;background:#465b49;color:#fff}</style><style id="personal-home-style">
+/* PERSONAL HOME · property market and domestic life */
+#personal-home-nav.home-locked{display:none!important}
+#modal-personal-home{z-index:180!important;padding:12px!important}
+#modal-personal-home .ph-modal-box{width:min(1040px,100%);max-width:1040px;max-height:min(94dvh,920px);overflow:hidden;border:1px solid #e7e4d8;border-radius:22px;background:#fbfaf5;box-shadow:0 24px 80px rgba(19,27,20,.28)}
+#modal-personal-home .ph-modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:linear-gradient(120deg,#283a30,#536a55);color:#fff}
+#modal-personal-home .ph-modal-head small{display:block;font:10px 'DM Sans',sans-serif;letter-spacing:.18em;color:#d7dfd1}
+#modal-personal-home .ph-modal-head h3{margin:4px 0 0;font:600 19px 'Noto Serif SC',serif;color:#fff}
+#modal-personal-home .ph-modal-head button{border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:7px 12px;border-radius:9px}
+#personal-home-body{padding:0!important;overflow:auto;overscroll-behavior:contain;background:#fbfaf5}
+.ph-market-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:26px clamp(16px,3vw,30px);background:linear-gradient(120deg,#f0eee4,#f8f7f0);border-bottom:1px solid #e9e5d9}
+.ph-eyebrow{font:10px 'DM Sans',sans-serif;letter-spacing:.16em;color:#87927d}
+.ph-market-hero h2,.ph-house-image h2{margin:7px 0;font:600 clamp(22px,3vw,30px) 'Noto Serif SC',serif;color:#354536}
+.ph-market-hero p{max-width:650px;margin:0;color:#788074;font-size:13px;line-height:1.8}
+.ph-wallet{flex-shrink:0;padding:12px 16px;border:1px solid #e3dfd2;border-radius:12px;background:#fffdf7}
+.ph-wallet small,.ph-wallet strong{display:block}.ph-wallet small{font-size:10px;color:#8a8d80}.ph-wallet strong{margin-top:4px;color:#6c754f;font:600 15px 'DM Sans',sans-serif}
+.ph-section-heading,.ph-content-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.ph-section-heading{padding:0 clamp(16px,3vw,30px)}
+.ph-section-heading h3,.ph-content-heading h3{margin:0;color:#3d4b3d;font:600 17px 'Noto Serif SC',serif}
+.ph-section-heading small,.ph-content-heading small{display:block;margin-top:3px;color:#a0a08f;font:9px 'DM Sans',sans-serif;letter-spacing:.13em}
+.ph-section-heading>span,.ph-content-heading>span{color:#999889;font-size:11px}
+.ph-property-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 clamp(16px,3vw,30px) 12px}
+.ph-property-card{min-width:0;overflow:hidden;border:1px solid #e7e3d8;border-radius:15px;background:#fff;box-shadow:0 5px 18px #424b3610}
+.ph-plan-wrap{position:relative;height:190px;display:grid;place-items:center;overflow:hidden;background:#f2f0e8}
+.ph-plan-wrap img{width:100%;height:100%;object-fit:contain;padding:8px;filter:grayscale(.25)}
+.ph-plan-label{position:absolute;left:10px;bottom:9px;padding:5px 8px;border-radius:6px;background:#344638dc;color:#fff;font:9px 'DM Sans',sans-serif;letter-spacing:.1em}
+.ph-plan-fallback:after{content:'⌂ 户型示意图';font-size:24px;color:#89937e}
+.ph-property-copy{padding:14px}
+.ph-property-top{display:flex;align-items:center;justify-content:space-between;color:#8b947d;font-size:10px}
+.ph-property-top b{color:#8b7047;font:600 14px 'DM Sans',sans-serif}
+.ph-property-copy h4{margin:8px 0 3px;color:#3e4b3d;font:600 16px 'Noto Serif SC',serif}
+.ph-property-copy p{font-size:11px;line-height:1.65;color:#7d8175}
+.ph-property-copy .ph-address{margin:0;color:#9a927e}
+.ph-property-spec{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ph-property-spec span{padding:5px 7px;border-radius:6px;background:#f4f4ed;color:#707967;font-size:10px}
+.ph-property-copy a,.ph-layout-card a{color:#7b8a70;font-size:10px;text-decoration:none}
+.ph-primary,.ph-property-copy .ph-primary{width:100%;margin-top:12px;padding:10px 12px;border:0;border-radius:9px;background:#536b54;color:#fff;font-size:12px;font-weight:600}
+.ph-primary:disabled,.ph-furniture-item button:disabled,.ph-recipe button:disabled{opacity:.4;cursor:not-allowed}
+.ph-market-note{padding:0 24px 22px;color:#9b9a8e;font-size:10px}
+.ph-house-hero{margin:16px 18px 0;overflow:hidden;border-radius:16px;background:#ecece3}
+.ph-house-image{min-height:180px;padding:24px;background-position:center 48%;background-size:cover;color:#fff}
+.ph-house-image .ph-eyebrow{color:#e1e7d9}
+.ph-house-image h2{color:#fff;text-shadow:0 2px 16px #0006}
+.ph-house-image p{color:#f0f1e8;font-size:12px}
+.ph-house-meta{display:flex;flex-wrap:wrap;gap:18px;padding:11px 16px;color:#78816f;font-size:11px}
+.ph-tabs{display:flex;gap:7px;padding:14px 18px 0;border-bottom:1px solid #e9e6dc;overflow:auto}
+.ph-tab{display:flex;align-items:center;gap:7px;white-space:nowrap;padding:10px 13px;border:1px solid transparent;border-radius:9px 9px 0 0;background:transparent;color:#7e8578;font-size:12px}
+.ph-tab.active{border-color:#e3e5d9;border-bottom-color:#fbfaf5;background:#fff;color:#4e684e;font-weight:600}
+.ph-tab-content{padding:0 20px 24px}
+.ph-layout-card{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(180px,.9fr);gap:16px;align-items:center;padding:12px;border:1px solid #e8e5db;border-radius:13px;background:#fff}
+.ph-layout-card img{width:100%;height:190px;object-fit:contain;background:#f4f2eb;border-radius:8px}
+.ph-layout-card b{color:#475744;font:600 14px 'Noto Serif SC',serif}
+.ph-layout-card p{font-size:12px;line-height:1.7;color:#85887c}
+.ph-room-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin:12px 0 22px}
+.ph-room{padding:13px;border:1px solid #e7e5da;border-radius:11px;background:#f5f4ed}
+.ph-room-title{margin-bottom:8px;color:#69775f;font:600 12px 'Noto Serif SC',serif}
+.ph-room-items{display:flex;flex-wrap:wrap;gap:6px}
+.ph-room-items span{padding:6px 8px;border-radius:7px;background:#fff;color:#697464;font-size:10px}
+.ph-empty{padding:18px;border:1px dashed #d9d9cc;border-radius:11px;color:#929487;font-size:12px;line-height:1.8;text-align:center;background:#f8f7f1}
+.ph-furniture-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ph-furniture-item,.ph-recipe,.ph-meal-row,.ph-family-card{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid #e9e6dc;border-radius:10px;background:#fff}
+.ph-furniture-icon{font-size:23px}
+.ph-furniture-item>div,.ph-recipe>div,.ph-family-card>div,.ph-meal-row>div{flex:1;min-width:0}
+.ph-furniture-item b,.ph-recipe b,.ph-family-card b,.ph-meal-row b{display:block;color:#4b5947;font-size:12px}
+.ph-furniture-item small,.ph-recipe small,.ph-family-card small,.ph-meal-row small{display:block;margin-top:3px;color:#96978b;font-size:10px;line-height:1.5}
+.ph-furniture-item strong,.ph-recipe strong{color:#8d744c;font:600 11px 'DM Sans',sans-serif;white-space:nowrap}
+.ph-furniture-item button,.ph-recipe button,.ph-family-card button,.ph-inline-form button,.ph-pet-actions button,.ph-pet-empty button{padding:7px 9px;border:1px solid #dce2d5;border-radius:8px;background:#f1f4ed;color:#61745b;font-size:10px;white-space:nowrap}
+.ph-family-section{margin:18px 0}
+.ph-family-section h4{margin:0 0 10px;color:#56694f;font:600 14px 'Noto Serif SC',serif}
+.ph-family-card{margin:7px 0;flex-wrap:wrap}
+.ph-family-icon{font-size:23px}
+.ph-family-card .ph-quiet{background:#f8f7f1}
+.ph-inline-form{display:flex;gap:8px;margin-top:10px}
+.ph-inline-form input{flex:1;min-width:0;padding:10px;border:1px solid #e3e1d7;border-radius:8px;background:#fff;font-size:12px}
+.ph-family-note{color:#96968a;font-size:10px;line-height:1.8}
+.ph-pet-card{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #e7e4d9;border-radius:14px;background:#fff}
+.ph-pet-avatar{width:94px;height:94px;display:grid;place-items:center;flex-shrink:0;border-radius:50%;background:#f0f1e8;font-size:48px;overflow:hidden}
+.ph-pet-avatar img{width:100%;height:100%;object-fit:cover}
+.ph-pet-info h3{margin:4px 0;color:#445443;font:600 19px 'Noto Serif SC',serif}
+.ph-pet-info p{margin:0;color:#939486;font-size:11px}
+.ph-pet-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ph-pet-stats span{padding:5px 7px;border-radius:6px;background:#f3f4ed;color:#71806a;font-size:10px}
+.ph-pet-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ph-pet-empty>span{display:block;font-size:34px}.ph-pet-empty b{display:block;color:#596b54}
+.ph-kitchen-hero{display:flex;align-items:center;gap:16px;margin:16px 0;padding:18px;border-radius:13px;background:linear-gradient(110deg,#f1eee2,#f8f6ef)}
+.ph-kitchen-hero>span{font-size:38px}.ph-kitchen-hero h3{margin:4px 0;color:#475744;font:600 17px 'Noto Serif SC',serif}.ph-kitchen-hero p{margin:0;color:#8a8b7d;font-size:11px;line-height:1.7}
+.ph-recipe-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ph-recipe>span,.ph-meal-row>span{font-size:25px}
+.ph-meal-row{margin:7px 0}.ph-meal-row em{color:#8c967e;font-size:10px;font-style:normal}
+.ph-invite{max-width:260px}
+@media(max-width:760px){
+ #modal-personal-home{padding:7px!important;align-items:center!important}
+ #modal-personal-home .ph-modal-box{max-height:96dvh;border-radius:16px}
+ .ph-market-hero{align-items:flex-start;flex-direction:column;padding:18px}
+ .ph-wallet{width:100%;box-sizing:border-box}
+ .ph-property-grid{grid-template-columns:1fr;padding:0 12px 10px}
+ .ph-plan-wrap{height:210px}
+ .ph-property-copy{padding:13px}
+ .ph-house-hero{margin:10px 10px 0}
+ .ph-house-image{min-height:150px;padding:17px}
+ .ph-house-meta{gap:9px;padding:10px;font-size:10px}
+ .ph-tabs{padding:12px 10px 0}
+ .ph-tab{padding:9px 10px;font-size:11px}
+ .ph-tab-content{padding:0 12px 20px}
+ .ph-layout-card{grid-template-columns:1fr}
+ .ph-layout-card img{height:170px}
+ .ph-furniture-grid,.ph-recipe-grid{grid-template-columns:1fr}
+ .ph-furniture-item{gap:7px;padding:9px}
+ .ph-family-card{gap:7px}
+ .ph-inline-form{flex-direction:column}
+ .ph-pet-card{align-items:flex-start;padding:13px}
+ .ph-pet-avatar{width:70px;height:70px;font-size:36px}
+}
+</style>
+</head>
 <body>
 
 <div id="app">
@@ -1196,7 +1310,8 @@ html.hp-reduce-motion .music-art{animation:none!important}
         <button onclick="window.openModal('modal-forum')"><span>📜</span> 学院论坛 <i>→</i></button>
         <button onclick="window.openModal('modal-shop')"><span>🛍️</span> 巫师商店 <i>→</i></button>
         <button onclick="window.openModal('modal-reputation')"><span>🏆</span> 学院声望 <i>→</i></button>
-        <button onclick="window.openModal('modal-pet')"><span>🐾</span> 宠物伙伴 <i>→</i></button>
+        <button id="personal-home-nav" class="home-locked" onclick="window.openPersonalHome()"><span>🏡</span> 个人住宅 <i>→</i></button>
+         <button onclick="window.openModal('modal-pet')"><span>🐾</span> 宠物伙伴 <i>→</i></button>
       </div>
       <div class="side-footnote">MAGIC IS IN THE DETAILS · 1991—1998</div>
     </aside>
@@ -1331,6 +1446,13 @@ html.hp-reduce-motion .music-art{animation:none!important}
       <button class="pet-close" onclick="window.closeModal('modal-pet')" aria-label="关闭">×</button>
     </div>
     <div class="modal-body pet-modal-body" id="pet-body"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-personal-home">
+  <div class="modal-box ph-modal-box">
+    <div class="ph-modal-head"><div><small>WIZARDING WORLD · PRIVATE LIFE</small><h3>个人住宅</h3></div><button onclick="window.closePersonalHome()">关闭 ×</button></div>
+    <div class="modal-body" id="personal-home-body"></div>
   </div>
 </div>
 <div class="modal" id="modal-npc">
@@ -3364,7 +3486,7 @@ function buildSystemPrompt(extra='') {
 - 必须只输出一个合法的 JSON 对象，不要用 markdown 代码块包裹。
 - 格式：{"narration": "...", "state_changes": {...}}
 - narration 正文使用第二人称“你”叙述，沉浸式、有画面感。
-- options 提供 2~4 个符合当前情境的短期行动建议，每条不超过 15 字。
+- 不要生成或输出可点击的行动选项；由玩家自行输入行动。
 `;
 
 // ========== 特殊添加：年份与称呼规则 ==========
@@ -3525,7 +3647,7 @@ window.sendAction = async (text, sendOptions = {}) => {
   if(busy) return;
   busy = true;
   window._busySince = Date.now();
-  $('send-btn').disabled = true; $('user-input').disabled = true; $('options').innerHTML = '';
+  $('send-btn').disabled = true; $('user-input').disabled = true; const optionBox = $('options'); if (optionBox) optionBox.innerHTML = '';
   if (!sendOptions.keepExistingUserBubble) window.pushDisplay('user', text);
   history.push({ role: 'user', content: text });
   // 判定论坛帖子数是否达到10条，达到则自动清空并在下一轮刷新
@@ -4583,6 +4705,7 @@ window.ccConfirmCreate = () => {
 
   c.created = true;
   gameState.name = c.name;
+  if (window.renderPersonalHomeNav) window.renderPersonalHomeNav();
   gameState.house = c.house || '未分院';
 
   LS.set('hp_state', gameState);
@@ -4692,5 +4815,6 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
 </script>
 <script src="./campus-life.js?v=1"></script>
 <script src="./campus-world.js?v=1"></script>
+<script src="./personal-home.js?v=1"></script>
 </body>
 </html>
