@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var DB_NAME='arcanova_conversation_archive', DB_VERSION=1, CHUNK_SIZE=50, dbPromise=null, writeQueue=Promise.resolve();
+var DB_NAME='arcanova_conversation_archive', DB_VERSION=1, CHUNK_SIZE=50, dbPromise=null, writeQueue=Promise.resolve(), cache=Object.create(null);
 function openDB(){
  if(dbPromise)return dbPromise;
  dbPromise=new Promise(function(resolve,reject){
@@ -27,6 +27,7 @@ async function readBucket(bucket){
  var rows=all.filter(function(x){return x.bucket===bucket;}).sort(function(a,b){return a.index-b.index;});
  var entries=[];rows.forEach(function(x){if(Array.isArray(x.entries))entries=entries.concat(x.entries);});
  if(entries.length!==meta.count)throw new Error('归档校验失败：记录数量不一致');
+ cache[bucket]=JSON.parse(JSON.stringify(entries));
  return entries;
 }
 async function writeBucket(bucket,entries){
@@ -44,9 +45,26 @@ async function writeBucket(bucket,entries){
  if(!check||check.length!==safe.length)throw new Error('归档写入后校验失败');
  return check.length;
 }
+async function writeBucketIncremental(bucket,entries){
+ var previous=cache[bucket];
+ if(!Array.isArray(previous))return writeBucket(bucket,entries);
+ var safe=Array.isArray(entries)?entries:[], oldCount=Math.ceil(previous.length/CHUNK_SIZE), newCount=Math.ceil(safe.length/CHUNK_SIZE), changed=[];
+ for(var i=0;i<newCount;i++){
+  var nextPart=safe.slice(i*CHUNK_SIZE,(i+1)*CHUNK_SIZE);
+  var oldPart=previous.slice(i*CHUNK_SIZE,(i+1)*CHUNK_SIZE);
+  if(JSON.stringify(nextPart)!==JSON.stringify(oldPart))changed.push({id:bucket+'::'+i,bucket:bucket,index:i,entries:nextPart});
+ }
+ var db=await openDB(),tx=db.transaction(['chunks','meta'],'readwrite'),completed=done(tx),cs=tx.objectStore('chunks'),ms=tx.objectStore('meta');
+ changed.forEach(function(x){cs.put(x);});
+ for(var j=newCount;j<oldCount;j++)cs.delete(bucket+'::'+j);
+ ms.put({id:bucket,count:safe.length,chunkCount:newCount,updatedAt:Date.now(),version:1});
+ await completed;
+ cache[bucket]=JSON.parse(JSON.stringify(safe));
+ return safe.length;
+}
 function enqueue(bucket,entries){
  var copy=Array.isArray(entries)?JSON.parse(JSON.stringify(entries)):[];
- writeQueue=writeQueue.catch(function(){ }).then(function(){return writeBucket(bucket,copy);});
+ writeQueue=writeQueue.catch(function(){ }).then(function(){return writeBucketIncremental(bucket,copy);});
  return writeQueue;
 }
 function ownerKey(owner){return 'active:'+String(owner||'default');}
