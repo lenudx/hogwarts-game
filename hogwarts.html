@@ -1119,6 +1119,17 @@ html[data-hp-theme="midnight"] input,html[data-hp-theme="midnight"] textarea,htm
 @media(prefers-reduced-motion:reduce){.music-art{animation:none!important}}
 html.hp-reduce-motion .music-art{animation:none!important}
 </style>
+<style id="hogwarts-netease-player">
+.music-embed-wrap{grid-column:1/-1;width:100%;min-width:0;padding:14px;border:1px solid var(--border-dim);border-radius:15px;background:var(--hp-surface)}
+.music-embed-wrap[hidden]{display:none!important}
+.music-embed-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--hp-accent);font-size:9px;font-weight:800;letter-spacing:.14em}
+.music-embed-heading small{color:var(--text-dim);font-size:10px;letter-spacing:0;font-weight:400;text-align:right}
+.music-embed-wrap iframe{display:block;width:100%;height:86px;border:0;border-radius:9px;background:var(--hp-input)}
+.music-deck.music-netease .music-timeline,.music-deck.music-netease .music-controls,.music-deck.music-netease .volume-container{display:none!important}
+.music-deck.music-netease .music-art{animation-play-state:paused!important}
+.music-import-hint{margin-top:9px;color:var(--text-dim);font-size:10px;line-height:1.6}
+@media(max-width:680px){.music-embed-heading{align-items:flex-start;flex-direction:column;gap:4px}.music-embed-heading small{text-align:left}.music-embed-wrap{padding:11px}}
+</style>
 <style id="hogwarts-settings-editorial">
 .settings-editorial-hero{height:190px;position:relative;overflow:hidden;border-radius:18px;margin:0 0 22px;background:#33443a;color:#fff;isolation:isolate}
 .settings-editorial-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.78)}
@@ -1807,7 +1818,7 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 </div>
 <div class="tab-pane" id="tab-music">
   <section class="music-studio-head"><div><span class="music-eyebrow">HOGWARTS RADIO · PERSONAL COLLECTION</span><h3>留声室</h3><p>为这段旅程选一段合适的旋律。</p></div><div class="music-head-mark">♫</div></section>
-  <section class="music-deck">
+  <section class="music-deck" id="music-deck">
     <div class="music-art-wrap"><div class="music-art" id="music-art"><span>♫</span><i></i></div><span class="music-art-caption">NOW PLAYING</span></div>
     <div class="music-deck-info"><div class="music-status-line"><span class="music-live-dot"></span><span id="music-status-label">READY TO PLAY</span></div>
       <div class="music-info"><div class="title" id="music-title">暂无播放</div><div class="artist" id="music-artist">从你的歌单选择一首音乐</div></div>
@@ -1815,11 +1826,16 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
       <div class="music-controls"><button class="music-skip" onclick="window.prevTrack()" aria-label="上一首">⏮</button><button class="play-btn" id="music-play-btn" onclick="window.togglePlay()" aria-label="播放或暂停">▶</button><button class="music-skip" onclick="window.nextTrack()" aria-label="下一首">⏭</button></div>
       <div class="volume-container"><span>音量</span><input type="range" id="music-volume" min="0" max="100" value="100" oninput="window.setVolume(this.value)"><span class="volume-value" id="music-volume-value">100%</span></div>
     </div>
+    <div class="music-embed-wrap" id="music-embed-wrap" hidden>
+      <div class="music-embed-heading"><span>NETEASE CLOUD MUSIC</span><small>网易云官方播放器 · 请在播放器内控制播放</small></div>
+      <iframe id="music-netease-frame" title="网易云音乐播放器" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" frameborder="0"></iframe>
+    </div>
   </section>
   <section class="music-library"><div class="music-section-title"><div><b>我的歌单</b><small id="music-track-count">0 首收藏</small></div><span>YOUR PLAYLIST</span></div><div class="playlist" id="music-playlist"></div></section>
-  <section class="music-add-panel"><div class="music-section-title"><div><b>收藏新旋律</b><small>添加 MP3 或可访问的音频直链</small></div><span>ADD TRACK</span></div>
-    <div class="music-add-grid"><div class="field"><label>歌曲名称 / 歌手</label><input id="music-name" placeholder="例如：Hedwig's Theme"></div><div class="field"><label>音频地址</label><input id="music-url" type="url" placeholder="https://example.com/music.mp3"></div></div>
-    <button class="primary music-add-button" onclick="window.addMusic()">＋ 添加到歌单并播放</button>
+  <section class="music-add-panel"><div class="music-section-title"><div><b>导入新旋律</b><small>粘贴网易云歌曲分享链接，或添加 MP3 音频直链</small></div><span>ADD TRACK</span></div>
+    <div class="music-add-grid"><div class="field"><label>歌曲名称 / 歌手（可选）</label><input id="music-name" placeholder="留空则使用歌曲 ID"></div><div class="field"><label>网易云歌曲链接 / MP3 地址</label><input id="music-url" type="text" inputmode="url" placeholder="https://music.163.com/#/song?id=25906124"></div></div>
+    <div class="music-import-hint">支持 music.163.com/#/song?id=歌曲ID、网易云歌曲页链接，以及 .mp3 等音频直链。</div>
+    <button class="primary music-add-button" onclick="window.addMusic()">＋ 导入到歌单并播放</button>
   </section>
 </div>
 
@@ -4094,45 +4110,128 @@ if (window._autoRefreshForum) {
   }
 };
 
-// ==================== 音乐播放器 ====================
+// ==================== 音乐播放器：网易云分享链接 + 音频直链 ====================
+window.parseNetEaseMusic = (raw) => {
+  const value = String(raw || '').trim();
+  if (!value) return null;
+  // 兼容直接粘贴 Markdown 链接或带方括号的分享文本
+  const matchUrl = value.match(/https?:\/\/[^\s)\]]+/i);
+  const candidate = matchUrl ? matchUrl[0].replace(/[.,，。]+$/,'') : value;
+  try {
+    const u = new URL(candidate);
+    if (!/(^|\.)music\.163\.com$/i.test(u.hostname)) return null;
+    const hashQuery = u.hash.includes('?') ? u.hash.slice(u.hash.indexOf('?') + 1) : '';
+    const id = u.searchParams.get('id')
+      || new URLSearchParams(hashQuery).get('id')
+      || (u.pathname.match(/\/(?:song|outchain\/player)\/(\d+)/i) || [])[1];
+    return id && /^\d+$/.test(String(id)) ? { id: String(id), url: candidate } : null;
+  } catch (e) {
+    const id = (candidate.match(/[?&#]id=(\d+)/i) || [])[1];
+    return id && /music\.163\.com/i.test(candidate) ? { id, url: candidate } : null;
+  }
+};
 window.renderMusicPlaylist = () => {
   const box = $('music-playlist'); if (!box) return;
   if (!Array.isArray(playlist)) { playlist=[]; LS.set('hp_playlist',playlist); }
   const count=$('music-track-count'); if(count) count.textContent=playlist.length+' 首收藏';
   box.innerHTML = playlist.map((item,index)=>`
     <div class="playlist-item ${index===currentTrackIndex?'active':''}" onclick="window.playTrack(${index})">
-      <span class="track-index">${String(index+1).padStart(2,'0')}</span><span class="track-note">♫</span>
-      <span class="track-name">${esc(item.name||'未命名曲目')}<small>${index===currentTrackIndex?(isPlaying?'正在播放':'已暂停'):'Hogwarts Radio'}</small></span>
+      <span class="track-index">${String(index+1).padStart(2,'0')}</span><span class="track-note">${item.neteaseId?'☁':'♫'}</span>
+      <span class="track-name">${esc(item.name||'未命名曲目')}<small>${index===currentTrackIndex?(item.neteaseId?'网易云播放器 · 请在上方控制':(isPlaying?'正在播放':'已暂停')):'Hogwarts Radio'}</small></span>
       <span class="track-play">${index===currentTrackIndex&&isPlaying?'Ⅱ':'▶'}</span>
       <button class="delete-btn" aria-label="删除曲目" onclick="event.stopPropagation();window.removeMusic(${index})">×</button>
     </div>`).join('');
-  if(playlist.length===0) box.innerHTML='<div class="music-empty"><span>♫</span><b>歌单还很安静</b><small>添加一条音频链接，建立你的专属留声集。</small></div>';
+  if(playlist.length===0) box.innerHTML='<div class="music-empty"><span>♫</span><b>歌单还很安静</b><small>粘贴网易云歌曲链接，建立你的专属留声集。</small></div>';
 };
 window.addMusic = () => {
-  const name = $('music-name').value.trim(); const url = $('music-url').value.trim();
-  if (!url) return alert('请输入音乐链接');
-  playlist.push({ name: name || '未知歌曲', url }); LS.set('hp_playlist', playlist);
+  const name = $('music-name').value.trim();
+  const rawUrl = $('music-url').value.trim();
+  if (!rawUrl) return alert('请粘贴网易云歌曲链接或音频直链');
+  const netease = window.parseNetEaseMusic(rawUrl);
+  const cleanUrlMatch = rawUrl.match(/https?:\/\/[^\s)\]]+/i);
+  const url = cleanUrlMatch ? cleanUrlMatch[0].replace(/[.,，。]+$/,'') : rawUrl;
+  if (netease) {
+    playlist.push({ name: name || ('网易云歌曲 · ' + netease.id), url: netease.url, neteaseId: netease.id, source: 'netease' });
+  } else {
+    let parsed;
+    try { parsed = new URL(url); } catch (e) { return alert('链接格式不正确，请检查后再试'); }
+    if (!/^https?:$/.test(parsed.protocol)) return alert('音频地址必须以 http:// 或 https:// 开头');
+    playlist.push({ name: name || '未知歌曲', url, source: 'audio' });
+  }
+  LS.set('hp_playlist', playlist);
   $('music-name').value = ''; $('music-url').value = '';
-  if (playlist.length === 1) window.playTrack(0); window.renderMusicPlaylist();
+  window.playTrack(playlist.length - 1);
 };
 window.removeMusic = (index) => {
-  playlist.splice(index, 1); LS.set('hp_playlist', playlist);
-  if (currentTrackIndex === index) { audio.pause(); currentTrackIndex = -1; isPlaying = false; $('music-title').textContent = '暂无播放'; $('music-play-btn').textContent = '▶'; }
-  else if (currentTrackIndex > index) currentTrackIndex--;
+  playlist.splice(index, 1); LS.set('hp_playlist',playlist);
+  if (currentTrackIndex === index) {
+    audio.pause(); currentTrackIndex = -1; isPlaying = false;
+    const frame=$('music-netease-frame'),wrap=$('music-embed-wrap'),deck=$('music-deck');
+    if(frame)frame.src='about:blank'; if(wrap)wrap.hidden=true; if(deck)deck.classList.remove('music-netease');
+    $('music-title').textContent='暂无播放'; $('music-artist').textContent='从你的歌单选择一首音乐'; $('music-play-btn').textContent='▶';
+    const status=$('music-status-label');if(status)status.textContent='READY TO PLAY';
+  } else if (currentTrackIndex > index) currentTrackIndex--;
   window.renderMusicPlaylist();
 };
 window.playTrack = (index) => {
   if (index < 0 || index >= playlist.length) return;
-  currentTrackIndex = index; const track = playlist[index]; audio.src = track.url;
-  audio.play().then(()=>{isPlaying=true;const st=$('music-status-label');if(st)st.textContent='NOW PLAYING';$('music-artist').textContent='正在播放 · Hogwarts Radio';$('music-play-btn').textContent='Ⅱ';window.renderMusicPlaylist();}).catch(e=>{isPlaying=false;const st=$('music-status-label');if(st)st.textContent='PLAYBACK UNAVAILABLE';$('music-artist').textContent='音频无法播放，请检查链接是否可访问';$('music-play-btn').textContent='▶';window.pushDisplay('system','⚠ 音乐播放失败');});
-  $('music-title').textContent = track.name; $('music-artist').textContent = '正在载入…'; $('music-play-btn').textContent = 'Ⅱ';
+  currentTrackIndex = index;
+  const track = playlist[index];
+  const frame=$('music-netease-frame'),wrap=$('music-embed-wrap'),deck=$('music-deck');
+  const isNetEase = !!(track.neteaseId || window.parseNetEaseMusic(track.url));
+  audio.pause();
+  if (isNetEase) {
+    const parsed = track.neteaseId ? {id:String(track.neteaseId)} : window.parseNetEaseMusic(track.url);
+    track.neteaseId = parsed.id; track.source = 'netease'; LS.set('hp_playlist',playlist);
+    isPlaying = true;
+    if (deck) deck.classList.add('music-netease');
+    if (wrap) wrap.hidden = false;
+    if (frame) frame.src = 'https://music.163.com/outchain/player?type=2&id=' + encodeURIComponent(parsed.id) + '&auto=0&height=66';
+    $('music-title').textContent = track.name || ('网易云歌曲 · ' + parsed.id);
+    $('music-artist').textContent = '已载入网易云官方播放器，请点击播放器内的播放按钮';
+    $('music-status-label').textContent = 'NETEASE PLAYER READY';
+    $('music-play-btn').textContent = '♫';
+  } else {
+    if (deck) deck.classList.remove('music-netease');
+    if (wrap) wrap.hidden = true;
+    if (frame) frame.src = 'about:blank';
+    isPlaying = false;
+    audio.src = track.url;
+    $('music-title').textContent = track.name || '未知歌曲';
+    $('music-artist').textContent = '正在载入…';
+    $('music-play-btn').textContent = 'Ⅱ';
+    audio.play().then(()=>{
+      isPlaying=true;
+      const st=$('music-status-label');if(st)st.textContent='NOW PLAYING';
+      $('music-artist').textContent='正在播放 · Hogwarts Radio';
+      $('music-play-btn').textContent='Ⅱ';
+      window.renderMusicPlaylist();
+    }).catch(e=>{
+      isPlaying=false;
+      const st=$('music-status-label');if(st)st.textContent='PLAYBACK UNAVAILABLE';
+      $('music-artist').textContent='音频无法播放，请检查链接是否可访问';
+      $('music-play-btn').textContent='▶';
+      window.renderMusicPlaylist();
+    });
+  }
   window.renderMusicPlaylist();
 };
 window.togglePlay = () => {
   if (playlist.length === 0) return alert('请先添加音乐');
   if (currentTrackIndex === -1) { window.playTrack(0); return; }
-  if (isPlaying) { audio.pause(); isPlaying = false; $('music-play-btn').textContent = '▶'; $('music-artist').textContent = '已暂停'; const st=$('music-status-label');if(st)st.textContent='PAUSED'; }
-  else { audio.play().then(()=>{isPlaying=true;}).catch(()=>{isPlaying=false;}); $('music-play-btn').textContent = 'Ⅱ'; $('music-artist').textContent = '正在播放'; const st=$('music-status-label');if(st)st.textContent='NOW PLAYING'; } window.renderMusicPlaylist();
+  const track=playlist[currentTrackIndex];
+  if (track && (track.neteaseId || window.parseNetEaseMusic(track.url))) {
+    return; // 网易云 iframe 跨域，播放/暂停由官方播放器内部按钮控制
+  }
+  if (isPlaying) {
+    audio.pause(); isPlaying=false; $('music-play-btn').textContent='▶'; $('music-artist').textContent='已暂停';
+    const st=$('music-status-label');if(st)st.textContent='PAUSED';
+  } else {
+    audio.play().then(()=>{isPlaying=true;window.renderMusicPlaylist();}).catch(()=>{isPlaying=false;});
+    $('music-play-btn').textContent='Ⅱ'; $('music-artist').textContent='正在播放';
+    const st=$('music-status-label');if(st)st.textContent='NOW PLAYING';
+  }
+  window.renderMusicPlaylist();
 };
 window.prevTrack = () => { if (playlist.length === 0) return; let index = currentTrackIndex - 1; if (index < 0) index = playlist.length - 1; window.playTrack(index); };
 window.nextTrack = () => { if (playlist.length === 0) return; let index = (currentTrackIndex + 1) % playlist.length; window.playTrack(index); };
