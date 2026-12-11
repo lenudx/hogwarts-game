@@ -1496,6 +1496,29 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
 .vn-relations-content>p{font:12px/1.9 'Noto Serif SC','Songti SC',serif;color:#687263;white-space:pre-wrap}
 @media(max-width:560px){.vn-graph-row{grid-template-columns:1fr;gap:2px}}
 </style>
+<style id="hp-terminal-fullscreen-v2">
+#modal-personal-terminal.hp-terminal-modal{position:fixed!important;inset:0!important;z-index:5000!important;display:none!important;padding:0!important;margin:0!important;background:#111b19!important;backdrop-filter:none!important}
+#modal-personal-terminal.hp-terminal-modal.show{display:block!important}
+#modal-personal-terminal .hp-terminal-box{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;height:100dvh!important;max-width:none!important;max-height:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#f7f6f1!important;color:#26332d!important;box-shadow:none!important}
+#modal-personal-terminal .hp-terminal-head{height:68px;min-height:68px;flex-shrink:0;display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;gap:12px;padding:8px clamp(14px,3vw,36px);background:#fff!important;color:#29382f!important;border-bottom:1px solid #e8e9e3;box-shadow:0 2px 12px #24352a0a}
+#modal-personal-terminal .hp-terminal-back{justify-self:start;border:0;background:transparent!important;box-shadow:none;color:#526b59!important;font-size:17px;padding:8px 10px}
+.hp-terminal-back span{font-size:12px}
+.hp-terminal-brand{text-align:center}.hp-terminal-brand small{font:9px Georgia,serif;letter-spacing:2px;color:#8d9b8c}.hp-terminal-brand h3{font:600 18px Georgia,'Songti SC',serif;margin:3px 0 0;color:#344b3b}
+.hp-terminal-head-actions{display:flex;justify-content:flex-end;gap:8px}.hp-terminal-head-actions button{width:36px;height:36px;border-radius:50%;border:1px solid #e6e9e2;background:#f8f9f5;color:#536b59;font-size:17px;padding:0}
+.hp-terminal-directory,.hp-terminal-conversation{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:#f7f8f5}
+.hp-terminal-directory{width:min(900px,100%);margin:0 auto;padding:clamp(18px,4vw,42px);overflow-y:auto}
+.hp-terminal-directory-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px}.hp-terminal-directory-title small,.hp-terminal-settings-title small{font:9px Georgia,serif;letter-spacing:2px;color:#91a08f}.hp-terminal-directory-title h2{font:600 30px Georgia,'Songti SC',serif;color:#354b3b;margin:6px 0}.hp-terminal-directory-title p{font-size:12px;color:#8a9388}.hp-terminal-directory-title>span{font-size:11px;color:#7c8c7c;white-space:nowrap}
+.hp-terminal-search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e6eae3;border-radius:13px;padding:0 14px;margin-bottom:16px;color:#879785}.hp-terminal-search span{font-size:22px}.hp-terminal-search input{flex:1;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;padding:13px 0!important;font-size:13px}
+.hp-terminal-contact-list{display:flex;flex-direction:column;gap:7px}.hp-terminal-contact-row{width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:13px 15px;background:#fff!important;border:1px solid #edf0e9!important;border-radius:14px;color:#334438!important;box-shadow:0 2px 9px #344a3507!important}.hp-terminal-contact-row:hover{background:#f2f6ef!important;border-color:#cbd9c9!important}.hp-terminal-contact-row.locked{opacity:.78}.hp-terminal-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#e4eadf;color:#58705b;font:20px Georgia,serif}.hp-terminal-avatar img{width:100%;height:100%;object-fit:cover}.hp-terminal-contact-copy{flex:1;min-width:0}.hp-terminal-contact-copy b{display:block;font:600 14px Georgia,'Songti SC',serif;color:#394e3d}.hp-terminal-contact-copy small{display:block;margin-top:5px;color:#929b90;font-size:10px}.hp-terminal-contact-preview{display:block;margin-top:5px;color:#8c9389;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hp-terminal-contact-meta{font-size:10px;color:#8c9a88;white-space:nowrap}.hp-terminal-directory-note{margin-top:auto;padding:22px 0 2px;text-align:center;color:#a0a69c;font-size:10px}
+.hp-terminal-conversation{background:#f5f6f2}.hp-terminal-chat-head{height:64px;min-height:64px;display:flex;align-items:center;gap:12px;padding:8px clamp(14px,3vw,30px);background:#fff;border-bottom:1px solid #e7eae4}.hp-terminal-chat-head .hp-terminal-avatar{width:42px;height:42px;flex-basis:42px}.hp-terminal-chat-head b{display:block;font:600 15px Georgia,'Songti SC',serif;color:#394d3c}.hp-terminal-chat-head small{display:block;margin-top:4px;font-size:10px;color:#96a092}.hp-terminal-chat-actions{margin-left:auto;display:flex;gap:6px}.hp-terminal-chat-actions button{border:0;background:#f3f5f0;color:#738471;font-size:11px;padding:8px 10px}
+.hp-terminal-messages{flex:1;min-height:0;overflow-y:auto;padding:clamp(14px,3vw,30px) max(14px,calc((100vw - 900px)/2));display:flex;flex-direction:column;gap:12px;background:radial-gradient(#dfe5db .7px,transparent .7px);background-size:19px 19px;scroll-behavior:smooth}
+.hp-terminal-day-divider{align-self:center;margin:6px 0 10px;padding:5px 12px;border-radius:20px;background:#e9eee6;color:#899588;font-size:9px}
+.hp-terminal-bubble{max-width:min(72%,620px);padding:11px 15px;border-radius:17px;background:#fff;border:1px solid #e5eae2;color:#39483c;box-shadow:0 2px 8px #263b2b08;align-self:flex-start;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.hp-terminal-bubble.me{align-self:flex-end;background:#dfeadd;border-color:#d4e0d1}.hp-terminal-bubble small{display:block;margin-top:5px;color:#9aa397;font-size:9px;text-align:right}.hp-terminal-welcome{margin:auto;text-align:center;color:#7e897b;padding:30px}.hp-terminal-welcome>span{font-size:30px;color:#9aab92}.hp-terminal-welcome b{display:block;margin:10px 0;font:17px Georgia,serif;color:#536b57}.hp-terminal-welcome p{font-size:11px;line-height:1.9}
+.hp-terminal-compose{display:flex;align-items:flex-end;gap:10px;padding:12px clamp(14px,3vw,30px) 5px;background:#fff;border-top:1px solid #e7eae4}.hp-terminal-attach{width:38px;height:42px;border:0;background:#f1f4ee;color:#82937e;border-radius:12px;font-size:18px}.hp-terminal-compose textarea{flex:1;min-height:42px;max-height:130px;resize:vertical;border:1px solid #e1e8df!important;border-radius:13px;background:#f8faf6!important;color:#354638!important;padding:11px 14px!important;font:13px/1.6 inherit;outline:none}.hp-terminal-compose button#hp-terminal-send{min-width:78px;height:42px;border:0;border-radius:12px;background:#526e58!important;color:#fff!important;padding:0 15px}.hp-terminal-compose button:disabled{opacity:.45}.hp-terminal-compose-hint{padding:0 24px 10px;background:#fff;text-align:center;color:#a2a99e;font-size:9px;letter-spacing:.5px}
+.hp-terminal-settings{position:absolute;inset:68px 0 0;z-index:5;display:flex;justify-content:flex-end;background:#1c2a2055;backdrop-filter:blur(3px)}.hp-terminal-settings-card{width:min(430px,100%);height:100%;overflow:auto;background:#fff;padding:24px;box-shadow:-12px 0 35px #1c2c201c}.hp-terminal-settings-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.hp-terminal-settings-title h3{font:600 22px Georgia,'Songti SC',serif;color:#405744;margin-top:6px}.hp-terminal-settings-title>button{border:0;background:#f1f4ef;border-radius:50%;width:34px;height:34px;font-size:20px}.hp-terminal-api-toggle{display:flex;align-items:center;gap:10px;padding:14px;background:#f3f6f0;border-radius:12px;margin-bottom:18px}.hp-terminal-api-toggle input{accent-color:#59765d;width:17px;height:17px}.hp-terminal-api-toggle b,.hp-terminal-api-toggle small{display:block}.hp-terminal-api-toggle b{font-size:12px;color:#465a48}.hp-terminal-api-toggle small{font-size:10px;color:#8b9688;margin-top:4px}.hp-terminal-custom-api label{display:block;margin:13px 0;font-size:11px;color:#71806f}.hp-terminal-custom-api input{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #e1e8df;border-radius:9px;background:#fafbf8;color:#334638}.hp-terminal-api-note{font-size:10px;line-height:1.7;color:#8b9688;margin:12px 0}.hp-terminal-settings-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.hp-terminal-settings-actions button{padding:10px 16px}.hp-terminal-foot{flex-shrink:0;text-align:center;padding:7px;background:#fff;border-top:1px solid #ecefe9;color:#a1a99d;font:8px Georgia,serif;letter-spacing:2px}
+@media(max-width:600px){#modal-personal-terminal .hp-terminal-head{height:58px;min-height:58px;grid-template-columns:1fr 1.5fr 1fr;padding:6px 8px;gap:4px}.hp-terminal-brand small{font-size:7px;letter-spacing:1px}.hp-terminal-brand h3{font-size:15px}.hp-terminal-back{font-size:15px!important;padding:7px 4px!important}.hp-terminal-back span{font-size:10px}.hp-terminal-head-actions{gap:4px}.hp-terminal-head-actions button{width:32px;height:32px}.hp-terminal-directory{padding:22px 14px}.hp-terminal-directory-title h2{font-size:26px}.hp-terminal-contact-row{padding:11px 10px;gap:9px}.hp-terminal-avatar{width:42px;height:42px;flex-basis:42px}.hp-terminal-contact-meta{font-size:9px}.hp-terminal-chat-head{height:58px;min-height:58px;padding:7px 12px}.hp-terminal-messages{padding:12px 10px}.hp-terminal-bubble{max-width:88%;font-size:13px}.hp-terminal-compose{padding:9px 8px 4px;gap:6px}.hp-terminal-attach{width:34px;flex:0 0 34px}.hp-terminal-compose button#hp-terminal-send{min-width:62px;padding:0 10px}.hp-terminal-compose-hint{padding-bottom:8px;font-size:8px}.hp-terminal-settings{inset:58px 0 0}.hp-terminal-settings-card{padding:18px}.hp-terminal-foot{font-size:7px}}
+</style>
 </head>
 <body>
 
@@ -1609,14 +1632,13 @@ html,body{min-height:100%;background-color:var(--hp-page)!important}
     <div class="modal-body" id="cc-create-body"></div>
   </div>
 </div>
-<div class="modal" id="modal-personal-terminal">
+<div class="modal hp-terminal-modal" id="modal-personal-terminal">
   <div class="modal-box hp-terminal-box">
-    <div class="hp-terminal-head"><div><small>WIZARDING NETWORK · PRIVATE LINE</small><h3>▣ 角色个人终端</h3><p>只属于你的私人通讯空间</p></div><button onclick="window.closeModal('modal-personal-terminal')">×</button></div>
-    <div class="hp-terminal-shell">
-      <aside class="hp-terminal-contacts"><div class="hp-terminal-contact-title">联系人 <span id="hp-terminal-contact-count">0</span></div><div id="hp-terminal-contact-list"></div></aside>
-      <section class="hp-terminal-chat"><div id="hp-terminal-chat-head" class="hp-terminal-chat-head"><div class="hp-terminal-empty-icon">✉</div><div><b>私人通讯</b><small>选择一位已交换联系方式的角色开始聊天</small></div></div><div id="hp-terminal-messages" class="hp-terminal-messages"><div class="hp-terminal-welcome"><span>✦</span><b>魔法世界私人通讯</b><p>当你与某位角色的好感达到 200，便可以交换联系方式。此后，你们可以在这里单独联系。</p></div></div><div class="hp-terminal-compose" id="hp-terminal-compose"><textarea id="hp-terminal-input" rows="2" maxlength="1200" placeholder="选择联系人后，写下你想发送的话……" disabled></textarea><button id="hp-terminal-send" onclick="window.sendTerminalMessage()" disabled>发送 ↗</button></div></section>
-    </div>
-    <div class="hp-terminal-foot">PRIVATE · ENCRYPTED BY A LITTLE MAGIC</div>
+    <header class="hp-terminal-head"><button class="hp-terminal-back" id="hp-terminal-back" onclick="window.backTerminalToContacts()" aria-label="返回联系人">‹ <span>返回</span></button><div class="hp-terminal-brand"><small>WIZARDING NETWORK · PRIVATE LINE</small><h3>角色个人终端</h3></div><div class="hp-terminal-head-actions"><button onclick="window.openTerminalSettings()" aria-label="通讯设置">⚙</button><button onclick="window.closePersonalTerminal()" aria-label="退出终端">×</button></div></header>
+    <section class="hp-terminal-directory" id="hp-terminal-directory"><div class="hp-terminal-directory-title"><div><small>YOUR CONNECTIONS</small><h2>消息</h2><p>已交换联系方式的角色会出现在这里。</p></div><span id="hp-terminal-contact-count">0 位联系人</span></div><div class="hp-terminal-search"><span>⌕</span><input id="hp-terminal-search" placeholder="搜索联系人…" oninput="window.renderPersonalTerminal()"></div><div id="hp-terminal-contact-list" class="hp-terminal-contact-list"></div><div class="hp-terminal-directory-note">好感度达到 200 后，即可向角色提出交换联系方式。</div></section>
+    <section class="hp-terminal-conversation" id="hp-terminal-conversation" hidden><div id="hp-terminal-chat-head" class="hp-terminal-chat-head"></div><div id="hp-terminal-messages" class="hp-terminal-messages"></div><div class="hp-terminal-compose" id="hp-terminal-compose"><button class="hp-terminal-attach" type="button" onclick="window.terminalInsertEmoji('✦')" aria-label="插入符号">✦</button><textarea id="hp-terminal-input" rows="1" maxlength="4000" placeholder="发送消息…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();window.sendTerminalMessage();}"></textarea><button id="hp-terminal-send" onclick="window.sendTerminalMessage()" disabled>发送 ↗</button></div><div class="hp-terminal-compose-hint">ENTER 发送 · SHIFT + ENTER 换行</div></section>
+    <div class="hp-terminal-settings" id="hp-terminal-settings" hidden><div class="hp-terminal-settings-card"><div class="hp-terminal-settings-title"><div><small>CONNECTION PREFERENCES</small><h3>终端 API 设置</h3></div><button onclick="window.closeTerminalSettings()">×</button></div><label class="hp-terminal-api-toggle"><input id="hp-terminal-use-global" type="checkbox" onchange="window.toggleTerminalApiFields()"> <span><b>使用大局 API</b><small>跟随游戏设置中的当前 API 配置</small></span></label><div id="hp-terminal-custom-api"><label>API 地址<input id="hp-terminal-api-url" type="url" placeholder="https://api.example.com/v1/chat/completions"></label><label>API Key<input id="hp-terminal-api-key" type="password" autocomplete="off" placeholder="单独的 API Key"></label><label>模型名称<input id="hp-terminal-api-model" placeholder="例如 gpt-4o-mini"></label><label>温度<input id="hp-terminal-api-temp" type="number" min="0" max="2" step="0.1" value="0.9"></label></div><p class="hp-terminal-api-note" id="hp-terminal-api-status"></p><div class="hp-terminal-settings-actions"><button onclick="window.closeTerminalSettings()">取消</button><button class="primary" onclick="window.saveTerminalApiSettings()">保存设置</button></div></div></div>
+    <div class="hp-terminal-foot">PRIVATE MESSAGES · YOUR WIZARDING WORLD</div>
   </div>
 </div>
 <div class="modal" id="modal-forum-compose"><div class="modal-box hp-forum-compose-box"><div class="modal-head"><h3>写下一张新羊皮纸</h3><button onclick="window.closeModal('modal-forum-compose')">关闭 ×</button></div><div class="modal-body hp-forum-compose-body"><label>话题分类</label><select id="forum-compose-category"><option>校园讨论</option><option>课程求助</option><option>魁地奇</option><option>校园传闻</option><option>失物招领</option></select><label>帖子标题</label><input id="forum-compose-title" maxlength="80" placeholder="给这张羊皮纸写个标题……"><label>正文</label><textarea id="forum-compose-body" rows="6" maxlength="3000" placeholder="说说你想分享的事情……"></textarea><button class="hp-forum-publish" onclick="window.submitForumPost()">发布帖子　↗</button></div></div></div><div class="modal" id="modal-forum">
@@ -4292,12 +4314,15 @@ window.finishIntroAnim=()=>{
   const wrap=$('intro-anim');
   if(wrap){wrap.style.transition='opacity .9s ease';wrap.style.opacity='0';setTimeout(()=>{wrap.classList.remove('show');wrap.style.opacity='';wrap.style.transition='';if(!gameState.charCard.created)window.openCreateModal();},900);}
 };
-// ==================== 角色个人终端：独立私聊与联系方式 ====================
+// ==================== 角色个人终端：全屏私聊系统 ====================
 function ensureTerminalState(){
-  if(!gameState.terminal||typeof gameState.terminal!=='object')gameState.terminal={contacts:[],chats:{},active:''};
-  if(!Array.isArray(gameState.terminal.contacts))gameState.terminal.contacts=[];
-  if(!gameState.terminal.chats||typeof gameState.terminal.chats!=='object')gameState.terminal.chats={};
-  return gameState.terminal;
+  if(!gameState.terminal||typeof gameState.terminal!=='object')gameState.terminal={contacts:[],chats:{},active:'',api:{useGlobal:true,url:'',key:'',model:'',temperature:.9}};
+  const t=gameState.terminal;
+  if(!Array.isArray(t.contacts))t.contacts=[];
+  if(!t.chats||typeof t.chats!=='object')t.chats={};
+  if(!t.api||typeof t.api!=='object')t.api={useGlobal:true,url:'',key:'',model:'',temperature:.9};
+  if(t.api.useGlobal===undefined)t.api.useGlobal=true;
+  return t;
 }
 function terminalNpcNames(){
   const names=new Set([...Object.keys(gameState.relations||{}),...Object.keys(gameState.characters||{}),...(gameState.actors||[])]);
@@ -4305,62 +4330,116 @@ function terminalNpcNames(){
   return [...names].filter(n=>n&&n!=='你'&&n!==player&&n!=='玩家').sort((a,b)=>a.localeCompare(b,'zh'));
 }
 function terminalAffinity(name){return Number((gameState.relations||{})[name]||0);}
+function terminalLastMessage(name){const a=ensureTerminalState().chats[name]||[];return a.length?a[a.length-1]:null;}
 window.openPersonalTerminal=()=>{
-  ensureTerminalState();
-  const modal=$('modal-personal-terminal');if(!modal)return;
-  modal.classList.add('show');window.renderPersonalTerminal();
+  ensureTerminalState();const modal=$('modal-personal-terminal');if(!modal)return;
+  modal.classList.add('show');document.body.style.overflow='hidden';
+  window.backTerminalToContacts();window.renderPersonalTerminal();
+};
+window.closePersonalTerminal=()=>{
+  const modal=$('modal-personal-terminal');if(modal)modal.classList.remove('show');
+  document.body.style.overflow='';
+  const settings=$('hp-terminal-settings');if(settings)settings.hidden=true;
+};
+window.backTerminalToContacts=()=>{
+  const dir=$('hp-terminal-directory'),chat=$('hp-terminal-conversation'),back=$('hp-terminal-back'),settings=$('hp-terminal-settings');
+  if(dir)dir.hidden=false;if(chat)chat.hidden=true;if(back)back.style.visibility='hidden';if(settings)settings.hidden=true;
+  const t=ensureTerminalState();t.active='';LS.set('hp_state',gameState);window.renderPersonalTerminal();
 };
 window.renderPersonalTerminal=()=>{
   const t=ensureTerminalState(),list=$('hp-terminal-contact-list'),count=$('hp-terminal-contact-count');if(!list)return;
-  const names=terminalNpcNames();if(count)count.textContent=t.contacts.length;
+  const query=(($('hp-terminal-search')||{}).value||'').trim().toLowerCase();
+  const names=terminalNpcNames().filter(n=>!query||n.toLowerCase().includes(query));
+  const unlocked=t.contacts.filter(n=>terminalNpcNames().includes(n));
+  if(count)count.textContent=unlocked.length+' 位联系人';
   list.innerHTML=names.map(name=>{
-    const unlocked=t.contacts.includes(name),aff=terminalAffinity(name),c=(gameState.characters||{})[name]||{},active=t.active===name;
-    const portrait=c.portrait?'<img src="'+esc(c.portrait)+'">':esc(name.slice(0,1));
-    return '<button class="hp-terminal-person '+(active?'active ':'')+(!unlocked?'locked':'')+'" onclick="window.selectTerminalContact(\''+esc(name).replace(/'/g,'&#39;')+'\')"><span class="hp-terminal-avatar">'+portrait+'</span><span class="hp-terminal-person-info"><b>'+esc(name)+'</b><small>'+(unlocked?'已交换联系方式':'好感度 '+aff+' / 200')+'</small></span><span class="hp-terminal-lock">'+(unlocked?'●':'🔒')+'</span></button>';
-  }).join('')||'<p style="font-size:11px;color:#888;padding:10px">暂时还没有记录到其他角色。</p>';
-  if(!t.active||!t.contacts.includes(t.active)){renderTerminalEmpty();return;}
-  renderTerminalChat(t.active);
+    const ok=t.contacts.includes(name),aff=terminalAffinity(name),c=(gameState.characters||{})[name]||{},last=terminalLastMessage(name);
+    const avatar=c.portrait?'<img src="'+esc(c.portrait)+'" alt="">':esc(name.slice(0,1));
+    const preview=last?esc((last.role==='user'?'我：':'')+last.content): (ok?'已建立私人通讯':'好感度 '+aff+' / 200');
+    return '<button class="hp-terminal-contact-row '+(!ok?'locked':'')+'" onclick="window.selectTerminalContact(decodeURIComponent(\''+encodeURIComponent(name)+'\'))"><span class="hp-terminal-avatar">'+avatar+'</span><span class="hp-terminal-contact-copy"><b>'+esc(name)+'</b><small>'+(ok?'私人联系人':'尚未交换联系方式')+'</small><span class="hp-terminal-contact-preview">'+preview+'</span></span><span class="hp-terminal-contact-meta">'+(ok?(last?new Date(last.time||Date.now()).toLocaleDateString():'已添加'):(aff+'/200 · 🔒'))+'</span></button>';
+  }).join('')||'<div class="hp-terminal-welcome"><span>✦</span><b>没有找到联系人</b><p>试试其他名字，或等待新的角色进入你的故事。</p></div>';
 };
-function renderTerminalEmpty(){
-  const h=$('hp-terminal-chat-head'),m=$('hp-terminal-messages'),input=$('hp-terminal-input'),send=$('hp-terminal-send');
-  if(h)h.innerHTML='<div class="hp-terminal-empty-icon">✉</div><div><b>私人通讯</b><small>选择一位已交换联系方式的角色开始聊天</small></div>';
-  if(m)m.innerHTML='<div class="hp-terminal-welcome"><span>✦</span><b>魔法世界私人通讯</b><p>好感度达到 200 后，可以交换联系方式。之后，你们便能在这里单独联系。</p></div>';
-  if(input){input.value='';input.disabled=true;}if(send)send.disabled=true;
-}
 window.selectTerminalContact=name=>{
   const t=ensureTerminalState(),aff=terminalAffinity(name);
   if(!t.contacts.includes(name)){
-    if(aff<200){const h=$('hp-terminal-chat-head'),m=$('hp-terminal-messages');if(h)h.innerHTML='<div class="hp-terminal-empty-icon">🔒</div><div><b>'+esc(name)+'</b><small>好感度 '+aff+' / 200 · 达到 200 后即可交换联系方式</small></div>';if(m)m.innerHTML='<div class="hp-terminal-welcome"><span>✧</span><b>还不能交换联系方式</b><p>你与 '+esc(name)+' 的关系还需要更多相处。好感度达到 200 后，便可以在这里交换联系方式。</p></div>';return;}
-    const ok=window.confirm('与 '+name+' 的好感度已达到 '+aff+'。要向对方提出交换联系方式吗？');if(!ok)return;
+    if(aff<200){alert('与 '+name+' 的好感度为 '+aff+'，达到 200 后才能交换联系方式。');return;}
+    if(!window.confirm('与 '+name+' 的好感度已达到 '+aff+'。要向对方提出交换联系方式吗？'))return;
     t.contacts.push(name);if(!t.chats[name])t.chats[name]=[];
   }
-  t.active=name;LS.set('hp_state',gameState);window.renderPersonalTerminal();
+  t.active=name;LS.set('hp_state',gameState);
+  const dir=$('hp-terminal-directory'),chat=$('hp-terminal-conversation'),back=$('hp-terminal-back');
+  if(dir)dir.hidden=true;if(chat)chat.hidden=false;if(back)back.style.visibility='visible';
+  window.renderTerminalChat(name);
 };
 function renderTerminalChat(name){
   const t=ensureTerminalState(),c=(gameState.characters||{})[name]||{},h=$('hp-terminal-chat-head'),m=$('hp-terminal-messages'),input=$('hp-terminal-input'),send=$('hp-terminal-send');
-  if(h)h.innerHTML='<div class="hp-terminal-avatar">'+(c.portrait?'<img src="'+esc(c.portrait)+'">':esc(name.slice(0,1)))+'</div><div><b>'+esc(name)+'</b><small>已交换联系方式 · 私人通讯</small></div>';
+  const avatar=c.portrait?'<img src="'+esc(c.portrait)+'" alt="">':esc(name.slice(0,1));
+  if(h)h.innerHTML='<span class="hp-terminal-avatar">'+avatar+'</span><div><b>'+esc(name)+'</b><small>已交换联系方式 · 私人通讯</small></div><div class="hp-terminal-chat-actions"><button onclick="window.clearTerminalChat()">清空聊天</button></div>';
   const messages=t.chats[name]||[];
-  if(m)m.innerHTML=messages.length?messages.map(x=>'<div class="hp-terminal-bubble '+(x.role==='user'?'me':'')+'">'+esc(x.content)+'<small>'+new Date(x.time||Date.now()).toLocaleString()+'</small></div>').join(''):'<div class="hp-terminal-welcome"><span>✦</span><b>你与 '+esc(name)+' 的私聊</b><p>联系方式已经交换。写下第一条消息吧。</p></div>';
-  if(m)m.scrollTop=m.scrollHeight;if(input)input.disabled=false;if(send)send.disabled=false;
+  if(m)m.innerHTML=messages.length?messages.map((x,i)=>{
+    const previous=messages[i-1],day=new Date(x.time||Date.now()).toLocaleDateString();
+    const divider=!previous||new Date(previous.time||Date.now()).toLocaleDateString()!==day?'<div class="hp-terminal-day-divider">'+day+'</div>':'';
+    return divider+'<div class="hp-terminal-bubble '+(x.role==='user'?'me':'')+'">'+esc(x.content)+'<small>'+new Date(x.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small></div>';
+  }).join(''):'<div class="hp-terminal-welcome"><span>✦</span><b>你与 '+esc(name)+' 的私聊</b><p>联系方式已经交换。写下第一条消息吧。</p></div>';
+  if(m)m.scrollTop=m.scrollHeight;if(input){input.disabled=false;input.value='';input.focus();}if(send)send.disabled=false;
+}
+window.clearTerminalChat=()=>{
+  const t=ensureTerminalState(),name=t.active;if(!name)return;
+  if(!confirm('确定清空与 '+name+' 的全部聊天记录吗？此操作无法撤销。'))return;
+  t.chats[name]=[];LS.set('hp_state',gameState);renderTerminalChat(name);window.renderPersonalTerminal();
+};
+window.terminalInsertEmoji=value=>{const input=$('hp-terminal-input');if(!input)return;input.value+=value;input.focus();};
+window.openTerminalSettings=()=>{
+  const t=ensureTerminalState(),api=t.api;
+  const global=$('hp-terminal-use-global'),url=$('hp-terminal-api-url'),key=$('hp-terminal-api-key'),model=$('hp-terminal-api-model'),temp=$('hp-terminal-api-temp'),status=$('hp-terminal-api-status'),panel=$('hp-terminal-settings');
+  if(global)global.checked=api.useGlobal!==false;if(url)url.value=api.url||'';if(key)key.value=api.key||'';if(model)model.value=api.model||'';if(temp)temp.value=api.temperature??.9;
+  if(status)status.textContent=api.useGlobal!==false?'当前将使用游戏设置中的大局 API。':'当前使用终端独立 API。';
+  if(panel)panel.hidden=false;window.toggleTerminalApiFields();
+};
+window.closeTerminalSettings=()=>{const p=$('hp-terminal-settings');if(p)p.hidden=true;};
+window.toggleTerminalApiFields=()=>{
+  const use=!!(($('hp-terminal-use-global')||{}).checked),fields=$('hp-terminal-custom-api'),status=$('hp-terminal-api-status');
+  if(fields)fields.style.opacity=use?'.45':'1';
+  if(fields)fields.querySelectorAll('input').forEach(x=>x.disabled=use);
+  if(status)status.textContent=use?'终端将跟随游戏设置中的当前 API 配置。':'请填写独立的 API 地址、密钥和模型；密钥只保存在当前浏览器的本地存档中。';
+};
+window.saveTerminalApiSettings=()=>{
+  const t=ensureTerminalState(),use=!!(($('hp-terminal-use-global')||{}).checked);
+  t.api={useGlobal:use,url:(($('hp-terminal-api-url')||{}).value||'').trim(),key:(($('hp-terminal-api-key')||{}).value||'').trim(),model:(($('hp-terminal-api-model')||{}).value||'').trim(),temperature:Math.max(0,Math.min(2,Number(($('hp-terminal-api-temp')||{}).value)||.9))};
+  LS.set('hp_state',gameState);window.closeTerminalSettings();
+};
+function getTerminalApiProfile(){
+  const api=ensureTerminalState().api;
+  if(api.useGlobal!==false)return apiProfiles.find(p=>p.id===activeApiProfileId)||apiProfiles[0]||null;
+  if(!api.url||!api.key||!api.model)return null;
+  return {url:api.url,key:api.key,model:api.model,temperature:api.temperature??.9};
 }
 window.sendTerminalMessage=async()=>{
   const t=ensureTerminalState(),name=t.active,input=$('hp-terminal-input'),send=$('hp-terminal-send');
-  if(!name||!t.contacts.includes(name)||!input||!input.value.trim())return;
-  const text=input.value.trim();input.value='';const chat=t.chats[name]||(t.chats[name]=[]);
-  chat.push({role:'user',content:text,time:Date.now()});LS.set('hp_state',gameState);renderTerminalChat(name);
-  if(send)send.disabled=true;
-  const profile=apiProfiles.find(p=>p.id===activeApiProfileId),npc=(gameState.characters||{})[name]||{},aff=terminalAffinity(name);
-  const prompt='你正在扮演霍格沃茨世界中的角色「'+name+'」，与玩家「'+(gameState.charCard?.name||gameState.name||'玩家')+'」进行一对一私人通讯。\n当前时间：'+(gameState.time||'未知')+'；地点：'+(gameState.scene||'未知')+'；时间线：'+(gameState.charCard?.timeline||'未知')+'。\n角色档案：'+JSON.stringify(npc)+'。当前好感度：'+aff+'。\n请严格保持该角色既有性格、身份、说话习惯、记忆与关系状态；记住此前这段私聊中的内容。回复要像真实短信/魔法通讯，简洁自然，有角色自己的主动性，不要写旁白、不要代替玩家发言，不要输出JSON，不要在回复里增加或修改好感数值。';
+  if(!name||!t.contacts.includes(name)||!input||!input.value.trim()||send?.disabled)return;
+  const body=input.value.trim(),chat=t.chats[name]||(t.chats[name]=[]);
+  chat.push({role:'user',content:body,time:Date.now()});input.value='';LS.set('hp_state',gameState);renderTerminalChat(name);if(send)send.disabled=true;
+  const profile=getTerminalApiProfile(),npc=(gameState.characters||{})[name]||{},aff=terminalAffinity(name);
+  const prompt='你正在扮演霍格沃茨世界中的角色「'+name+'」，与玩家「'+(gameState.charCard?.name||gameState.name||'玩家')+'」进行真实的一对一私人通讯。当前时间：'+(gameState.time||'未知')+'；地点：'+(gameState.scene||'未知')+'；时间线：'+(gameState.charCard?.timeline||'未知')+'。角色完整档案：'+JSON.stringify(npc)+'。当前好感度：'+aff+'。请严格保持角色的性格、身份、说话习惯、记忆与关系状态；将聊天记录视为持续的私人对话，能自然接续上下文，适当主动提问、关心或分享角色自己的近况。回复像真实即时通讯，简洁自然，可以使用少量表情符号；不要写旁白，不要代替玩家发言，不要输出JSON，不要增加或修改好感数值，也不要改变游戏状态。';
   try{
+    if(!profile||!profile.key||!profile.url||!profile.model)throw new Error('NO_API');
+    const historyMessages=chat.slice(-40).map(x=>({role:x.role==='user'?'user':'assistant',content:x.content}));
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),60000);
     let reply='';
-    if(profile&&profile.key){
-      const historyMessages=chat.slice(-24).map(x=>({role:x.role==='user'?'user':'assistant',content:x.content}));
-      const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
-      try{const res=await fetch(profile.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+profile.key},body:JSON.stringify({model:profile.model,messages:[{role:'system',content:prompt},...historyMessages],temperature:profile.temperature}),signal:controller.signal});if(!res.ok)throw new Error('HTTP '+res.status);const data=await res.json();reply=data?.choices?.[0]?.message?.content||'';}finally{clearTimeout(timer);}
-    }else{await new Promise(r=>setTimeout(r,500));reply='（当前尚未配置 AI API。请先在设置中配置接口，之后即可与 '+name+' 进行独立私聊。）';}
-    chat.push({role:'assistant',content:reply.trim(),time:Date.now()});LS.set('hp_state',gameState);
-  }catch(e){chat.push({role:'assistant',content:'（消息暂时没有送达，请稍后重试。）',time:Date.now()});LS.set('hp_state',gameState);console.warn('私人终端消息失败',e);}
-  if(ensureTerminalState().active===name)renderTerminalChat(name);if(send)send.disabled=false;
+    try{
+      const res=await fetch(profile.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+profile.key},body:JSON.stringify({model:profile.model,messages:[{role:'system',content:prompt},...historyMessages],temperature:profile.temperature??.9}),signal:controller.signal});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const data=await res.json();reply=data?.choices?.[0]?.message?.content||'';
+      if(!reply)throw new Error('EMPTY_REPLY');
+    }finally{clearTimeout(timer);}
+    chat.push({role:'assistant',content:String(reply).trim(),time:Date.now()});
+  }catch(e){
+    chat.push({role:'assistant',content:e.message==='NO_API'?'（尚未配置可用的终端 API。点击右上角 ⚙，可选择跟随大局 API，或填写终端独立 API。）':'（消息暂时没有送达，请检查终端 API 设置或网络后重试。）',time:Date.now(),error:true});
+    console.warn('私人终端消息失败',e);
+  }
+  LS.set('hp_state',gameState);
+  if(ensureTerminalState().active===name)renderTerminalChat(name);
+  if(send)send.disabled=false;
 };
 // ==================== 存档系统 ====================
 function getSaves(){ return LS.get('hp_saves', []); }
