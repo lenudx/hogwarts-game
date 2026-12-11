@@ -21,6 +21,6 @@
 <path d="M285 235H910" stroke="url(#gold)" stroke-width="2" opacity=".8"/>
 <g transform="translate(1340 115)" fill="#e8e1d1" stroke="#9e8459" stroke-width="3"><path d="M0 80Q-5 5 52 0Q110 5 105 80L87 100H18Z"/><circle cx="35" cy="43" r="9" fill="#d8ad50"/><circle cx="72" cy="43" r="9" fill="#d8ad50"/><path d="M47 57l8 13 8-13" fill="#c98e3e"/><path d="M12 95l-24 35h125L92 95" fill="#eee2c8"/><path d="M-20 135h150v15H-20z" fill="#6e5237"/></g>
 <rect x="270" y="260" width="1160" height="96" rx="12" fill="url(#paper)" stroke="#a77c3c" stroke-width="5"/>
-<g fill="#263044" font-family="serif" font-size="31"><text x="310" y="318">✦ 日期 / 时间</text><text x="605" y="318">⌖ 当前地点</text><text x="875" y="318">☁ 天气</text><text x="1110" y="318">学年 · 学期</text></g>
+<g stroke="#a77c3c" stroke-width="2" opacity=".55"><path d="M555 273V344M835 273V344M1080 273V344"/></g>
 <path d="M285 378H1215" stroke="#d4b16e" stroke-width="2" opacity=".8"/><text x="750" y="405" text-anchor="middle" fill="#f1d59c" font-family="serif" font-size="23" letter-spacing="4">THE CHRONICLES OF HOGWARTS</text>
 </svg>
