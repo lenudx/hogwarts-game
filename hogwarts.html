@@ -460,13 +460,21 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .msg-item.system .msg-inline-actions{display:none}
 @media(max-width:480px){.msg-inline-actions{gap:3px;margin-top:5px;max-width:96%}.msg-inline-btn{font-size:9px;padding:3px 6px;min-height:24px}.msg-item>.msg{max-width:96%}}
 
-/* 一张静态版头图片 + 四段剧情文字覆盖层 */
-.hogwarts-reply-header{position:relative;width:min(100%,900px);margin:0 auto 9px;line-height:0}
-.hogwarts-reply-header img{display:block;width:100%;height:auto}
-.hogwarts-reply-meta{position:absolute;left:18%;top:60.5%;width:77.3%;height:22.3%;display:grid;grid-template-columns:24% 24% 21% 31%;align-items:center;text-align:center;color:#263044;font:clamp(8px,1.45vw,15px)/1.2 Georgia,'Songti SC',serif}
-.hogwarts-reply-meta span{min-width:0;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 静态版头图片作为底图；动态字段直接叠在羊皮纸空栏中 */
+.hogwarts-reply-header{position:relative;width:min(100%,900px);margin:0 auto 9px;line-height:0;isolation:isolate}
+.hogwarts-reply-header>img{display:block;width:100%;height:auto;aspect-ratio:1500/430;object-fit:contain}
+.hogwarts-reply-meta{position:absolute;left:18%;top:60.5%;width:77.3%;height:22.3%;display:grid;grid-template-columns:24% 24% 21% 31%;align-items:center;color:#263044;font-family:Georgia,'Songti SC',serif;line-height:1.2}
+.hogwarts-reply-meta .header-field{min-width:0;padding:0 5px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden}
+.hogwarts-reply-meta .header-label{font-size:clamp(8px,1.05vw,11px);font-weight:700;letter-spacing:.08em;white-space:nowrap;opacity:.8}
+.hogwarts-reply-meta .header-value{font-size:clamp(10px,1.35vw,15px);font-weight:700;white-space:normal;overflow-wrap:anywhere;line-height:1.2;max-height:2.4em;overflow:hidden}
 .msg-item.assistant{display:flex;flex-direction:column;align-items:stretch}
-@media(max-width:600px){.hogwarts-reply-meta{font-size:clamp(7px,2vw,11px)}}
+@media(max-width:600px){
+ .hogwarts-reply-header{width:100%;margin-bottom:7px}
+ .hogwarts-reply-meta{left:18%;top:60.5%;width:77.3%;height:22.3%}
+ .hogwarts-reply-meta .header-field{padding:0 2px;gap:2px}
+ .hogwarts-reply-meta .header-label{font-size:clamp(6px,1.65vw,9px)}
+ .hogwarts-reply-meta .header-value{font-size:clamp(7px,2.15vw,11px);line-height:1.12}
+}
 
 </style>
 
@@ -2385,15 +2393,24 @@ function makeMsgEl(role, text) {
     meta.className = 'hogwarts-reply-meta';
     const gs = window.gameState || gameState || {};
     const stats = gs.stats || {};
+    const year = gs.year || gs.schoolYear || stats.year || '未记录';
+    const term = gs.term || gs.semester || '学期未记录';
     const fields = [
-      '✦ ' + String(gs.time || '时间待更新'),
-      '⌖ ' + String(gs.scene || '霍格沃茨'),
-      '☁ ' + String(gs.weather || '天气未记载'),
-      '✧ ' + String(gs.year || gs.schoolYear || stats.year || '在读学年') + ' · ' + String(gs.term || gs.semester || '学期')
+      ['日期 / 时间', gs.time || '待剧情更新'],
+      ['当前地点', gs.scene || '霍格沃茨'],
+      ['天气状况', gs.weather || '待剧情更新'],
+      ['学年 / 学期', String(year) + '年级 · ' + String(term)]
     ];
-    fields.forEach(value => {
-      const part = document.createElement('span');
-      part.textContent = value;
+    fields.forEach(([label, value]) => {
+      const part = document.createElement('div');
+      part.className = 'header-field';
+      const title = document.createElement('span');
+      title.className = 'header-label';
+      title.textContent = label;
+      const detail = document.createElement('span');
+      detail.className = 'header-value';
+      detail.textContent = String(value);
+      part.append(title, detail);
       meta.appendChild(part);
     });
     header.appendChild(meta);
