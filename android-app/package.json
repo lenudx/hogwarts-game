@@ -1,0 +1,19 @@
+{
+  "name": "arcanova-android",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arcanova Android application shell for the Hogwarts wizarding-world game",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android",
+    "android:debug": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.1",
+    "@capacitor/core": "9.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.1"
+  }
+}
