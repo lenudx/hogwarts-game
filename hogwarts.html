@@ -2233,6 +2233,8 @@ window.renderStatus = () => {
   if (elActors) elActors.textContent = actors.join('、');
 
   window.renderCharSidebar();
+  const terminalModal=$('modal-personal-terminal');
+  if(terminalModal&&terminalModal.classList.contains('show'))window.renderPersonalTerminal();
 };
 
 function makeMsgEl(role, text) {
