@@ -460,14 +460,13 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .msg-item.system .msg-inline-actions{display:none}
 @media(max-width:480px){.msg-inline-actions{gap:3px;margin-top:5px;max-width:96%}.msg-inline-btn{font-size:9px;padding:3px 6px;min-height:24px}.msg-item>.msg{max-width:96%}}
 
-/* Static Hogwarts banner image with live story values placed in its blank cartouches */
-.hogwarts-reply-header{position:relative;width:min(100%,900px);margin:0 auto 9px;overflow:hidden;border-radius:12px;line-height:0}
-.hogwarts-reply-header>img{display:block;width:100%;height:auto;aspect-ratio:1500/430;object-fit:contain}
-.hogwarts-reply-meta{position:absolute;left:18%;top:60.5%;width:77.3%;height:22.3%;display:grid;grid-template-columns:24% 24% 21% 31%;align-items:center;color:#263044;font:clamp(9px,1.45vw,16px)/1.2 Georgia,'Songti SC',serif;text-align:center;line-height:1.25}
-.hogwarts-reply-meta span{display:block;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 一张静态版头图片 + 四段剧情文字覆盖层 */
+.hogwarts-reply-header{position:relative;width:min(100%,900px);margin:0 auto 9px;line-height:0}
+.hogwarts-reply-header img{display:block;width:100%;height:auto}
+.hogwarts-reply-meta{position:absolute;left:18%;top:60.5%;width:77.3%;height:22.3%;display:grid;grid-template-columns:24% 24% 21% 31%;align-items:center;text-align:center;color:#263044;font:clamp(8px,1.45vw,15px)/1.2 Georgia,'Songti SC',serif}
+.hogwarts-reply-meta span{min-width:0;padding:0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msg-item.assistant{display:flex;flex-direction:column;align-items:stretch}
-.msg-item.assistant .hogwarts-reply-header{align-self:stretch}
-@media(max-width:600px){.hogwarts-reply-header{border-radius:8px;margin-bottom:6px}.hogwarts-reply-meta{font-size:clamp(7px,2vw,11px)}}
+@media(max-width:600px){.hogwarts-reply-meta{font-size:clamp(7px,2vw,11px)}}
 
 </style>
 
@@ -2377,9 +2376,10 @@ function makeMsgEl(role, text) {
     const header = document.createElement('div');
     header.className = 'hogwarts-reply-header';
     const banner = document.createElement('img');
-    banner.src = './hogwarts-header-banner.svg';
+    banner.src = './hogwarts-header-background.svg';
     banner.alt = '霍格沃茨校园纪事';
     banner.loading = 'lazy';
+    banner.decoding = 'async';
     header.appendChild(banner);
     const meta = document.createElement('div');
     meta.className = 'hogwarts-reply-meta';
