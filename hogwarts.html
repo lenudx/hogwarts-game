@@ -3669,7 +3669,8 @@ if (gameState.forum && gameState.forum.length >= 10) {
       raw = JSON.stringify({ narration: `[模拟模式] 你刚才说了："${text}"。\n\n去点右上角的 ⚙ 设置填上 API。`, state_changes: { mana: -5, stamina: -5 },  });
     } else {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 45000);
+      // 地图探索等剧情请求可能需要更长时间，避免过短超时导致请求被浏览器主动中止
+      const timeoutId = setTimeout(() => controller.abort(), 90000);
       let res;
       try {
         res = await fetch(apiProfile.url, {
@@ -3794,7 +3795,17 @@ if (window._autoRefreshForum) {
     
   } catch(err) {
     window.hideLoading();
-    window.pushDisplay('system', '⚠ ' + err.message);
+    const aborted = err && (err.name === 'AbortError' || /signal is aborted|aborted without reason/i.test(String(err.message || '')));
+    const errorText = aborted
+      ? 'AI 请求被中断或等待超过 90 秒。请检查网络与 API 地址后，重新尝试探索。'
+      : (err && err.message ? err.message : '未知请求错误');
+    // 请求失败时退出未完成的副本状态，避免玩家被锁在“副本进行中”而无法再次进入
+    if (dungeonState && dungeonState.active) {
+      const failedLocation = dungeonState.location;
+      dungeonState = { active: false, location: '', round: 0, log: [] };
+      window.pushDisplay('system', '⚠【' + failedLocation + '】的探索请求未能完成，副本已安全中止；你的探索进度不会被计入。修复网络/API 后可重新进入。');
+    }
+    window.pushDisplay('system', '⚠ ' + errorText);
     history.pop(); LS.set('hp_history', history);
   } finally {
     busy = false;
