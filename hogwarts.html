@@ -411,6 +411,12 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
 .msg-replay-btn:active{transform:scale(.96);background:#e8eee5}
 .msg-menu-box #menu-btn-repeat{display:block}
 @media(hover:hover){.msg-replay-btn:hover{background:#edf3e9;border-color:#b9c9b2;color:#4f684e}}
+
+/* Player message resend action */
+.msg-resend-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:7px 0 0 7px;padding:5px 10px;border:1px solid rgba(111,132,102,.28);border-radius:999px;background:rgba(111,132,102,.10);color:#65775d;font-size:11px;font-weight:600;line-height:1.2;cursor:pointer;touch-action:manipulation}
+.msg-resend-btn:active{transform:scale(.97);background:rgba(111,132,102,.18)}
+.msg.user .msg-resend-btn{display:inline-flex}
+#msg-menu-overlay #menu-btn-resend{border-color:rgba(111,132,102,.3);color:#5c7054;background:rgba(111,132,102,.09)}
 </style>
 
 <!-- INS-INSPIRED HOGWARTS UI REFRESH: visual layer only; gameplay logic untouched -->
@@ -1260,7 +1266,8 @@ html.hp-reduce-motion .music-art{animation:none!important}
   <div class="msg-menu-box" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()">
     <div class="msg-menu-title" id="msg-menu-title">◈ 消息操作</div>
     <button id="menu-btn-regen" onclick="window.menuRegen()">🔁 再说一个（重新生成）</button>
-    <button id="menu-btn-repeat" onclick="window.menuRepeat()">🔊 重说这条消息</button>
+    <button id="menu-btn-repeat" onclick="window.menuRepeat()">🔊 朗读这条消息</button>
+    <button id="menu-btn-resend" onclick="window.menuResend()">↻ 重说并请求 AI 回复</button>
     <button id="menu-btn-edit" onclick="window.menuEdit()">✏️ 修改内容</button>
     <button onclick="window.menuDelete()" class="danger">🗑 删除这条消息</button>
     <button onclick="window.hideMesMenu()" class="cancel" type="button">取消</button>
@@ -1898,15 +1905,28 @@ function makeMsgEl(role, text) {
   const replay = document.createElement('button');
   replay.type = 'button';
   replay.className = 'msg-replay-btn';
-  replay.textContent = '↻ 重说';
+  replay.textContent = '🔊 朗读';
   replay.setAttribute('aria-label', '朗读这条消息');
-  replay.title = '朗读这条消息';
+  replay.title = '语音朗读';
   replay.addEventListener('click', (e) => {
     e.preventDefault(); e.stopPropagation();
     const idx = Number(d.dataset.idx);
     window.repeatMessage(idx);
   });
   d.appendChild(replay);
+  if (role === 'user') {
+    const resend = document.createElement('button');
+    resend.type = 'button';
+    resend.className = 'msg-resend-btn';
+    resend.textContent = '↻ 重说';
+    resend.setAttribute('aria-label', '重新发送这条消息并请求 AI 回复');
+    resend.title = '重新发送给 AI，让 AI 接着回复';
+    resend.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      window.resendUserMessage(Number(d.dataset.idx));
+    });
+    d.appendChild(resend);
+  }
   return d;
 }
 function getMsgText(m) {
@@ -2080,6 +2100,21 @@ window.menuRepeat = () => {
   window.repeatMessage(idx);
 };
 
+// 重新发送玩家原消息：保留原气泡，不重复插入玩家消息，只追加一次 API 请求并等待 AI 回复
+window.resendUserMessage = (idx) => {
+  const m = displayHistory[idx];
+  if (!m || m.role !== 'user') return;
+  const text = String(getMsgText(m) || '').trim();
+  if (!text) return;
+  if (busy) { alert('AI 正在回复，请稍等片刻再重说。'); return; }
+  window.sendAction(text, { keepExistingUserBubble: true });
+};
+window.menuResend = () => {
+  const idx = menuTargetIdx;
+  window.hideMesMenu();
+  window.resendUserMessage(idx);
+};
+
 window.showMesMenu = (idx) => {
   if (idx < 0 || !displayHistory[idx]) return;
   menuTargetIdx = idx;
@@ -2104,8 +2139,10 @@ window.showMesMenu = (idx) => {
   
   const editBtn = document.getElementById('menu-btn-edit');
   if (editBtn) {
-    editBtn.style.display = isAI ? 'none' : 'block'; // ★ 核心防作弊：只有玩家自己的消息才显示“修改内容”
+    editBtn.style.display = isAI ? 'none' : 'block';
   }
+  const resendBtn = document.getElementById('menu-btn-resend');
+  if (resendBtn) resendBtn.style.display = m.role === 'user' ? 'block' : 'none';
 
   $('msg-menu-overlay').classList.add('show');
 };
@@ -3554,12 +3591,13 @@ window.isCheatingAttempt = (text) => {
   el.style.height = 'auto';
   window.sendAction(v);
 };
-window.sendAction = async (text) => {
+window.sendAction = async (text, sendOptions = {}) => {
   if(busy) return;
   busy = true;
   window._busySince = Date.now();
   $('send-btn').disabled = true; $('user-input').disabled = true; $('options').innerHTML = '';
-  window.pushDisplay('user', text); history.push({ role: 'user', content: text });
+  if (!sendOptions.keepExistingUserBubble) window.pushDisplay('user', text);
+  history.push({ role: 'user', content: text });
   // 判定论坛帖子数是否达到10条，达到则自动清空并在下一轮刷新
 if (gameState.forum && gameState.forum.length >= 10) {
   gameState.forum = [];
