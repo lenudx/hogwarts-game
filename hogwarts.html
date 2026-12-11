@@ -1948,6 +1948,7 @@ html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight
 </div>
 
 <script src="./conversation-archive.js?v=1"></script>
+<script src="./arcanova-core-preset.js?v=1"></script>
 <script>
 // ==================== 全局工具 ====================
 const $ = id => document.getElementById(id);
@@ -4075,7 +4076,8 @@ For ordinary roleplay dialogue, genuine gift-giving, shopping, training and earn
   finalPrompt += ANTI_CHEAT_PROMPT;
   finalPrompt += '\n\n' + HP_GLOBAL_NARRATIVE_STYLE + '\n';
   const arcanovaMemoryContext = window.ArcanovaMemory ? window.ArcanovaMemory.buildPromptContext() : '';
-  return (finalPrompt.trim() || 'You are a text adventure game GM.') + arcanovaMemoryContext;
+  const arcanovaCoreContext = window.ArcanovaCorePreset ? window.ArcanovaCorePreset.build() : '';
+  return (finalPrompt.trim() || 'You are a text adventure game GM.') + arcanovaMemoryContext + '\n\n' + arcanovaCoreContext;
 }
   
 window.onSend = () => {
