@@ -4909,7 +4909,7 @@ function applyWizardGrowthChanges(c){if(!c||typeof c!=='object')return [];const 
 window.graduateWizard=()=>{const stage=wizardStageInfo(),c=gameState.charCard||{};if(c.identityType==='adult')return;if(stage.grade<7){alert('完成七年级与毕业考试后，才能进入成年巫师阶段。');return;}if(!confirm('确认完成霍格沃茨学业，进入成年巫师职业生涯？原有课程、属性和技能都会保留。'))return;c.identityType='adult';gameState.characterProgress=gameState.characterProgress||{};gameState.characterProgress.career=Object.assign({},gameState.characterProgress.career||{},{initialized:true});c.occupation='待选择职业';c.rank='毕业生';c.workplace='待分配';c.yearsWorked='0年';c.occupationDesc='刚刚完成学业，正在寻找第一份正式工作。';const p=ensureWizardGrowth();p.career.path='待选择职业';p.career.rank='毕业生';wizardRecordGrowth('毕业 · 成年阶段','完成七年级学业，正式进入巫师社会。');LS.set('hp_state',gameState);window.renderStatus();window.pushDisplay('system','🎓 恭喜毕业！你的角色已进入成年巫师阶段。请打开角色档案，选择第一份职业。');};
 function renderWizardGrowthPanel(){
  const p=ensureWizardGrowth(),st=wizardStageInfo(),c=gameState.charCard||{},adult=st.key==='adult',v=gameState.stats||{};
- const attrs=Object.entries(WIZARD_ATTRIBUTE_LABELS).map(([k,l])=>{const v=Math.round(p.attributes[k]||0);return '<div class="wg-stat"><div><span>'+l+'</span><b>'+v+'<small>/'+st.cap+'</small></b></div><i><em style="width:'+Math.round(v/st.cap*100)+'%"></em></i></div>';}).join('');
+ const attrs=Object.entries(WIZARD_ATTRIBUTE_LABELS).map(([k,l])=>{const v=Number((Number(p.attributes[k])||0).toFixed(1));return '<div class="wg-stat"><div><span>'+l+'</span><b>'+v+'<small>/'+st.cap+'</small></b></div><i><em style="width:'+Math.round(v/st.cap*100)+'%"></em></i></div>';}).join('');
  const skills=WIZARD_SKILLS.filter(k=>p.skills[k]>0).sort((a,b)=>p.skills[b]-p.skills[a]).slice(0,6);
  const skillHtml=skills.length?skills.map(k=>'<span class="wg-skill">'+WIZARD_SKILL_LABELS[k]+' <b>'+Math.round(p.skills[k])+'</b></span>').join(''):'<span class="wg-empty">尚未形成明显专长。课程、练习与剧情经历会逐步积累技能。</span>';
  const levelStart=Math.pow(p.level-1,2)*35,levelEnd=Math.pow(p.level,2)*35,next=Math.max(0,levelEnd-p.xp),pct=Math.max(0,Math.min(100,Math.round((p.xp-levelStart)/Math.max(1,levelEnd-levelStart)*100)));
@@ -5550,6 +5550,17 @@ window.ccConfirmCreate = () => {
       gameState.scene = '对角巷';
       gameState.stats.galleons = 120;
     }
+  }
+
+  // 新角色开局统一按当前阶段属性上限的 10% 初始化；编辑已有角色时绝不重置成长。
+  if (!isEdit) {
+    const growth = ensureWizardGrowth();
+    const startStage = wizardStageInfo();
+    Object.keys(WIZARD_ATTRIBUTE_LABELS).forEach(key => {
+      growth.attributes[key] = Number((startStage.cap * 0.1).toFixed(1));
+    });
+    // 成年角色也固定采用 10% 起点，避免后续 ensureWizardGrowth 再套用职业预设属性。
+    if (startStage.key === 'adult') growth.career.initialized = true;
   }
 
   c.created = true;
