@@ -6,7 +6,7 @@ const express = require('express');
 const cors = require('cors');
 const {
   login_qr_key, login_qr_create, login_qr_check,
-  user_account, user_playlist, playlist_track_all
+  user_account, user_playlist, playlist_track_all, song_url_v1, song_url
 } = require('NeteaseCloudMusicApi');
 
 const app = express();
@@ -116,6 +116,33 @@ app.get('/api/playlist/:id/tracks',async(req,res)=>{
     }
     const tracks=songs.map(song=>({id:String(song.id),name:song.name,artist:(song.ar||song.artists||[]).map(a=>a.name).join(' / '),album:(song.al&&song.al.name)||(song.album&&song.album.name)||'',duration:song.dt||song.duration||0,cover:(song.al&&song.al.picUrl)||'',url:'https://music.163.com/#/song?id='+song.id}));
     res.json({ok:true,tracks,returned:tracks.length,more});
+  }catch(err){res.status(502).json({error:safeMessage(err)});}
+});
+app.get('/api/song/:id/url',async(req,res)=>{
+  const session=getSession(req,res);if(!session||!requireLogin(session,res))return;
+  const id=String(req.params.id||'');
+  if(!/^\\d+$/.test(id))return res.status(400).json({error:'歌曲 ID 不正确。'});
+  try{
+    let body=null, item=null;
+    try{
+      body=await callApi(song_url_v1,{id,level:'exhigh',cookie:session.data.cookie});
+      item=Array.isArray(body.data)?body.data[0]:null;
+    }catch(_){}
+    if(!item||!item.url){
+      try{
+        body=await callApi(song_url_v1,{id,level:'standard',cookie:session.data.cookie});
+        item=Array.isArray(body.data)?body.data[0]:null;
+      }catch(_){}
+    }
+    if(!item||!item.url){
+      body=await callApi(song_url,{id,cookie:session.data.cookie});
+      item=Array.isArray(body.data)?body.data[0]:null;
+    }
+    if(!item||!item.url){
+      const reason=item&&item.freeTrialInfo?'该歌曲仅支持试听或当前账号无完整播放权限。':'网易云没有提供这首歌的可用播放地址，可能受版权或会员限制。';
+      return res.status(404).json({error:reason,code:item&&item.code||null});
+    }
+    res.json({ok:true,url:item.url,br:item.br||0,level:item.level||'',type:item.type||''});
   }catch(err){res.status(502).json({error:safeMessage(err)});}
 });
 app.post('/api/logout',(req,res)=>{
