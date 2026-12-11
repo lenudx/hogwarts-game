@@ -3575,6 +3575,13 @@ if (Array.isArray(data.forum_posts)) {
   });
   if (gameState.forum.length > 5) gameState.forum = gameState.forum.slice(0, 5);
 }
+      // AI 生成的校园事件写入动态事件档案；事件内容由剧情与人设驱动，不运行固定 NPC 路线
+      if (data.state_changes && Array.isArray(data.state_changes.campus_events) && typeof window.addCampusEvents === 'function') {
+        window.addCampusEvents(data.state_changes.campus_events);
+      }
+      if (data.state_changes && Array.isArray(data.state_changes.campus_event_updates) && typeof window.updateCampusEvents === 'function') {
+        window.updateCampusEvents(data.state_changes.campus_event_updates);
+      }
       LS.set('hp_state', gameState); window.renderStatus();
     }
     // 如果触发了自动清空，自动请求生成新论坛
@@ -4617,5 +4624,5 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
 })();
 </script>
 <script src="./campus-life.js?v=1"></script>
-</body>
+<script src="./campus-world.js?v=1"></script>\n</body>
 </html>
