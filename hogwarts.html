@@ -1113,7 +1113,17 @@ html.hp-reduce-motion .music-art{animation:none!important}
 .hp-news-item footer{margin-top:10px;padding-top:8px;border-top:1px solid #efede5;font-size:9px;color:#a09e91}
 @media(max-width:600px){#modal-character-index .modal-box,#modal-prophet .modal-box{width:100%;height:100dvh;max-height:100%;border:0;border-radius:0}.hp-index-body,.hp-prophet-body{padding:13px!important}.hp-character-grid{grid-template-columns:1fr 1fr}.hp-index-hero,.hp-prophet-hero{padding:16px}}
 </style>
-</head>
+<style id="hp-prophet-forum-v3">
+#modal-prophet .modal-box{width:min(900px,calc(100vw - 20px))!important;background:#f2ecdf!important}
+.hp-paper{max-width:790px;margin:auto;padding:20px;background:#faf6eb;border:1px solid #d6cbb6;color:#343a32;box-shadow:0 8px 30px #302b1d18}
+.hp-paper-head{text-align:center;border-bottom:4px double #4a5046;padding-bottom:12px}.hp-paper-head small{display:flex;justify-content:space-between;font:700 8px Georgia,serif;letter-spacing:.15em;color:#8b806a}.hp-paper-head h2{font:700 clamp(38px,7vw,64px)/1 Georgia,serif;letter-spacing:-.05em;margin:12px 0 5px;color:#252c25}.hp-paper-head b{font:700 16px 'Noto Serif SC',serif;letter-spacing:.6em;padding-left:.6em}.hp-paper-head div{font-size:10px;color:#88816f;margin-top:12px}
+.hp-paper-lead{padding:17px 0;border-bottom:1px solid #cfc5b1}.hp-paper-lead small,.hp-paper-grid article small{font-size:9px;letter-spacing:.1em;color:#98734c}.hp-paper-lead h3{font:700 clamp(23px,4vw,34px)/1.45 'Noto Serif SC',serif;margin:7px 0;color:#2e382e}.hp-paper-lead p,.hp-paper-grid article p{font:13px/2 'Noto Serif SC',serif;color:#596055}.hp-paper-lead footer,.hp-paper-grid article footer{font-size:9px;color:#928773}
+.hp-paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.hp-paper-grid article{padding:15px 0;border-bottom:1px solid #d8cfbd}.hp-paper-grid h4{font:700 17px/1.5 'Noto Serif SC',serif;margin:7px 0;color:#354035}.hp-paper-foot{border-top:3px double #9e947e;margin-top:14px;padding-top:9px;text-align:center;font:8px Georgia,serif;letter-spacing:.13em;color:#897e69}
+.hp-paper-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px auto;font-size:10px;color:#888675}.hp-paper-actions button,.forum-reply-compose button{border:0;border-radius:9px;background:#465b49;color:white;padding:10px 14px;font-size:11px}.hp-paper-loading{padding:80px 15px;text-align:center;color:#65745f;font:600 18px 'Noto Serif SC',serif}
+#modal-forum .modal-box{width:min(820px,calc(100vw - 20px))!important;background:#f8f8f2!important}#modal-forum .modal-body{padding:16px!important;background:#f8f8f2}
+.forum-photo-hero{background-image:linear-gradient(90deg,rgba(20,31,25,.82),rgba(20,31,25,.12)),url('https://images.unsplash.com/photo-1530608031805-8e170c1b793a?auto=format&fit=crop&w=1400&q=85');background-size:cover;background-position:center;height:190px;border-radius:15px;position:relative;margin-bottom:16px}.forum-category{display:inline-block;padding:4px 9px;border-radius:20px;background:#edf1e8;color:#75846d;font-size:9px}.forum-post-card{padding:17px!important;border-radius:15px!important;background:#fffefa!important;border:1px solid #e6e5da!important;box-shadow:0 5px 18px #35442c0a!important}.forum-post-content{white-space:pre-wrap;font-size:12px;line-height:1.9;color:#70796e}.forum-replies{margin-top:12px;background:#f4f6ef!important;padding:12px!important;border-radius:12px!important}.forum-replies>strong{font:600 12px 'Noto Serif SC',serif;color:#5b6e59}.forum-replies .reply{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid #e6e9df;font-size:11px;color:#687365}.forum-replies .reply b{min-width:65px;color:#71816b}.forum-reply-compose{display:flex;gap:7px;margin-top:10px}.forum-reply-compose input{flex:1;min-width:0;border:1px solid #e2e5d9;border-radius:9px;padding:10px;background:#fffefa;font-size:11px}
+@media(max-width:600px){.hp-paper{padding:13px}.hp-paper-grid{grid-template-columns:1fr}.hp-paper-actions{align-items:flex-start;flex-direction:column}.forum-photo-hero{height:170px}}
+</style></head>
 <body>
 
 <div id="app">
@@ -1676,29 +1686,15 @@ window.openCharacterIndex = () => {
   box.innerHTML='<section class="hp-index-hero"><small>CHARACTER DIRECTORY · '+esc(tl.id.toUpperCase())+'</small><h4>这一时代，谁正在书写故事？</h4><p>角色名录会随你选择的时间线切换。点开人物，可以查看档案、关系与故事中逐渐揭晓的细节。</p><div class="hp-index-meta"><span>'+esc(tl.name)+'</span><span>'+esc(tl.range)+'</span><span>'+esc(yearText)+'</span><span>'+all.length+' 位人物</span></div></section><div class="hp-index-section"><b>时代相关人物</b><small>CAST OF THIS ERA</small></div><div class="hp-character-grid">'+all.map(x=>'<button class="hp-character-card" onclick="window.closeModal(\'modal-character-index\');window.openNpcDetail(\''+esc(x[0]).replace(/'/g,'&#39;')+'\')"><strong>'+esc(x[0])+'</strong><small>'+esc(x[1])+'</small><em>查看人物档案 ↗</em></button>').join('')+'</div><p class="hp-index-note">名录按时间线提供基础人物介绍；具体出场、年龄与关系仍以当前剧情和存档为准。你在故事中遇见的新人物也会自动收录。</p>';
   modal.classList.add('show');
 };
-window.openProphetDaily = () => {
-  const modal=$('modal-prophet'); const box=$('prophet-body'); if(!modal||!box)return;
-  const c=gameState.charCard||{}; const timeline=c.timeline||'child'; const time=gameState.time||'时间未明'; const scene=gameState.scene||'霍格沃茨';
-  const y=(String(time).match(/(?:18|19|20)\d{2}/)||[])[0]||'1991';
-  const issueKey='hp_prophet_'+timeline+'_'+y+'_'+String(time).slice(0,30);
-  let items=LS.get(issueKey,null);
-  if(!Array.isArray(items)||!items.length){
-    const pool={
-      ancient:[['霍格沃茨四院的理念之争','四位创始人对学生选拔与教育理念展开新的讨论。','城堡内部 · 长桌旁'],['禁林边缘出现古老魔法痕迹','巡夜者报告林地深处有不属于当代的魔法波动。','禁林边界']],
-      ancestor:[['魔法部关注格林德沃势力','欧洲大陆传来的消息令国际魔法合作司提高警惕。','伦敦 · 魔法部'],['霍格沃茨迎来一位特别访客','阿不思·邓布利多收到一封来自远方的私人信件。','霍格沃茨']],
-      long:[['斯莱特林继承人的传闻再起','城堡里有人声称在密室附近听见了奇怪的声音。','霍格沃茨 · 地下走廊'],['鼻涕虫俱乐部即将举办聚会','斯拉格霍恩教授正在挑选受邀学生。','霍格沃茨 · 魔药教室']],
-      parent:[['凤凰社秘密联络','反对黑魔王势力的巫师正在寻找可靠盟友。','英国魔法界'],['霍格沃茨学生间流言四起','关于黑魔法防御术与毕业去向的讨论正在升温。','霍格沃茨']],
-      child:[['《预言家日报》追踪魔法部风波','有关魔法部与霍格沃茨的消息在巫师社会持续发酵。','伦敦 · 对角巷'],['魁地奇赛季进入焦点','各学院球队加紧训练，学院杯竞争逐渐升温。','霍格沃茨 · 魁地奇球场'],['禁林边缘传来异动','海格提醒学生近期不要擅自靠近禁林。','霍格沃茨 · 禁林']],
-      grand:[['新一代学生开启校园生活','霍格沃茨列车即将迎来新一批年轻巫师。','国王十字车站'],['魔法部讨论新的校园安全条例','关于学生使用魔法与校外活动的议题正在讨论。','伦敦 · 魔法部']]
-    };
-    const base=pool[timeline]||pool.child;
-    items=base.map((v,i)=>({tag:i===0?'头条':'校园／世界动态',title:v[0],desc:v[1],place:v[2]}));
-    const live=(Array.isArray(gameState.actors)?gameState.actors:[]).filter(n=>n&&n!=='你');
-    if(live.length) items.unshift({tag:'与你有关',title:live[0]+'此刻也在行动',desc:'你当前场景中出现了'+live.slice(0,3).join('、')+'。他们可能正忙于自己的安排，新的交集随时会发生。',place:scene});
-    LS.set(issueKey,items);
-  }
-  box.innerHTML='<section class="hp-prophet-hero"><small>THE DAILY PROPHET · '+esc(y)+' EDITION</small><h4>魔法世界，从未停止转动。</h4><p>即使你暂时停下脚步，城堡、魔法部与巫师社会也仍有各自的消息正在发生。</p></section><div class="hp-news-date"><span>'+esc(time)+'</span><span>世界动态 · '+esc(scene)+'</span></div><div class="hp-news-list">'+items.map((n,i)=>'<article class="hp-news-item"><span class="tag">'+esc(n.tag||'世界动态')+'</span><h5>'+esc(n.title)+'</h5><p>'+esc(n.desc)+'</p><footer>报道地点：'+esc(n.place||'魔法世界')+' · '+(i===0?'本期焦点':'世界动态')+'</footer></article>').join('')+'</div><p class="hp-index-note">本期内容依据角色时间线、当前日期、地点与在场人物生成并保存；剧情推进后可刷新页面以外的时间线条件来形成后续报道。未发生的原著大事件不会被标记为已发生。</p>';
-  modal.classList.add('show');
+window.openProphetDaily=()=>{const m=$('modal-prophet');if(!m)return;m.classList.add('show');window.renderProphetPaper(false);};
+window.renderProphetPaper=async(force)=>{
+ const box=$('prophet-body');if(!box)return;const tl=(gameState.charCard||{}).timeline||'child';const time=gameState.time||'时间未明';const scene=gameState.scene||'霍格沃茨';const year=(String(time).match(/(?:18|19|20)\\d{2}/)||[])[0]||'1991';const turn=Array.isArray(history)?history.length:0;const key='hp_prophet_v3_'+tl+'_'+year+'_'+turn;let articles=force?null:LS.get(key,null);
+ const draw=(arr,ai)=>{box.innerHTML='<div class="hp-paper"><header class="hp-paper-head"><small>WIZARDING WORLD NEWS · ONE KNUT</small><h2>The Daily Prophet</h2><b>预 言 家 日 报</b><div>'+esc(year)+' · '+esc(time)+' · '+esc(tl)+'</div></header><section class="hp-paper-lead"><small>本期头条 · '+esc(arr[0].category||'世界新闻')+'</small><h3>'+esc(arr[0].title)+'</h3><p>'+esc(arr[0].content)+'</p><footer>报道地点：'+esc(arr[0].place||scene)+'</footer></section><div class="hp-paper-grid">'+arr.slice(1).map((x,i)=>'<article><small>0'+(i+2)+' · '+esc(x.category||'巫师世界')+'</small><h4>'+esc(x.title)+'</h4><p>'+esc(x.content)+'</p><footer>'+esc(x.place||scene)+'</footer></article>').join('')+'</div><div class="hp-paper-foot">THE DAILY PROPHET · '+arr.length+' ARTICLES · '+(ai?'AI EDITION':'EDITORIAL EDITION')+'</div></div><div class="hp-paper-actions"><span>报道随当前时间线与剧情进度更新。</span><button onclick="window.renderProphetPaper(true)">↻ 生成新一期</button></div>';};
+ if(Array.isArray(articles)&&articles.length>=3){draw(articles,true);return;}box.innerHTML='<div class="hp-paper-loading">猫头鹰正在送来最新一期……</div>';
+ const recent=(displayHistory||[]).slice(-8).map(x=>x.text||'').join('\\n').slice(-3500);const prompt='你是预言家日报主编。严格返回JSON：{"articles":[{"category":"分类","title":"标题","content":"80-130字新闻正文","place":"地点"}]}。必须生成恰好5篇不同报道。严格遵守时间线、年份、人物生卒和年龄；结合当前地点、在场人物和近期剧情；不能把未来事件写成已发生。时间线：'+tl+'；时间：'+time+'；地点：'+scene+'；在场：'+(gameState.actors||[]).join('、')+'；近期剧情：'+recent;
+ let ai=false;const profile=apiProfiles.find(x=>x.id===activeApiProfileId);if(profile&&profile.key){try{const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),30000);try{const res=await fetch(profile.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+profile.key},body:JSON.stringify({model:profile.model,messages:[{role:'user',content:prompt}],temperature:.85}),signal:ctl.signal});if(res.ok){let raw=(await res.json()).choices[0].message.content;raw=raw.replace(/^```json\\s*/i,'').replace(/```/g,'');const x=raw.indexOf('{'),y=raw.lastIndexOf('}');if(x>=0&&y>x)raw=raw.slice(x,y+1);articles=JSON.parse(raw).articles;ai=true;}}finally{clearTimeout(timer);}}catch(e){console.warn('日报AI生成失败',e);}}
+ if(!Array.isArray(articles)||articles.length<3){const names=tl==='parent'?['凤凰社秘密联络引发关注','魔法部发布安全提醒','霍格沃茨调整巡查安排','巫师社会流言持续发酵','霍格莫德出行提醒']:tl==='long'?['霍格沃茨学院传统再成话题','鼻涕虫俱乐部筹备聚会','古代魔法文献引起关注','魔法部讨论教育议题','年轻巫师学术表现受瞩目']:['魁地奇训练进入关键阶段','图书馆限制区管理再受关注','对角巷商铺迎来补货','霍格沃茨课程安排引发讨论','海格提醒学生尊重神奇生物'];articles=names.map((n,i)=>({category:['头版消息','校园新闻','巫师社会','城堡生活','人物观察'][i],title:n,content:'本报收到来自'+scene+'的消息。随着'+time+'的到来，相关事件正在巫师社会与校园中引起讨论。校方及知情人士尚未公布更多细节，本报将继续追踪后续发展。',place:scene}));}
+ articles=articles.slice(0,5).map(x=>({category:String(x.category||'世界动态'),title:String(x.title||'巫师世界消息'),content:String(x.content||''),place:String(x.place||scene)}));while(articles.length<3)articles.push({category:'世界动态',title:'巫师世界今日观察',content:'编辑部将继续关注当前时代的校园与社会动态。',place:scene});LS.set(key,articles);draw(articles,ai);
 };
 window.renderDailyBoard = () => {
   const box = $('daily-body');
@@ -2187,139 +2183,13 @@ window.swipeMsg = (idx, dir) => {
 };
 
 // ==================== 学院论坛 ====================
-window.renderForum = () => {
-  const box = $('forum-body');
-  if (!box) return;
-  const posts = gameState.forum || [];
-  const hero = '<section class="forum-photo-hero" style="background-image:linear-gradient(90deg,rgba(17,25,22,.82),rgba(24,30,25,.2)),url(https://images.unsplash.com/photo-1530608031805-8e170c1b793a?auto=format&fit=crop&w=1400&q=85);background-size:cover;background-position:center 48%;"><div class="forum-photo-copy"><span>THE HOGWARTS CHRONICLE</span><h4>每一段传闻，都从这里开始。</h4><p>课间闲谈、魁地奇赛况、深夜密语——写下你想让城堡听见的事。</p></div><div class="forum-live-mark">✦ 学生公共留言板 · Photo: Jonathan Singer / Unsplash</div></section><div class="forum-feed-heading"><strong>最新校园动态</strong><small>'+posts.length+' 条记录</small></div>';
-  if (!posts.length) { box.innerHTML = hero + '<div class="forum-empty"><strong>公告栏还很安静。</strong><p>先写下第一条消息，让这座城堡热闹起来。</p><button class="primary" onclick="window.newForumPost()">写下第一条帖子 ↗</button></div>'; return; }
-  box.innerHTML = hero + posts.map((p, i) => '<article class="forum-post-card"><div class="forum-post-top"><span class="forum-post-avatar">'+esc((p.author||'H').slice(0,1))+'</span><div><strong>'+esc(p.author)+'</strong><small>'+esc(p.time)+'</small></div><span class="forum-post-number">#'+String(i+1).padStart(2,'0')+'</span></div><h4>'+esc(p.title)+'</h4><p>'+esc(p.body)+'</p><div class="forum-replies">'+(p.replies||[]).map(r => '<div class="reply"><div class="rn">'+esc(r.author)+'</div><div class="rc">'+esc(r.text)+'</div></div>').join('')+'</div></article>').join('');
+window.renderForum=()=>{
+ const box=$('forum-body');if(!box)return;const posts=gameState.forum||[];const hero='<section class="forum-photo-hero"><div class="forum-photo-copy"><span>HOGWARTS STUDENT GAZETTE</span><h4>城堡里的声音，都值得被听见。</h4><p>课程、魁地奇、秘密传闻与日常琐事。</p></div></section><div class="forum-feed-heading"><strong>学院公共讨论</strong><small>'+posts.length+' 条话题</small></div>';
+ if(!posts.length){box.innerHTML=hero+'<div class="forum-empty"><strong>羊皮纸上还没有字迹。</strong><p>成为第一个发起讨论的人吧。</p><button class="primary" onclick="window.newForumPost()">写下第一篇帖子 ↗</button></div>';return;}
+ box.innerHTML=hero+posts.map((p,i)=>'<article class="forum-post-card"><div class="forum-post-top"><span class="forum-post-avatar">'+esc((p.author||'H').slice(0,1))+'</span><div><strong>'+esc(p.author||'匿名学生')+'</strong><small>'+esc(p.time||'刚刚')+'</small></div><span class="forum-post-number">#'+(i+1)+'</span></div><span class="forum-category">'+esc(p.category||'校园讨论')+'</span><h4>'+esc(p.title)+'</h4><p class="forum-post-content">'+esc(p.body)+'</p><div class="forum-replies"><strong>学生回帖 · '+((p.replies||[]).length)+'</strong>'+((p.replies||[]).map((r,j)=>'<div class="reply"><b>'+esc(r.author||'匿名')+'</b><span>'+esc(r.text||'')+'</span></div>').join('')||'<p>还没有回复，来写下第一条吧。</p>')+'</div><div class="forum-reply-compose"><input id="forum-reply-'+i+'" placeholder="写一条回复……" maxlength="500"><button onclick="window.submitForumReply('+i+')">回复 ↗</button></div></article>').join('');
 };
-
-window.newForumPost = async () => {
-  const title = prompt('帖子标题：');
-  if (!title) return;
-  const body = prompt('帖子内容：');
-  if (!body) return;
-  
-  gameState.forum.unshift({
-    title, body, author: gameState.name || '你', time: '刚刚', replies: []
-  });
-  if (gameState.forum.length > 5) gameState.forum = gameState.forum.slice(0, 5);
-  LS.set('hp_state', gameState);
-  window.renderForum();
-
-  // 让 AI 生成跟帖（如果没填 API，就用模拟跟帖）
-  try {
-    const apiProfile = apiProfiles.find(p => p.id === activeApiProfileId);
-    let reply = { reply: "模拟跟帖：楼主说得对！\n我也想去看看\n+1\n这学期变形术太难了\n你是哪个学院的？" };
-    
-    if (apiProfile && apiProfile.key) {
-      try {
-        const res = await fetch(apiProfile.url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiProfile.key },
-          body: JSON.stringify({
-            model: apiProfile.model,
-            messages: [{ role: 'user', content: `【学院论坛场景】玩家在霍格沃茨学院论坛发了一个新帖，标题《${title}》，内容：「${body}」。请生成 6-8 条其他学生（或匿名）的跟帖，用 JSON 的 reply 字段返回，每条一行，格式："网名：内容"。语气要像真实的霍格沃茨学生，围绕学院、课程、魁地奇、八卦等话题。` }],
-            temperature: 0.9
-          })
-        });
-        if (res.ok) {
-          const j = await res.json();
-          let txt = j?.choices?.[0]?.message?.content || '';
-          let s = txt.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
-          const a = s.indexOf('{'), b = s.lastIndexOf('}');
-          if (a >= 0 && b > a) s = s.slice(a, b + 1);
-          const parsed = JSON.parse(s);
-          if (parsed.reply) reply = parsed;
-        }
-      } catch (e) {}
-    }
-
-    if (reply.reply) {
-      reply.reply.split('\n').filter(Boolean).forEach(line => {
-        const idx = line.indexOf('：') >= 0 ? line.indexOf('：') : line.indexOf(':');
-        if (idx > 0) gameState.forum[0].replies.push({ author: line.slice(0,idx).trim(), text: line.slice(idx+1).trim() });
-        else gameState.forum[0].replies.push({ author: '匿名', text: line.trim() });
-      });
-      if (gameState.forum[0].replies.length > 8) gameState.forum[0].replies = gameState.forum[0].replies.slice(0, 8);
-      LS.set('hp_state', gameState);
-      window.renderForum();
-    }
-  } catch(e) {}
-};
-// ==================== 论坛自动生成逻辑 ====================
-window.refreshForumWithAI = async () => {
-  const btn = event && event.target ? event.target : null;
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ 生成中...'; }
-  
-  // 1. 准备上下文（当前场景、在场人物、最近剧情）
-  const actors = (gameState.actors || ['你']).join('、');
-  const scene = gameState.scene || '霍格沃茨';
-  const recentPlot = (displayHistory || []).slice(-5).map(m => {
-    const txt = m.versions ? m.versions[m.activeVersion || 0] : (m.text || '');
-    return (m.role === 'user' ? '玩家：' : '') + txt;
-  }).join('\n');
-  
-  const prompt = `【学院论坛场景】当前地点：${scene}，在场人物：${actors}。最近剧情：\n${recentPlot}\n\n请根据以上情境，生成 5 个霍格沃茨学院论坛的帖子。要求：\n1. 必须返回严格的 JSON 数组格式，不要带任何 Markdown 代码块。\n2. 每条帖子包含字段：title（标题）、author（发帖人，尽量用当前在场人物）、body（楼主正文，100字左右）、replies（跟帖数组，包含 7-8 条，每条有 author 和 text）。\n3. 语气要像真实的霍格沃茨学生，围绕学院、课程、魁地奇、八卦、当前剧情等话题。`;
-
-  let newPosts = [];
-
-  // 2. 尝试调用 API
-  const apiProfile = apiProfiles.find(p => p.id === activeApiProfileId);
-  if (apiProfile && apiProfile.key) {
-    try {
-      const res = await fetch(apiProfile.url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiProfile.key },
-        body: JSON.stringify({
-          model: apiProfile.model,
-          messages: [{ role: 'user', content: prompt }],
-          temperature: 0.9
-        })
-      });
-      if (res.ok) {
-        const j = await res.json();
-        let txt = j?.choices?.[0]?.message?.content || '';
-        let s = txt.replace(/```json/gi, '').replace(/```/g, '').trim();
-        const a = s.indexOf('['), b = s.lastIndexOf(']');
-        if (a >= 0 && b > a) {
-          newPosts = JSON.parse(s.slice(a, b + 1));
-        }
-      }
-    } catch (e) { console.error('AI论坛生成失败', e); }
-  }
-
-  // 3. 如果没有 API 或 AI 生成失败，就用模拟数据兜底
-  if (!newPosts || !Array.isArray(newPosts) || newPosts.length === 0) {
-    newPosts = [
-      { title: `关于${scene}的奇遇`, author: actors.split('、')[0] || '匿名', body: `今天在${scene}经历了一些不可思议的事情，感觉霍格沃茨真的每天都有新惊喜。你们有没有遇到过类似的情况？评论区聊聊！`, replies: [
-        { author: '吃瓜同学A', text: '楼主详细说说！' }, { author: '吃瓜同学B', text: '+1，我也想知道' }, { author: '吃瓜同学C', text: '听上去好危险' }, { author: '吃瓜同学D', text: '这学期怪事真多' }, { author: '吃瓜同学E', text: '蹲后续' }, { author: '吃瓜同学F', text: '别是又在禁林迷路了吧' }, { author: '吃瓜同学G', text: '注意安全啊' }
-      ]},
-      { title: '求推荐好吃的糖果', author: '蜂蜜公爵常客', body: '最近去霍格莫德买了好多比比多味豆，结果吃到了耳屎味和呕吐味，心态崩了。大家有什么好吃的糖果推荐吗？', replies: [
-        { author: '甜食控', text: '巧克力蛙永远不会踩雷' }, { author: '路人甲', text: '滋滋蜜蜂糖好吃' }, { author: '魁地奇迷', text: '推荐胡椒小顽童' }, { author: '匿名', text: '多味豆就是开盲盒哈哈' }, { author: '赫奇帕奇学生', text: '去蜂蜜公爵买糖丝羽毛笔' }, { author: '高年级学长', text: '小心牙齿长蛀虫' }, { author: '新生', text: '学到了' }
-      ]},
-      { title: '魁地奇训练好难', author: '替补击球手', body: '这周魁地奇训练伍德学长太严厉了，要求我们在雨中飞了整整三个小时。大家觉得今年我们能拿冠军吗？', replies: [
-        { author: '格兰芬多粉丝', text: '今年必须拿冠军！' }, { author: '斯莱特林路人', text: '想得美' }, { author: '找球手', text: '多练练总没坏处' }, { author: '观众', text: '加油加油' }, { author: '队长', text: '严师出高徒' }, { author: '新生', text: '学长们辛苦了' }, { author: '匿名', text: '别练太晚被费尔奇抓了' }
-      ]},
-      { title: '图书馆占座问题', author: '泡图书馆的学霸', body: '平斯夫人今天又发飙了，因为有人把书乱放。大家能不能自觉一点，给真正想学习的人留个位置？', replies: [
-        { author: '拉文克劳学生', text: '支持，我今天找书找了半小时' }, { author: '备考党', text: 'O.W.L.考试快到了，大家互相体谅' }, { author: '路人', text: '有些人就是素质差' }, { author: '匿名', text: '平斯夫人脾气真大' }, { author: '低年级', text: '我都不敢去图书馆了' }, { author: '级长', text: '我会向上面反映的' }, { author: '吃瓜', text: '好可怕' }
-      ]},
-      { title: '夜游被抓扣分了', author: '倒霉蛋', body: '昨晚十一点半在走廊溜达，被费尔奇逮个正着，直接扣了十分。大家引以为戒，晚上十点以后千万别出公共休息室！', replies: [
-        { author: '夜游神', text: '节哀，我之前也被抓过' }, { author: '乖乖牌', text: '活该，违规就要认罚' }, { author: '匿名', text: '费尔奇晚上不睡觉的吗' }, { author: '学长', text: '隐身衣了解一下' }, { author: '新生', text: '好恐怖，我绝对不夜游' }, { author: '吃瓜', text: '经典剧情' }, { author: '调皮鬼', text: '下次小心点' }
-      ]}
-    ];
-  }
-
-  // 4. 覆盖旧论坛，限制最多 5 条帖子
-  gameState.forum = newPosts.slice(0, 5);
-  LS.set('hp_state', gameState);
-  window.renderForum();
-
-  if (btn) { btn.disabled = false; btn.textContent = '🔄 刷新论坛'; }
-  window.pushDisplay('system', '🔄 学院论坛已刷新（共5个帖子，每帖7~8条跟帖）');
-};
+window.newForumPost=()=>{const title=prompt('帖子标题：');if(!title)return;const body=prompt('帖子内容：');if(!body)return;if(!Array.isArray(gameState.forum))gameState.forum=[];gameState.forum.unshift({title:title,body:body,category:'校园讨论',author:gameState.name||'你',time:gameState.time||'刚刚',replies:[]});gameState.forum=gameState.forum.slice(0,20);LS.set('hp_state',gameState);window.renderForum();};
+window.submitForumReply=(i)=>{const p=gameState.forum&&gameState.forum[i];const el=$('forum-reply-'+i);if(!p||!el)return;const value=el.value.trim();if(!value)return;if(!Array.isArray(p.replies))p.replies=[];p.replies.push({author:gameState.name||'你',text:value});LS.set('hp_state',gameState);window.renderForum();};
 // ==================== 交易模块 ====================
 const SHOP_DATA = [
   { shop: '蜂蜜公爵 & 三把扫帚', key: 'honeydukes', items: [
