@@ -4929,25 +4929,35 @@ window.importSaveFile = (e) => {
   const file = e.target.files[0];
   if(!file) return;
   const reader = new FileReader();
-  reader.onload = ev => {
+  reader.onload = async ev => {
     try{
       const data = JSON.parse(ev.target.result);
       if(!data || data.type !== 'hogwarts-save' || !data.data){
         alert('格式错误：不是霍格沃茨存档文件。');
         return;
       }
+      const id = 'save_' + Date.now() + '_' + Math.random().toString(36).slice(2,6);
+      const importedData = JSON.parse(JSON.stringify(data.data));
+      if(importedData.displayHistoryArchiveId && !Array.isArray(importedData.displayHistory)){
+        throw new Error('该文件引用了另一台设备的本地聊天档案，请在原设备重新导出完整存档。');
+      }
+      if(Array.isArray(importedData.displayHistory) && window.ArcanovaArchive && arcanovaArchiveMode==='indexeddb'){
+        await window.ArcanovaArchive.saveSnapshot(id,importedData.displayHistory);
+        importedData.displayHistoryArchiveId=id;
+        delete importedData.displayHistory;
+      }
       const saves = getSaves();
       saves.push({
-        id: 'save_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+        id:id,
         name: (data.name || '导入存档') + ' (导入)',
         subtitle: data.subtitle || '',
         ts: Date.now(),
-        data: data.data
+        data: importedData
       });
       setSaves(saves);
       window.renderSaveList();
-      alert('已导入存档。');
-    }catch(err){ alert('解析失败：' + err.message); }
+      alert('已导入存档，聊天记录已完整保留。');
+    }catch(err){ alert('导入失败：' + err.message); }
   };
   reader.readAsText(file);
   e.target.value = '';
