@@ -396,6 +396,21 @@ main { flex: 1; display: flex; overflow: hidden; position: relative; }
  #modal-create .modal-head,#modal-forum-compose .modal-head,#modal-npc .modal-head,
  #modal-settings>.modal-box>.modal-head{min-height:96px;padding:15px!important}
 }
+
+/* Message replay controls */
+.msg{position:relative!important;padding-bottom:42px!important}
+.msg .msg-content{white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-replay-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ position:absolute;right:10px;bottom:7px;z-index:2;
+ min-height:27px;padding:3px 10px;border-radius:20px;
+ border:1px solid rgba(117,137,111,.24);background:rgba(255,255,255,.72);
+ color:#71856e;font:500 11px 'DM Sans','Noto Serif SC',sans-serif;
+ box-shadow:0 2px 7px rgba(55,70,52,.06);cursor:pointer;
+}
+.msg-replay-btn:active{transform:scale(.96);background:#e8eee5}
+.msg-menu-box #menu-btn-repeat{display:block}
+@media(hover:hover){.msg-replay-btn:hover{background:#edf3e9;border-color:#b9c9b2;color:#4f684e}}
 </style>
 
 <!-- INS-INSPIRED HOGWARTS UI REFRESH: visual layer only; gameplay logic untouched -->
@@ -1245,6 +1260,7 @@ html.hp-reduce-motion .music-art{animation:none!important}
   <div class="msg-menu-box" onclick="event.stopPropagation()" ontouchstart="event.stopPropagation()">
     <div class="msg-menu-title" id="msg-menu-title">◈ 消息操作</div>
     <button id="menu-btn-regen" onclick="window.menuRegen()">🔁 再说一个（重新生成）</button>
+    <button id="menu-btn-repeat" onclick="window.menuRepeat()">🔊 重说这条消息</button>
     <button id="menu-btn-edit" onclick="window.menuEdit()">✏️ 修改内容</button>
     <button onclick="window.menuDelete()" class="danger">🗑 删除这条消息</button>
     <button onclick="window.hideMesMenu()" class="cancel" type="button">取消</button>
@@ -1872,7 +1888,27 @@ window.renderStatus = () => {
   window.renderCharSidebar();
 };
 
-function makeMsgEl(role, text) { const d = document.createElement('div'); d.className = 'msg ' + role; d.textContent = text; return d; }
+function makeMsgEl(role, text) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  const content = document.createElement('span');
+  content.className = 'msg-content';
+  content.textContent = text;
+  d.appendChild(content);
+  const replay = document.createElement('button');
+  replay.type = 'button';
+  replay.className = 'msg-replay-btn';
+  replay.textContent = '↻ 重说';
+  replay.setAttribute('aria-label', '朗读这条消息');
+  replay.title = '朗读这条消息';
+  replay.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const idx = Number(d.dataset.idx);
+    window.repeatMessage(idx);
+  });
+  d.appendChild(replay);
+  return d;
+}
 function getMsgText(m) {
   if (m.versions && Array.isArray(m.versions)) {
     return m.versions[m.activeVersion || 0] || '';
@@ -2012,6 +2048,37 @@ function attachMsgGestures(el, idx) {
 
 // ==================== 消息菜单 ====================
 let menuTargetIdx = -1;
+
+window.repeatMessage = (idx) => {
+  const m = displayHistory[idx];
+  if (!m) return;
+  const text = String(getMsgText(m) || '').trim();
+  if (!text) return;
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    alert('当前浏览器暂不支持语音朗读。');
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'zh-CN';
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    const voices = window.speechSynthesis.getVoices();
+    const zhVoice = voices.find(v => /^zh(-|_)?CN/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang));
+    if (zhVoice) utterance.voice = zhVoice;
+    window.speechSynthesis.speak(utterance);
+  } catch (err) {
+    console.warn('消息朗读失败：', err);
+    alert('暂时无法朗读这条消息。');
+  }
+};
+
+window.menuRepeat = () => {
+  const idx = menuTargetIdx;
+  window.hideMesMenu();
+  window.repeatMessage(idx);
+};
 
 window.showMesMenu = (idx) => {
   if (idx < 0 || !displayHistory[idx]) return;
