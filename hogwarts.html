@@ -5637,6 +5637,7 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
       if(!box)return;
       box.innerHTML='';
       if(!data.playlists||!data.playlists.length){box.textContent='这个账号暂时没有可导入的歌单。';return;}
+      $id('hp-ncm-refresh-btn').hidden=false;$id('hp-ncm-logout-btn').hidden=false;
       status('已读取 '+data.playlists.length+' 个歌单。点击「导入歌曲」即可加入游戏留声室。');
       data.playlists.forEach(p=>{
         const row=document.createElement('div');row.className='hp-ncm-playlist';
@@ -5681,7 +5682,7 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
   };
   document.addEventListener('DOMContentLoaded',()=>{
     const input=$id('hp-ncm-api');if(input)input.value=savedBase();
-    if(savedBase())status('音乐同步服务地址已保存，可以扫码登录。');
+    if(savedBase()){status('正在检查已保存的网易云登录状态…');window.hpMusicLoadPlaylists();}
   });
 })();
 </script>
