@@ -4727,7 +4727,7 @@ window.backTerminalToContacts=()=>{
   const t=ensureTerminalState();t.active='';LS.set('hp_state',gameState);window.renderPersonalTerminal();
 };
 window.renderPersonalTerminal=()=>{
-  const t=ensureTerminalState(),list=$('hp-terminal-contact-list'),count=$('hp-terminal-contact-count');if(!list)return;
+  const t=ensureTerminalState(),list=$('hp-terminal-contact-list'),count=$('hp-terminal-contact-count');if(!list)return;const title=$('hp-terminal-top-name');if(title)title.textContent='私人通讯';
   const query=(($('hp-terminal-search')||{}).value||'').trim().toLowerCase();
   const all=terminalNpcNames(),names=all.filter(n=>!query||n.toLowerCase().includes(query));
   const unlocked=t.contacts.filter(n=>all.includes(n));
