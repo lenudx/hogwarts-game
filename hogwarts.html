@@ -3020,12 +3020,13 @@ if (!gameState.shops || !gameState.shops.honeydukes) {
 
 // 价格表升级：同步更新已有存档中的商品价格，不覆盖玩家当前商店库存或其他自定义字段。
 SHOP_DATA.forEach(shop => {
-  const savedItems = Array.isArray(gameState.shops[shop.key]) ? gameState.shops[shop.key] : [];
+  const hasSavedItems = Array.isArray(gameState.shops[shop.key]);
+  const savedItems = hasSavedItems ? gameState.shops[shop.key] : [];
   gameState.shops[shop.key] = savedItems.map(item => {
     const latest = shop.items.find(entry => entry.name === item.name);
     return latest ? Object.assign({}, item, { price: latest.price, priceText: latest.priceText }) : item;
   });
-  if (!savedItems.length) gameState.shops[shop.key] = JSON.parse(JSON.stringify(shop.items));
+  if (!hasSavedItems) gameState.shops[shop.key] = JSON.parse(JSON.stringify(shop.items));
 });
 LS.set('hp_state', gameState);
 
