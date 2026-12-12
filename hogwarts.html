@@ -2024,6 +2024,10 @@ function normalizeGameState(state, defaults) {
   normalized.flags = state.flags && typeof state.flags === 'object' && !Array.isArray(state.flags)
     ? state.flags : {};
   normalized.actors = Array.isArray(state.actors) ? state.actors : fallback.actors;
+  normalized.characters = state.characters && typeof state.characters === 'object' && !Array.isArray(state.characters)
+    ? state.characters : {};
+  normalized.relationsTags = state.relationsTags && typeof state.relationsTags === 'object' && !Array.isArray(state.relationsTags)
+    ? state.relationsTags : {};
   return normalized;
 }
 gameState = normalizeGameState(gameState, DEFAULT_STATE);
@@ -4878,7 +4882,7 @@ window.loadSave = async (id) => {
     try{const archived=await window.ArcanovaArchive.loadSnapshot(d.displayHistoryArchiveId);if(!Array.isArray(archived))throw new Error('存档聊天档案不存在');restoredDisplay=archived;}
     catch(e){alert('聊天档案读取失败，未切换当前进度：'+(e.message||e));return;}
   }
-  if(d.gameState) gameState = d.gameState;
+  if(d.gameState) gameState = normalizeGameState(d.gameState, DEFAULT_STATE);
   if(Array.isArray(d.history)) history = d.history;
   displayHistory = restoredDisplay;
   LS.set('hp_state', gameState);
