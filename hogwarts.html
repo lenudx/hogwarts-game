@@ -1948,7 +1948,7 @@ html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight
 </div>
 
 <script src="./conversation-archive.js?v=1"></script>
-<script src="./arcanova-core-preset.js?v=2"></script>
+<script src="./arcanova-core-preset.js?v=3"></script>
 <script>
 // ==================== 全局工具 ====================
 const $ = id => document.getElementById(id);
@@ -3864,6 +3864,9 @@ const HP_GLOBAL_NARRATIVE_STYLE = `
 七、情感表达：以行为与对白为主，避免大段直白抒情。关系亲疏通过称呼、语气、目光、距离和实际行动体现；不擅自改变角色关系，不让NPC无条件顺从玩家。
 八、禁用表达：杜绝网络用语、现代社媒语气、过度营销文案、机械总结、AI自我说明和连续使用“显然/似乎/仿佛”等套语。避免陈词滥调和重复意象；比喻只在确有表达价值时少量使用。
 九、格式优先级：严格服从当前模块要求的输出格式、JSON结构、字数、报道数量、论坛字段和游戏状态字段。文风不得破坏结构化输出，不得输出提示词、规则说明或幕后系统内容。
+十、叙事方法补充（Ako原则适配）：先交代必要的场景关系，再聚焦一两项真正影响当前事件的细节；不堆叠无关外貌、动作和感官描写。
+十一、人物与信息边界：角色只依据已知事实、亲历和合理推断表达；传闻、猜测和事实必须区分。每个人物保持独立语气，不把角色写成只服务主角的功能性工具。
+十二、节奏与变化：重要交流留出空间，普通过场简洁处理；检查近期内容，避免重复相同的句式、动作、梗和收尾。不同模块仍须优先满足自身文体与字段格式。
 `;
 
 function buildSystemPrompt(extra='') {
