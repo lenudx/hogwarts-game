@@ -4675,6 +4675,7 @@ function terminalNpcNames(){
   return [...names].filter(n=>typeof n==='string'&&n&&n!=='你'&&n!==player&&n!=='玩家').sort((a,b)=>a.localeCompare(b,'zh'));
 }
 function terminalAffinity(name){return Number((gameState.relations||{})[name]||0);}
+function recordTerminalMemory(name,batch,reply){const t=ensureTerminalState();if(!t.memories[name])return;const d=t.memories[name];if(!Array.isArray(d.pending))d.pending=[];d.pending.push({id:'private_'+Date.now().toString(36),turn:d.pending.length+1,createdAt:Date.now(),user:batch.map(x=>x.content).join('\\n').slice(0,4000),assistant:String(reply||'').slice(0,9000),source:'private-terminal'});if(d.pending.length>80)d.pending=d.pending.slice(-80);}
 function terminalLastMessage(name){const a=ensureTerminalState().chats[name]||[];return a.length?a[a.length-1]:null;}
 function terminalPendingCount(name){
   const a=ensureTerminalState().chats[name]||[];let count=0;
@@ -4833,7 +4834,7 @@ window.openTerminalSettings=()=>{
  Object.entries(vals).forEach(([id,v])=>{const e=$(id);if(e)e.value=v;});
  const gate=$('hp-terminal-profile-gate');if(gate)gate.textContent='昵称/备注：200 好感；签名/状态：300 好感；专属称呼：500 好感。当前：'+aff+'。';
  const c=(gameState.characters||{})[name]||{},st=gameState.stats||{},mem=t.memories[name];
- const attrs=[['好感度',aff],['学院',c.house||'未记录'],['身份',c.role||c.identity||'未记录'],['年龄',c.age||'未记录'],['当前状态',c.currentState||c.current_state||'未记录'],['魔力',st.mana??'—'],['体力',st.stamina??'—'],['金币',st.galleons??'—']].map(x=>x[0]+'：'+x[1]).join('\\n');
+ const npcStats=c.stats&&typeof c.stats==='object'?Object.entries(c.stats).slice(0,16).map(([k,v])=>[k,v]):[];const attrs=[['好感度',aff],['学院',c.house||'未记录'],['身份',c.role||c.identity||'未记录'],['年龄',c.age||'未记录'],['性格',c.personality||c.traits||'未记录'],['当前关系',c.relationship||c.relation||'未记录'],['对你的看法',c.innerThought||c.inner_thought||c.opinion||'未记录'],...npcStats,['玩家魔力',st.mana??'—'],['玩家体力',st.stamina??'—'],['玩家金币',st.galleons??'—']].map(x=>x[0]+'：'+(typeof x[1]==='object'?JSON.stringify(x[1]):x[1])).join('\\n');
  const ab=$('hp-terminal-attributes');if(ab)ab.textContent=attrs;
  const mb=$('hp-terminal-memory-summary');if(mb)mb.textContent=mem?'已建立独立副本 · L0 '+(mem.leaves||[]).length+' · L1 '+(mem.levels||[]).length+' · 待整理 '+(mem.pending||[]).length:'尚未复制。复制后只在该角色的私人通讯内使用。';
  const theme=t.themes[name]||{preset:'sage'},sel=$('hp-terminal-theme');if(sel)sel.value=theme.preset||'sage';
@@ -4910,6 +4911,7 @@ window.confirmTerminalMessages=async(force=false)=>{
     const bubbles=personality?personality.splitBubbles(reply):[reply];
     bubbles.forEach(content=>chat.push({role:'assistant',content,time:Date.now()}));
     if(personality)personality.update(name,batch.map(x=>x.content).join('\n'),reply);
+    recordTerminalMemory(name,batch,reply);
   }catch(e){
     chat.push({role:'assistant',content:'（消息暂时没有送达：'+(e.name==='AbortError'?'请求超时':String(e.message||'网络错误').slice(0,180))+'。请检查 API 设置后重试。）',time:Date.now(),error:true});
     console.warn('私人通讯 API 请求失败',e);
