@@ -4852,7 +4852,7 @@ window.clearTerminalBackground=()=>{const t=ensureTerminalState(),name=t.active;
 const _openTerminalSettingsV2=window.openTerminalSettings;
 window.openTerminalSettings=()=>{
  _openTerminalSettingsV2();
- const t=ensureTerminalState(),name=t.active;if(!name)return;
+ const t=ensureTerminalState(),name=t.active;const isDirectory=!name;['hp-terminal-profile-section','hp-terminal-attributes-section','hp-terminal-memory-section','hp-terminal-theme-section'].forEach(id=>{const e=$(id);if(e)e.hidden=isDirectory;});const clearChatSection=document.querySelector('#hp-terminal-api-section')?.nextElementSibling;if(clearChatSection)clearChatSection.hidden=isDirectory;if(isDirectory){window.toggleTerminalApiFields();return;}
  const p=(t.profiles||{})[name]||{},aff=terminalAffinity(name);
  const vals={'hp-terminal-nickname':p.nickname||'','hp-terminal-note':p.note||'','hp-terminal-signature':p.signature||'','hp-terminal-status-text':p.status||'','hp-terminal-player-call':p.playerCall||''};
  Object.entries(vals).forEach(([id,v])=>{const e=$(id);if(e)e.value=v;});
