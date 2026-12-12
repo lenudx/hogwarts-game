@@ -2010,8 +2010,23 @@ let audio = new Audio();
 let beautifySettings = LS.get('hp_beautify', { brightness: 100, contrast: 100, blur: 0, wallpaper: '' });
 beautifySettings = Object.assign({brightness:100,contrast:100,blur:0,wallpaper:'',theme:'sage',fontScale:100,storyWidth:900,reduceMotion:false},beautifySettings||{});
 
-// 数据安全兜底：如果读取的数据被损坏，强制回退到默认值
-if (!gameState || !gameState.stats) gameState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+// 数据安全兜底：只补齐缺失字段，不因局部数据损坏而重置整份角色存档。
+function normalizeGameState(state, defaults) {
+  const fallback = JSON.parse(JSON.stringify(defaults));
+  if (!state || typeof state !== 'object' || Array.isArray(state)) return fallback;
+  const normalized = Object.assign({}, fallback, state);
+  const savedStats = state.stats && typeof state.stats === 'object' && !Array.isArray(state.stats)
+    ? state.stats : {};
+  normalized.stats = Object.assign({}, fallback.stats || {}, savedStats);
+  normalized.inventory = Array.isArray(state.inventory) ? state.inventory : fallback.inventory;
+  normalized.relations = state.relations && typeof state.relations === 'object' && !Array.isArray(state.relations)
+    ? state.relations : {};
+  normalized.flags = state.flags && typeof state.flags === 'object' && !Array.isArray(state.flags)
+    ? state.flags : {};
+  normalized.actors = Array.isArray(state.actors) ? state.actors : fallback.actors;
+  return normalized;
+}
+gameState = normalizeGameState(gameState, DEFAULT_STATE);
 if (!Array.isArray(apiProfiles) || apiProfiles.length === 0) apiProfiles = DEFAULT_API_PROFILES;
 if (!Array.isArray(worldbooks) || worldbooks.length === 0) worldbooks = DEFAULT_WORLDBOOKS;
 if (!Array.isArray(presets) || presets.length === 0) presets = DEFAULT_PRESETS;
