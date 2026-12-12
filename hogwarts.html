@@ -4675,7 +4675,7 @@ function terminalNpcNames(){
   return [...names].filter(n=>typeof n==='string'&&n&&n!=='你'&&n!==player&&n!=='玩家').sort((a,b)=>a.localeCompare(b,'zh'));
 }
 function terminalAffinity(name){return Number((gameState.relations||{})[name]||0);}
-function recordTerminalMemory(name,batch,reply){const t=ensureTerminalState();if(!t.memories[name])return;const d=t.memories[name];if(!Array.isArray(d.pending))d.pending=[];d.pending.push({id:'private_'+Date.now().toString(36),turn:d.pending.length+1,createdAt:Date.now(),user:batch.map(x=>x.content).join('\\n').slice(0,4000),assistant:String(reply||'').slice(0,9000),source:'private-terminal'});if(d.pending.length>80)d.pending=d.pending.slice(-80);}
+function recordTerminalMemory(name,batch,reply){const t=ensureTerminalState();if(!t.memories[name])return;const d=t.memories[name];if(!Array.isArray(d.pending))d.pending=[];d.pending.push({id:'private_'+Date.now().toString(36),turn:d.pending.length+1,createdAt:Date.now(),user:batch.map(x=>x.content).join('\n').slice(0,4000),assistant:String(reply||'').slice(0,9000),source:'private-terminal'});if(d.pending.length>80)d.pending=d.pending.slice(-80);}
 function terminalLastMessage(name){const a=ensureTerminalState().chats[name]||[];return a.length?a[a.length-1]:null;}
 function terminalPendingCount(name){
   const a=ensureTerminalState().chats[name]||[];let count=0;
