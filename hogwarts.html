@@ -2832,6 +2832,17 @@ window.menuRegen = async () => {
       if (c.term) gameState.term = c.term;
       if (c.house) gameState.house = c.house;
       if (Array.isArray(c.inventory_add)) c.inventory_add.forEach(i => { if(!gameState.inventory.includes(i)) gameState.inventory.push(i); });
+      // 消耗/赠送物品必须同步扣除背包；未持有的物品不会造成负库存。
+      if (Array.isArray(c.inventory_remove) && c.inventory_remove.length) {
+        const removedItems = new Set(c.inventory_remove.filter(i => typeof i === 'string'));
+        gameState.inventory = gameState.inventory.filter(i => !removedItems.has(i));
+      }
+      // 世界旗标采用增量合并，未提及的旧旗标继续保留。
+      if (c.flags && typeof c.flags === 'object' && !Array.isArray(c.flags)) {
+        Object.entries(c.flags).forEach(([flagName, flagValue]) => {
+          if (flagName) gameState.flags[flagName] = flagValue;
+        });
+      }
       if (c.relations) {
         for (const [charName, aiVal] of Object.entries(c.relations)) {
           let finalVal = aiVal;
@@ -4152,6 +4163,17 @@ if (data.state_changes) {
       if (c.scene) gameState.scene = c.scene; if (c.time) gameState.time = c.time;
       if (c.house) gameState.house = c.house;
       if (Array.isArray(c.inventory_add)) c.inventory_add.forEach(i => { if(!gameState.inventory.includes(i)) gameState.inventory.push(i); });
+      // 消耗/赠送物品必须同步扣除背包；未持有的物品不会造成负库存。
+      if (Array.isArray(c.inventory_remove) && c.inventory_remove.length) {
+        const removedItems = new Set(c.inventory_remove.filter(i => typeof i === 'string'));
+        gameState.inventory = gameState.inventory.filter(i => !removedItems.has(i));
+      }
+      // 世界旗标采用增量合并，未提及的旧旗标继续保留。
+      if (c.flags && typeof c.flags === 'object' && !Array.isArray(c.flags)) {
+        Object.entries(c.flags).forEach(([flagName, flagValue]) => {
+          if (flagName) gameState.flags[flagName] = flagValue;
+        });
+      }
       if (c.relations) {
   for (const [charName, aiVal] of Object.entries(c.relations)) {
     let finalVal = aiVal;
