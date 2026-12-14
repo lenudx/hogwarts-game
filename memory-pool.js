@@ -31,7 +31,7 @@ function stateBrief(){var s=getState(),c=s.charCard||{},chars=s.characters||{},n
 function promptContext(){try{var d=load(),out=[],newL1=d.levels.slice(-2),covered={};d.levels.forEach(function(x){(x.childIds||[]).forEach(function(id){covered[id]=1;});});if(newL1.length)out.push('【长期剧情记忆 L1】\\n'+newL1.map(function(x){return x.summary;}).join('\\n\\n'));var l0=d.leaves.filter(function(x){return !covered[x.id];}).slice(-5);if(l0.length)out.push('【近期阶段记忆 L0】\\n'+l0.map(function(x){return x.summary;}).join('\\n\\n'));var pending=d.pending.slice(-4);if(pending.length)out.push('【尚未压缩的最近剧情】\\n'+pending.map(function(x){return '玩家：'+x.user+'\\n叙事：'+x.assistant;}).join('\\n\\n'));out.push('【当前游戏状态快照，以游戏状态为准】\\n'+JSON.stringify(stateBrief()));return '\\n\\n【Arcanova 长期记忆｜参考资料】\\n'+out.join('\\n\\n')+'\\n\\n使用规则：旧摘要与当前状态冲突时以当前状态为准；保留事实来源和不确定性；NPC 只知道明确记录为其已知的内容；计划不等于完成；旧地点不代表角色仍在那里。';}catch(e){return '';}}
 async function clearSavedMemory(){
  var d=load();
- if(!window.confirm('确定执行完整记忆重置？\\n\\n将清除：记忆池归档、原始聊天上下文、NPC 对玩家的印象/关系/好感/人物记忆、私人通讯历史，并把玩家基础能力与成长属性恢复为初始值 10。\\n\\n保留：当前角色身份、年级、时间线、学院、金币、物品、房屋、商店与世界进度。此操作无法撤销。'))return;
+ if(!window.confirm('确定执行完整记忆重置？\n\n将清除：记忆池归档、原始聊天上下文、NPC 对玩家的印象/关系/好感/人物记忆、私人通讯历史，并把玩家基础能力与成长属性恢复为初始值 10。\\n\\n保留：当前角色身份、年级、时间线、学院、金币、物品、房屋、商店与世界进度。此操作无法撤销。'))return;
  revision++;busy=false;
  var s=getState();
  try{if(typeof history!=='undefined'&&Array.isArray(history))history.length=0;if(typeof displayHistory!=='undefined'&&Array.isArray(displayHistory))displayHistory.length=0;}catch(e){}
@@ -46,7 +46,7 @@ async function clearSavedMemory(){
  ['memories','npcMemories','npc_memory','relationshipHistory','memorySummary','longTermMemory'].forEach(function(k){if(k in s)delete s[k];});
  if(s.terminal&&typeof s.terminal==='object'){s.terminal.chats={};s.terminal.memories={};}
  s.stats=Object.assign({},s.stats||{},{mana:100,maxMana:100,stamina:100,maxStamina:100,charm:10,agility:10,social:10,intellect:10});
- s.characterProgress={schema:1,xp:0,level:1,health:100,stress:0,morale:75,attributes:{magicControl:10,stamina:10,focus:10,willpower:10,knowledge:10,social:10,agility:10,composure:10,charisma:10},skills:{},career:{path:'',experience:0,reputation:0,rank:'初入行',milestones:[]},history:[]};
+ s.characterProgress={schema:1,xp:0,level:1,health:100,stress:0,morale:75,attributes:{magicControl:10,stamina:10,focus:10,willpower:10,knowledge:10,social:10,agility:10,composure:10,charisma:10},skills:{},career:{path:'',experience:0,reputation:0,rank:'初入行',milestones:[],initialized:true},history:[]};
  try{if(typeof LS!=='undefined'&&LS.set)LS.set('hp_state',s);else localStorage.setItem('hp_state',JSON.stringify(s));}catch(e){}
  window._amSearch='';
  if(typeof window.renderStory==='function')window.renderStory();
