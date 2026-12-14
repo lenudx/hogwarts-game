@@ -2908,7 +2908,11 @@ window.menuRegen = async () => {
     m.versions.push(newText);
     m.activeVersion = m.versions.length - 1;
 
-    // 应用状态变化
+    // 每个重说版本都从该轮最初的状态快照重新结算，避免重复叠加属性。
+    if (m.stateBefore && typeof m.stateBefore === 'object') {
+      gameState = normalizeGameState(JSON.parse(JSON.stringify(m.stateBefore)), DEFAULT_STATE);
+    }
+    // 应用当前采用版本的状态变化
     if (data.state_changes) {
       const c = data.state_changes, st = gameState.stats;
       if (typeof c.mana === 'number') st.mana = clamp(st.mana + c.mana, 0, st.maxMana);
@@ -2970,6 +2974,13 @@ window.applyNpcProfilesFromAI(data, c);
       LS.set('hp_state', gameState);
       window.renderStatus();
     }
+    m.versionStates = Array.isArray(m.versionStates) ? m.versionStates : [];
+    m.versionChanges = Array.isArray(m.versionChanges) ? m.versionChanges : [];
+    m.versionStates[m.activeVersion] = JSON.parse(JSON.stringify(gameState));
+    m.versionChanges[m.activeVersion] = JSON.parse(JSON.stringify(data.state_changes || {}));
+    if (window.ArcanovaMemory && typeof window.ArcanovaMemory.replaceTurn === 'function') {
+      window.ArcanovaMemory.replaceTurn(playerText, data, gameState, m.turnId);
+    }
 
     window.persistDisplayHistory();
     window.renderStory();
@@ -2988,6 +2999,11 @@ window.changeMsgVersion = (idx, dir) => {
   const newVer = (m.activeVersion || 0) + dir;
   if (newVer < 0 || newVer >= m.versions.length) return;
   m.activeVersion = newVer;
+  if (m.role === 'assistant' && Array.isArray(m.versionStates) && m.versionStates[newVer]) {
+    gameState = normalizeGameState(JSON.parse(JSON.stringify(m.versionStates[newVer])), DEFAULT_STATE);
+    LS.set('hp_state', gameState);
+    if (typeof window.renderStatus === 'function') window.renderStatus();
+  }
   window.persistDisplayHistory();
   window.renderStory();
 };
@@ -4339,6 +4355,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
     data.state_changes = data.state_changes && typeof data.state_changes === 'object' ? data.state_changes : {};
     data.narration = sanitizeNarration(data.narration || data.text || '');
     if (!data.narration) data.narration = '（本轮叙事格式异常，未应用状态变化。请重新生成。）';
+    const __turnStateBefore = JSON.parse(JSON.stringify(gameState));
     if (data.state_changes) {
       const c = data.state_changes, st = gameState.stats;
       if (typeof c.mana === 'number') st.mana = clamp(st.mana + c.mana, 0, st.maxMana);
@@ -4424,8 +4441,17 @@ if (Array.isArray(data.forum_posts)) {
     }
     // 状态先更新，再绘制正文顶部的天气、时间与场景信息。
     window.pushDisplay('assistant', data.narration);
+    const __assistantEntry = displayHistory[displayHistory.length - 1];
+    if (__assistantEntry && __assistantEntry.role === 'assistant') {
+      __assistantEntry.turnId = __assistantEntry.turnId || ('turn_' + Date.now() + '_' + Math.random().toString(36).slice(2,7));
+      __assistantEntry.stateBefore = __turnStateBefore;
+      __assistantEntry.versionStates = __assistantEntry.versionStates || [];
+      __assistantEntry.versionChanges = __assistantEntry.versionChanges || [];
+      __assistantEntry.versionStates[__assistantEntry.activeVersion || 0] = JSON.parse(JSON.stringify(gameState));
+      __assistantEntry.versionChanges[__assistantEntry.activeVersion || 0] = JSON.parse(JSON.stringify(data.state_changes || {}));
+    }
     if (window.ArcanovaCampus && typeof window.ArcanovaCampus.onPlayerTurn === 'function') window.ArcanovaCampus.onPlayerTurn();
-    if (window.ArcanovaMemory) window.ArcanovaMemory.recordTurn(text, data, gameState);
+    if (window.ArcanovaMemory) window.ArcanovaMemory.recordTurn(text, data, gameState, __assistantEntry && __assistantEntry.turnId);
     // 如果触发了自动清空，自动请求生成新论坛
 if (window._autoRefreshForum) {
   window._autoRefreshForum = false;
