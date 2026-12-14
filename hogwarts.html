@@ -4861,8 +4861,7 @@ function terminalNpcNames(){
     if(!hasProfile)continue;
     const mentions=history.reduce((count,m)=>count+(m&&m.role!=='system'&&textOf(m).includes(n)?1:0),0);
     const alreadyContact=ensureTerminalState().contacts.includes(n);
-    const affinity=terminalAffinity(n);
-    if(!alreadyContact&&mentions<2&&affinity<=0)continue;
+    if(!alreadyContact&&mentions<2)continue;
     eligible.push(n);
   }
   return eligible.sort((a,b)=>a.localeCompare(b,'zh'));
