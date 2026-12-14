@@ -2513,9 +2513,8 @@ function appendNarrativeParts(container,raw){
       body.append(name,speech);row.append(portrait,body);fragment.appendChild(row);
     }else{
       const block=document.createElement('section');block.className='story-narration-block';
-      const label=document.createElement('div');label.className='story-narration-label';label.textContent='正文';
       const p=document.createElement('p');p.className='story-narration';p.textContent=part.text;
-      block.append(label,p);fragment.appendChild(block);
+      block.appendChild(p);fragment.appendChild(block);
     }
   });
   container.appendChild(fragment);
@@ -6363,7 +6362,6 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
 <style id="arcanova-dialogue-layout">
 .msg.assistant .msg-content{display:flex;flex-direction:column;gap:15px;width:100%}
 .story-narration-block{display:block;width:100%;box-sizing:border-box;border:1px solid #d9dfd4;border-radius:0;background:#fffefa;padding:13px 15px 14px}
-.story-narration-label{font-family:Georgia,"Noto Serif SC",serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#71836e;padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #e7e9e1}
 .story-narration{margin:0;white-space:pre-wrap;line-height:2.0;letter-spacing:.012em;color:#39463a;overflow-wrap:anywhere}
 .story-narration:last-child{margin-bottom:0}
 .story-dialogue{display:flex;align-items:center;gap:11px;margin:0;padding:0;background:transparent;border:0;border-radius:0}
