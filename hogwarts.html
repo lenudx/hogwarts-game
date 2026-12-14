@@ -1707,7 +1707,7 @@ html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight
         <button id="personal-home-nav" class="home-locked" onclick="window.openPersonalHome()"><span>🏡</span> 个人住宅 <i>→</i></button>
          <button onclick="window.openModal('modal-pet')"><span>🐾</span> 宠物伙伴 <i>→</i></button>
       </div>
-      <div class="side-footnote">MAGIC IS IN THE DETAILS · 1991—1998</div>
+      <div class="side-footnote">MAGIC IS IN THE DETAILS · WIZARDING WORLD</div>
     </aside>
     <button id="sidebar-scrim" onclick="window.toggleSidebar()" aria-label="关闭导航"></button>
     <section id="main-content">
@@ -2050,7 +2050,7 @@ const LS = { get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.
 
 // ==================== 默认数据 ====================
 const DEFAULT_STATE = {
-  name: '你', house: '未分院', year: 1, scene: '霍格沃茨特快列车', time: '1991年9月1日 · 上午',
+  name: '你', house: '未分院', year: 1, scene: '待选择开场', time: '',
   stats: { mana: 100, maxMana: 100, stamina: 100, maxStamina: 100, charm: 10, agility: 10, social: 10, intellect: 10, galleons: 12, sickles: 0, knuts: 0, lastGalleons: 0, lastSickles: 0, lastKnuts: 0, outfit: '', mood: '' },
   inventory: ['校服', '课本'], relations: {}, flags: {}, actors: ['你']
 };
@@ -2075,7 +2075,7 @@ const DEFAULT_PRESETS = [{
     { id: uid(), name: '主持原则', enabled: true, content: '1. 用第二人称「你」叙述，沉浸式、有画面感。\n2. 每次只推进一小段剧情，绝不替玩家做决定。\n3. 玩家做出违背设定的行动时，让世界给出合理反馈（失败、扣分、被训斥）。\n4. NPC 台词与反应要符合原著性格。', role: 'system' },
     { id: uid(), name: '状态注入', enabled: true, content: '当前游戏状态：\n{{state}}\n\n相关设定（世界书）：\n{{worldbook}}', role: 'system' },
     { id: uid(), name: '文风禁令', enabled: true, content: '【强制文风约束】\n- 禁止使用比喻词：像、仿佛、宛如、犹如、如同。\n- 禁止使用对比句式：不是……而是……、那不是……更像是……。\n- 禁止使用八股意象：石子、涟漪、羽毛、手术刀、针、烙铁、泛白。\n- 禁止用抽象词汇堆砌情绪（如“不容置疑的”“一丝”“不易察觉的”）。\n- 情绪必须从具体动作、感官细节、物理变化中自然浮现，禁止直接命名情绪。\n- 对话必须生活化、口语化，禁止书面语腔调。\n- 每一轮结尾必须以角色的一句台词或一个未完成的动作收束，禁止升华、总结或封口。', role: 'system' },
-    { id: uid(), name: '输出格式', enabled: true, content: '你必须只输出一个合法的 JSON 对象，不要输出任何其他文字，不要用 markdown 代码块包裹。\n格式如下：\n{\n  "narration": "剧情叙述正文，第二人称，200~400字，可包含 NPC 对话",\n  "state_changes": { "mana": -5, "stamina": -3, "galleons": -7, "scene": "霍格沃茨特快列车 · 车厢内", "time": "1991年9月1日 · 中午", "inventory_add": ["巧克力蛙"], "inventory_remove": [], "relations": {"罗恩·韦斯莱": 5}, "flags": {"已认识罗恩": true}, "actors": ["罗恩·韦斯莱", "你"] },\n  "options": ["观察窗外的风景", "问罗恩关于魁地奇的事", "拿出课本预习"]\n}\n说明：\n- state_changes 所有字段均可选，没变化就省略；数值字段表示「增量」，正数为增加。\n- 可用的数值字段：mana、stamina、galleons、maxMana、maxStamina。\n- 可用的字符串字段：scene、time、house、name。\n- actors 为当前场景的在场人物列表（包含玩家自己，如 "你"）。\n', role: 'system' }
+    { id: uid(), name: '输出格式', enabled: true, content: '你必须只输出一个合法的 JSON 对象，不要输出任何其他文字，不要用 markdown 代码块包裹。\n格式如下：\n{\n  "narration": "剧情叙述正文，第二人称，200~400字，可包含 NPC 对话",\n  "state_changes": { "mana": -5, "stamina": -3, "galleons": -7, "scene": "霍格沃茨特快列车 · 车厢内", "inventory_add": ["巧克力蛙"], "inventory_remove": [], "relations": {"罗恩·韦斯莱": 5}, "flags": {"已认识罗恩": true}, "actors": ["罗恩·韦斯莱", "你"] },\n  "options": ["观察窗外的风景", "问罗恩关于魁地奇的事", "拿出课本预习"]\n}\n说明：\n- state_changes 所有字段均可选，没变化就省略；数值字段表示「增量」，正数为增加。\n- 可用的数值字段：mana、stamina、galleons、maxMana、maxStamina。\n- 可用的字符串字段：scene、time、house、name。\n- actors 为当前场景的在场人物列表（包含玩家自己，如 "你"）。\n', role: 'system' }
   ]
 }];
 
@@ -2346,7 +2346,7 @@ window.openCharacterIndex = () => {
 };
 window.openProphetDaily=()=>{const m=$('modal-prophet');if(!m)return;m.classList.add('show');window.renderProphetPaper(false);};
 window.renderProphetPaper=async(force)=>{
- const box=$('prophet-body');if(!box)return;const tl=(gameState.charCard||{}).timeline||'child';const time=gameState.time||'时间未明';const scene=gameState.scene||'霍格沃茨';const year=(String(time).match(/(?:18|19|20)\d{2}/)||[])[0]||'1991';const turn=Array.isArray(history)?history.length:0;const key='hp_prophet_v3_'+tl+'_'+year+'_'+turn;let articles=force?null:LS.get(key,null);
+ const box=$('prophet-body');if(!box)return;const tl=(gameState.charCard||{}).timeline||'child';const time=gameState.time||'时间未明';const scene=gameState.scene||'霍格沃茨';const year=(String(time).match(/(?:18|19|20)\d{2}/)||[])[0]||String(ccGetCurrentYear()||'未定');const turn=Array.isArray(history)?history.length:0;const key='hp_prophet_v3_'+tl+'_'+year+'_'+turn;let articles=force?null:LS.get(key,null);
  const draw=(arr,ai)=>{box.innerHTML='<div class="hp-paper"><header class="hp-paper-head"><small>WIZARDING WORLD NEWS · ONE KNUT</small><h2>The Daily Prophet</h2><b>预 言 家 日 报</b><div>'+esc(year)+' · '+esc(time)+' · '+esc(tl)+'</div></header><section class="hp-paper-lead"><small>本期头条 · '+esc(arr[0].category||'世界新闻')+'</small><h3>'+esc(arr[0].title)+'</h3><p>'+esc(arr[0].content)+'</p><footer>报道地点：'+esc(arr[0].place||scene)+'</footer></section><div class="hp-paper-grid">'+arr.slice(1).map((x,i)=>'<article><small>0'+(i+2)+' · '+esc(x.category||'巫师世界')+'</small><h4>'+esc(x.title)+'</h4><p>'+esc(x.content)+'</p><footer>'+esc(x.place||scene)+'</footer></article>').join('')+'</div><div class="hp-paper-foot">THE DAILY PROPHET · '+arr.length+' ARTICLES · '+(ai?'AI EDITION':'EDITORIAL EDITION')+'</div></div><div class="hp-paper-actions"><span>报道随当前时间线与剧情进度更新。</span><button onclick="window.renderProphetPaper(true)">↻ 生成新一期</button></div>';};
  if(Array.isArray(articles)&&articles.length>=3){draw(articles,true);return;}box.innerHTML='<div class="hp-paper-loading">猫头鹰正在送来最新一期……</div>';
  const recent=(displayHistory||[]).slice(-8).map(x=>x.text||'').join('\n').slice(-3500);const prompt='你是预言家日报主编。严格返回JSON：{"articles":[{"category":"分类","title":"标题","content":"80-130字新闻正文","place":"地点"}]}。必须生成恰好5篇不同报道。严格遵守时间线、年份、人物生卒和年龄；结合当前地点、在场人物和近期剧情；不能把未来事件写成已发生。时间线：'+tl+'；时间：'+time+'；地点：'+scene+'；在场：'+(gameState.actors||[]).join('、')+'；近期剧情：'+recent;
@@ -2459,7 +2459,7 @@ window.switchSettingsTab = (tabId) => {
 
 window.renderStatus = () => {
   const s = gameState;
-  let yearStr = '2000年'; let timeStr = '未知';
+  let yearStr = '时间待设定'; let timeStr = '—';
   if (s.time) {
     const match = s.time.match(/(\d{4}年)/); if (match) yearStr = match[1];
     const timeMatch = s.time.match(/·\s*(.+)$/);
@@ -4096,6 +4096,8 @@ function buildSystemPrompt(extra='') {
 const currentYear = ccGetCurrentYear();
 const playerGrade = ccGetGrade();
 const playerGender = gameState.charCard.gender || '未定';
+const selectedTimeline = TIMELINES.find(t => t.id === gameState.charCard.timeline) || null;
+finalPrompt += `\n【唯一且不可更改的世界时间线】玩家选择的开场时代：${selectedTimeline ? selectedTimeline.name+'（'+selectedTimeline.range+'）' : '尚未选择'}。当前世界日期：${gameState.time || '尚未开始'}。当前年份：${currentYear || '尚未确定'}。角色出生年份：${gameState.charCard.birthYear || '未提供'}；入学年份：${gameState.charCard.enrollYear || '未提供'}；预计毕业年份：${gameState.charCard.gradYear || '未提供'}；当前年级：${gameState.charCard.identityType==='adult'?'成年巫师':playerGrade+'年级'}。所有剧情、NPC年龄年级、新闻、课程、事件与时间推进必须服从这些字段。不得将其他世代的默认年份（尤其1991年）套用到当前存档；只有玩家明确要求时间跳转时才能改变时代日期。\n`;
 
 let addressRules = '';
 if (gameState.actors && Array.isArray(gameState.actors)) {
@@ -5420,6 +5422,7 @@ function renderCreateStep(){
       <div style="font-size:11px;color:var(--accent-cyan);margin-bottom:10px;">
         ${tl.name} · ${isStudent ? '学生' : '成年人'}
       </div>
+      ${c.created ? '<button type="button" onclick="window.ccChangeTimeline()" style="width:100%;margin:0 0 12px;padding:9px 12px;border:1px solid var(--border-dim);border-radius:9px;background:#f7f4ec;color:var(--text-main);">更换时代 / 重新选择开场</button>' : ''}
 
       <div class="field"><label>姓名</label><input id="cc-cr-name" placeholder="中文名" value="${esc(c.name || '')}"></div>
       <div class="field"><label>性别</label><input id="cc-cr-en" placeholder="男 / 女 / 其他" value="${esc(c.gender || '')}"></div>
@@ -5551,19 +5554,28 @@ window.ccRandomizeCreate = () => {
 window.ccPickTimeline = (id) => { ccCreateData.timeline = id; ccCreateStep = 'identity'; renderCreateStep(); };
 window.ccPickIdentity = (type) => { ccCreateData.identityType = type; ccCreateStep = 'form'; renderCreateStep(); };
 window.ccCreateBack = () => {
-  // ★ 如果是修改模式，点“返回”直接关闭弹窗，返回主界面！
-  if (gameState.charCard && gameState.charCard.created) {
-    window.closeModal('modal-create');
-    return;
-  }
-  // 如果是首次建档，保留原有的退回逻辑
-  if (ccCreateStep === 'form') ccCreateStep = 'identity';
-  else if (ccCreateStep === 'identity') ccCreateStep = 'timeline';
+  if (ccCreateStep === 'form') {
+    if (gameState.charCard && gameState.charCard.created) { window.closeModal('modal-create'); return; }
+    ccCreateStep = 'identity';
+  } else if (ccCreateStep === 'identity') ccCreateStep = 'timeline';
+  else { window.closeModal('modal-create'); return; }
   renderCreateStep();
 };
+window.ccChangeTimeline = () => { ccCreateStep='timeline'; renderCreateStep(); };
 function ccGetCurrentYear() {
-  if (gameState.time) { const m = gameState.time.match(/(\d{4})年/); if (m) return parseInt(m[1]); }
-  return 1991;
+  const raw=String(gameState.time||'');
+  const m=raw.match(/(?:^|[^0-9])(\d{4})\s*年?/);
+  if(m)return parseInt(m[1],10);
+  const c=gameState.charCard||{};
+  const birth=Number(c.birthYear)||0;
+  if(c.identityType!=='adult'){
+    const enroll=Number(c.enrollYear)||(birth?birth+11:0);
+    if(enroll)return enroll;
+  }
+  if(birth)return birth+(c.identityType==='adult'?22:11);
+  const tl=TIMELINES.find(x=>x.id===c.timeline)||TIMELINES.find(x=>x.id==='child');
+  if(!c.created)return 0;
+  return tl&&tl.birthRange?Number(tl.birthRange[0])+11:0;
 }
 function ccGetBirthYear() {
   const c = gameState.charCard;
@@ -5572,10 +5584,42 @@ function ccGetBirthYear() {
   return null;
 }
 function ccGetGrade() {
-  const by = ccGetBirthYear(); if (!by) return 1;
-  const g = ccGetCurrentYear() - (by + 11) + 1;
-  return Math.max(1, Math.min(7, g));
+  const c=gameState.charCard||{};
+  const by=ccGetBirthYear();
+  const ey=Number(c.enrollYear)||(by?by+11:0);
+  if(!ey)return 1;
+  return Math.max(1,Math.min(7,ccGetCurrentYear()-ey+1));
 }
+function ccNormalizeOpeningTimeline(){
+  const c=gameState.charCard||{};
+  if(!c.created){
+    if(!gameState.time||gameState.time==='1991年9月1日 · 上午'){
+      gameState.time='';
+      gameState.scene='待选择开场';
+      LS.set('hp_state',gameState);
+      return true;
+    }
+    return false;
+  }
+  const tl=TIMELINES.find(x=>x.id===c.timeline);
+  if(!tl)return false;
+  const raw=String(gameState.time||'');
+  const match=raw.match(/(?:^|[^0-9])(\d{4})\s*年?/);
+  const year=match?Number(match[1]):0;
+  // 1991 是旧版默认子世代日期。若存档选的是其他时代，不能继续沿用这个默认值。
+  const needsRepair=!year||(year===1991&&tl.id!=='child');
+  if(!needsRepair)return false;
+  const adult=c.identityType==='adult';
+  const birth=Number(c.birthYear)||0;
+  const enroll=Number(c.enrollYear)||(birth?birth+11:0);
+  const startYear=adult?(birth?birth+22:Number(tl.birthRange[0])+22):(enroll||Number(tl.birthRange[0])+11);
+  gameState.time=adult?String(startYear)+'年 · 上午':String(startYear)+'年9月1日 · 上午';
+  gameState.scene=adult?'对角巷':'霍格沃茨特快列车';
+  gameState.year=adult?0:1;
+  LS.set('hp_state',gameState);
+  return true;
+}
+ccNormalizeOpeningTimeline();
 function ccGradeCourses(g) {
   const map = {
     1: ['魔药学', '魔咒学', '魔法史', '变形术', '草药学', '天文学', '黑魔法防御术', '飞行课'],
@@ -5965,6 +6009,8 @@ window.ccConfirmCreate = () => {
   const tl = TIMELINES.find(t => t.id === ccCreateData.timeline);
   const isStudent = ccCreateData.identityType === 'student';
   const isEdit = c.created; // 记录修改前是否已经建过卡
+  const timelineChanged = !!isEdit && (c.timeline !== ccCreateData.timeline || c.identityType !== ccCreateData.identityType);
+  if(timelineChanged && !confirm('更换时代会把世界日期与开场地点重设到新时间线的起点。已有聊天记录不会自动删除，确认继续吗？')) return;
 
   c.timeline = ccCreateData.timeline;
   c.identityType = ccCreateData.identityType;
@@ -6003,7 +6049,7 @@ window.ccConfirmCreate = () => {
     c.gradYear = String(ey + 7);
     c.occupation = ''; c.rank = ''; c.workplace = ''; c.yearsWorked = ''; c.occupationDesc = '';
     // ★ 核心：只有第一次建档才重置时间、地点和金币！
-    if (!isEdit) {
+    if (!isEdit || timelineChanged) {
       gameState.time = ey + '年9月1日 · 上午';
       gameState.scene = '霍格沃茨特快列车';
       gameState.stats.galleons = c.blood === '纯血' ? 100 : (c.blood === '混血' ? 90 : 80);
@@ -6015,7 +6061,7 @@ window.ccConfirmCreate = () => {
     c.yearsWorked = $('cc-cr-yearsworked').value.trim();
     c.occupationDesc = $('cc-cr-occupationdesc').value.trim();
     c.enrollYear = ''; c.gradYear = '';
-    if (!isEdit) {
+    if (!isEdit || timelineChanged) {
       const by = parseInt(c.birthYear);
       const midYear = Math.floor((tl.birthRange[0] + tl.birthRange[1]) / 2) + 22;
       const year = by ? (by + 22) : midYear;
@@ -6048,13 +6094,15 @@ window.ccConfirmCreate = () => {
   window.renderStatus(); 
   window.renderCharSidebar(); 
 
-  // ★ 核心：如果是修改档案，就不再发送开场白，而是弹个提示；如果是新建才发开场白。
-  if (isEdit) {
+  // 时间线选择就是开场选择：把准确年份、入学年份与年级一并交给剧情引擎。
+  if (isEdit && !timelineChanged) {
     window.pushDisplay('system', '📝 角色档案已成功更新！');
   } else {
+    const grade=isStudent?ccGetGrade():0;
+    const exactTimeline=`当前世界日期：${gameState.time}。角色出生年份：${c.birthYear||'未提供'}；${isStudent?'入学年份：'+c.enrollYear+'；预计毕业年份：'+c.gradYear+'；当前年级：'+grade+'年级。':'成年巫师开局。'}`;
     const opening = isStudent
-      ? `（游戏开始）我的角色是 ${tl.name}（${tl.range}）的学生。请根据这个时代的具体背景，描述我收到录取通知书并前往霍格沃茨的情景作为开场。注意：绝对不许出现不属于这个时代的人或物！`
-      : `（游戏开始）我的角色是一名 ${c.occupation || '巫师'}（${tl.name}，${tl.range}）。请根据这个时代的具体背景，描述我日常生活的开场。注意：绝对不许出现不属于这个时代的人或物！`;
+      ? `（游戏开始）我选择了${tl.name}（${tl.range}）作为开场时代。${exactTimeline}请严格以这个年份作为唯一当前年份，按这个时代的具体背景描述我收到录取通知书并前往霍格沃茨的情景。不得擅自切换到1991年或其他世代，不得出现不属于该时代的人物、物品或事件。`
+      : `（游戏开始）我选择了${tl.name}（${tl.range}）作为开场时代。${exactTimeline}请严格以这个年份作为唯一当前年份，描述我的日常生活开场。不得擅自切换到1991年或其他世代，不得出现不属于该时代的人物、物品或事件。`;
     window.sendAction(opening);
   }
 };
