@@ -2994,6 +2994,10 @@ if (c.relation_tags && typeof c.relation_tags === 'object') {
 }
 // AI 每轮返回的 NPC 档案统一写入存档（支持完整属性、人物关系网及旧字段兼容）
 window.applyNpcProfilesFromAI(data, c);
+      if(Array.isArray(c.conduct_events))window.applyHouseCupConductEvents(c.conduct_events);
+      if(typeof c.house_points_delta==='number')window.applyHouseCupPointDelta(c.house_points_delta,c.house_points_reason||'剧情表现');
+      window.checkHouseCupDate();
+
       LS.set('hp_state', gameState);
       window.renderStatus();
     }
@@ -4076,6 +4080,8 @@ function buildSystemPrompt(extra='') {
   finalPrompt += '【角色成长系统】当前阶段：'+growthStage.label+'，基础属性上限 '+growthStage.cap+'，技能上限 '+growthStage.skillCap+'。当前数据：'+JSON.stringify(growthState)+'。根据真实课程、练习、休息、受伤、社交、考试和职业事件，酌情输出 state_changes.character_changes。字段：xp、health、stress、morale、attributes（magicControl/stamina/focus/willpower/knowledge/social/agility/composure/charisma；魅力统一记入charisma，敏捷/社交力/思维力分别归入agility/social/knowledge）、skills（charms/transfiguration/potions/herbology/defense/history/astronomy/creatures/runes/divination/dueling/healing）；成年阶段额外允许 careerExperience、careerReputation、careerMilestone、careerRank。所有数值均为增量，无变化则省略。每轮 XP 通常 0–12，单项属性或技能通常 -3 至 +3，特殊训练最多 +8；不得凭空升级或拉满。低年级只接触符合年级的知识；五年级 O.W.L.，六七年级 N.E.W.T. 与职业准备。成年巫师技能成长更慢，职业经验和声望只由实际工作成果产生。健康、压力、精神状态须符合睡眠、受伤与剧情后果。\n';
 
   finalPrompt += '【毕业事件识别】仅当玩家本人确实完成七年级学业、参加毕业并正式离校时，才在 state_changes.graduation_event 中输出 true；NPC谈论毕业、其他人物毕业、回忆毕业或单纯提及毕业不得触发。若玩家尚未达到七年级，不得触发。\\n';
+
+  finalPrompt += '【学院杯与校规事件结算】当前学院：'+(gameState.houseCup?.ourHouse||gameState.house||'尚未分院')+'；四院积分：'+JSON.stringify({gryffindor:gameState.houseCup?.gryffindor||0,slytherin:gameState.houseCup?.slytherin||0,ravenclaw:gameState.houseCup?.ravenclaw||0,hufflepuff:gameState.houseCup?.hufflepuff||0})+'。每轮只在明确发生实际行为时，才输出 state_changes.conduct_events 数组。每项格式：{type:"violation"或"commendation",severity:"minor"|"moderate"|"serious",confirmed:true,caught:true/false,public:true/false,description:"客观事件"}。违纪必须有具体校规依据和明确行为；只有被教职工发现或已公开传播的违纪才扣学院分并计入个人恶名。传闻、怀疑、NPC指控、玩家仅提及往事、无证据推测不得作为已确认违纪。课堂表现、魁地奇成绩、勇敢救助、帮助他人等确有结果的行为可记 commendation。不要直接修改四院积分、美名或恶名数值，全部交由游戏结算；无事件时省略 conduct_events。';
 
   // ========== 第二部分：Ako叙事方法的Arcanova适配 ==========
   finalPrompt += `
