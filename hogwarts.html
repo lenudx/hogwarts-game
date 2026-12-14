@@ -2978,6 +2978,8 @@ window.applyNpcProfilesFromAI(data, c);
     m.versionChanges = Array.isArray(m.versionChanges) ? m.versionChanges : [];
     m.versionStates[m.activeVersion] = JSON.parse(JSON.stringify(gameState));
     m.versionChanges[m.activeVersion] = JSON.parse(JSON.stringify(data.state_changes || {}));
+    m.versionPayloads = Array.isArray(m.versionPayloads) ? m.versionPayloads : [];
+    m.versionPayloads[m.activeVersion] = JSON.parse(JSON.stringify(data));
     if (window.ArcanovaMemory && typeof window.ArcanovaMemory.replaceTurn === 'function') {
       window.ArcanovaMemory.replaceTurn(playerText, data, gameState, m.turnId);
     }
@@ -3003,6 +3005,12 @@ window.changeMsgVersion = (idx, dir) => {
     gameState = normalizeGameState(JSON.parse(JSON.stringify(m.versionStates[newVer])), DEFAULT_STATE);
     LS.set('hp_state', gameState);
     if (typeof window.renderStatus === 'function') window.renderStatus();
+    let userIdx = idx - 1;
+    while (userIdx >= 0 && displayHistory[userIdx].role !== 'user') userIdx--;
+    const adoptedPayload = m.versionPayloads && m.versionPayloads[newVer];
+    if (userIdx >= 0 && adoptedPayload && window.ArcanovaMemory && typeof window.ArcanovaMemory.replaceTurn === 'function') {
+      window.ArcanovaMemory.replaceTurn(getMsgText(displayHistory[userIdx]), adoptedPayload, gameState, m.turnId);
+    }
   }
   window.persistDisplayHistory();
   window.renderStory();
@@ -4449,6 +4457,8 @@ if (Array.isArray(data.forum_posts)) {
       __assistantEntry.versionChanges = __assistantEntry.versionChanges || [];
       __assistantEntry.versionStates[__assistantEntry.activeVersion || 0] = JSON.parse(JSON.stringify(gameState));
       __assistantEntry.versionChanges[__assistantEntry.activeVersion || 0] = JSON.parse(JSON.stringify(data.state_changes || {}));
+      __assistantEntry.versionPayloads = __assistantEntry.versionPayloads || [];
+      __assistantEntry.versionPayloads[__assistantEntry.activeVersion || 0] = JSON.parse(JSON.stringify(data));
     }
     if (window.ArcanovaCampus && typeof window.ArcanovaCampus.onPlayerTurn === 'function') window.ArcanovaCampus.onPlayerTurn();
     if (window.ArcanovaMemory) window.ArcanovaMemory.recordTurn(text, data, gameState, __assistantEntry && __assistantEntry.turnId);
