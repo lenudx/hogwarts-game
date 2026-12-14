@@ -2886,27 +2886,14 @@ window.menuRegen = async () => {
     }
 
     window.hideLoading();
-    let s = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
-    const a = s.indexOf('{'), b = s.lastIndexOf('}');
-    if (a >= 0 && b > a) s = s.slice(a, b + 1);
-    let data;
-    try {
-      let cleanStr = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
-      const firstBrace = cleanStr.indexOf('{');
-      const lastBrace = cleanStr.lastIndexOf('}');
-      if (firstBrace >= 0 && lastBrace > firstBrace) {
-        cleanStr = cleanStr.slice(firstBrace, lastBrace + 1);
-      }
-      data = JSON.parse(cleanStr);
-    } catch(e) {
-      const narMatch = raw.match(/"narration"\s*:\s*"([^]*?)"\s*,\s*"(?:state_changes|options)"/);
-      if (narMatch) {
-        data = { narration: narMatch[1].replace(/\n/g, '\n').replace(/\\"/g, '"'), state_changes: {},  };
-      } else {
-        data = { narration: raw.replace(/\n/g, '\n').replace(/\\"/g, '"'), state_changes: {},  };
-      }
+    let data = parseArcanovaGameJSON(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      const plain = String(raw || '').trim();
+      const fence = String.fromCharCode(96,96,96);
+      const looksLikeLeak = plain.startsWith(fence) || plain.startsWith('{') || plain.startsWith('<') || /"state_changes"|"narration"/i.test(plain);
+      data = { narration: looksLikeLeak ? '（模型本轮没有返回可读取的剧情格式。请重新生成；本次未应用任何状态变化。）' : plain, state_changes: {} };
     }
-
+    data.state_changes = data.state_changes && typeof data.state_changes === 'object' ? data.state_changes : {};
     const newText = sanitizeNarration(data.narration || data.text || '') || '（本轮叙事格式异常，内部分析内容已拦截。请重新生成。）';
     m.versions.push(newText);
     m.activeVersion = m.versions.length - 1;
