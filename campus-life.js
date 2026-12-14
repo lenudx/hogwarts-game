@@ -41,7 +41,7 @@ function schedule(){
  // 天文学每周仅一节夜课；其余夜晚与周末均为自由时间。
  let astronomyDay=1+Math.floor(r()*5),nightDate=new Date(d);nightDate.setUTCDate(nightDate.getUTCDate()+astronomyDay-1);
  let nightStart=1200+Math.floor(r()*2)*30;
- out.push({id:key+'-'+astronomyDay+'-5',date:iso(nightDate),start:nightStart,end:nightStart+50,subject:'天文学',room:ROOMS['天文学'],double:false,periodUnits:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
+ out.push({id:key+'-'+astronomyDay+'-5',date:iso(nightDate),period:5,start:nightStart,end:nightStart+50,subject:'天文学',room:ROOMS['天文学'],double:false,periodUnits:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
  out.sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start);
  a.schedule.key=key;a.schedule.classes=out;a.schedule.archive[key]=out;save();return out
 }
