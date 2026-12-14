@@ -6553,6 +6553,27 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
   #story .story-dialogue-text{font-size:15px!important;line-height:1.85!important}
   #story .msg-item.user>.msg.user{max-width:88%!important}
 }
+
+/* FINAL OVERRIDE: rounded cards must win over earlier square-corner rules */
+#story .msg-item.assistant .msg.assistant .msg-content > .story-narration-block{
+  border-radius:16px!important;
+  overflow:hidden!important;
+}
+#story .msg-item.assistant .msg.assistant .msg-content > .story-dialogue .story-dialogue-body{
+  border-radius:16px!important;
+  overflow:hidden!important;
+}
+#story .msg-item.user > .msg.user{
+  border-radius:16px!important;
+  overflow:hidden!important;
+}
+@media(max-width:700px){
+  #story .msg-item.assistant .msg.assistant .msg-content > .story-narration-block,
+  #story .msg-item.assistant .msg.assistant .msg-content > .story-dialogue .story-dialogue-body,
+  #story .msg-item.user > .msg.user{
+    border-radius:14px!important;
+  }
+}
 </style>
 </body>
 </html>
