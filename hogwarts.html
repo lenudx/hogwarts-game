@@ -4329,8 +4329,6 @@ if (gameState.forum && gameState.forum.length >= 10) {
     data.state_changes = data.state_changes && typeof data.state_changes === 'object' ? data.state_changes : {};
     data.narration = sanitizeNarration(data.narration || data.text || '');
     if (!data.narration) data.narration = '（本轮叙事格式异常，未应用状态变化。请重新生成。）';
-    // 正文必须进入故事显示记录；状态变化与正文展示是两条独立流程。
-    window.pushDisplay('assistant', data.narration);
     if (data.state_changes) {
       const c = data.state_changes, st = gameState.stats;
       if (typeof c.mana === 'number') st.mana = clamp(st.mana + c.mana, 0, st.maxMana);
@@ -4414,6 +4412,8 @@ if (Array.isArray(data.forum_posts)) {
       }
       LS.set('hp_state', gameState); window.renderStatus();
     }
+    // 状态先更新，再绘制正文顶部的天气、时间与场景信息。
+    window.pushDisplay('assistant', data.narration);
     if (window.ArcanovaCampus && typeof window.ArcanovaCampus.onPlayerTurn === 'function') window.ArcanovaCampus.onPlayerTurn();
     if (window.ArcanovaMemory) window.ArcanovaMemory.recordTurn(text, data, gameState);
     // 如果触发了自动清空，自动请求生成新论坛
