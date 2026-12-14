@@ -85,6 +85,15 @@ async function init(owner,legacy){
  }
 }
 function save(owner,entries){return enqueue(ownerKey(owner),entries);}
+function clear(owner){
+ var bucket=ownerKey(owner);
+ writeQueue=writeQueue.catch(function(){ }).then(async function(){
+  var db=await openDB(),tx=db.transaction(['chunks','meta'],'readwrite'),completed=done(tx),cs=tx.objectStore('chunks'),ms=tx.objectStore('meta'),req=cs.getAll();
+  req.onsuccess=function(){(req.result||[]).forEach(function(x){if(x.bucket===bucket)cs.delete(x.id);});ms.delete(bucket);};
+  await completed;delete cache[bucket];return true;
+ });
+ return writeQueue;
+}
 function saveSnapshot(id,entries){return enqueue('snapshot:'+String(id),entries);}
 async function loadSnapshot(id){return await readBucket('snapshot:'+String(id));}
 async function removeSnapshot(id){
@@ -92,5 +101,5 @@ async function removeSnapshot(id){
  req.onsuccess=function(){(req.result||[]).forEach(function(x){if(x.bucket===bucket)cs.delete(x.id);});ms.delete(bucket);};
  await completed;delete cache[bucket];return true;
 }
-window.ArcanovaArchive={init:init,save:save,saveSnapshot:saveSnapshot,loadSnapshot:loadSnapshot,removeSnapshot:removeSnapshot,chunkSize:CHUNK_SIZE};
+window.ArcanovaArchive={init:init,save:save,clear:clear,saveSnapshot:saveSnapshot,loadSnapshot:loadSnapshot,removeSnapshot:removeSnapshot,chunkSize:CHUNK_SIZE};
 })();
