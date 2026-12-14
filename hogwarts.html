@@ -5276,14 +5276,28 @@ function renderCreateStep(){
         <div style="flex:1;"><label>宠物</label><input id="cc-cr-pet" placeholder="可空" value="${esc(c.pet || '')}"></div>
       </div>
 
-      <div class="field"><label>魔杖（杖身 / 杖芯 / 长度 / 柔韧度）</label><input id="cc-cr-wand" placeholder="冬青木 / 凤凰尾羽 / 11英寸 / 柔韧" value="${esc(c.wand || '')}"></div>
+      <div class="field" style="padding:12px;border:1px solid var(--border-dim);border-radius:12px;background:rgba(245,247,243,.7);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><b>魔杖档案</b><small>杖木、杖芯、长度与柔韧度</small></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:130px;"><label>杖木材质</label><select id="cc-cr-wand-wood" style="width:100%;"><option value="">待选择</option>${['白蜡木','白杨木','冬青木','山楂木','葡萄藤木','紫杉木','黑檀木','樱桃木','红橡木','胡桃木','接骨木','柏木','柳木','月桂木','榆木','英国橡木','蛇木'].map(x=>'<option '+((c.wandWood||'')===x?'selected':'')+'>'+x+'</option>').join('')}</select></div>
+          <div style="flex:1;min-width:130px;"><label>杖芯</label><select id="cc-cr-wand-core" style="width:100%;"><option value="">待选择</option>${['独角兽尾毛','凤凰尾羽','龙心弦','夜骐尾羽','雷鸟尾羽','猫猞毛发'].map(x=>'<option '+((c.wandCore||'')===x?'selected':'')+'>'+x+'</option>').join('')}</select></div>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:8px;"><div style="flex:1;"><label>长度</label><input id="cc-cr-wand-length" placeholder="11英寸" value="${esc(c.wandLength||'')}"></div><div style="flex:1;"><label>柔韧度</label><select id="cc-cr-wand-flex" style="width:100%;"><option value="">待选择</option>${['相当柔韧','柔韧','略有弹性','坚硬','异常坚硬','易弯曲'].map(x=>'<option '+((c.wandFlex||'')===x?'selected':'')+'>'+x+'</option>').join('')}</select></div></div>
+        <div class="field" style="margin-top:8px;"><label>魔杖补充描述</label><input id="cc-cr-wand" placeholder="纹理、颜色、特殊来历等" value="${esc(c.wand||'')}"></div>
+      </div>
 
       <div class="field" style="display:flex;gap:6px;">
         <div style="flex:1;"><label>MBTI</label><input id="cc-cr-mbti" placeholder="INTJ" value="${esc(c.mbti || '')}"></div>
         <div style="flex:1;"><label>星座</label><input id="cc-cr-zodiac" placeholder="双鱼座" value="${esc(c.zodiac || '')}"></div>
       </div>
 
-      <div class="field"><label>身高（毕业后）</label><input id="cc-cr-height" placeholder="175cm" value="${esc(c.height || '')}"></div>
+      <div class="field" style="display:flex;gap:6px;">
+        <div style="flex:1;"><label>身高</label><input id="cc-cr-height" placeholder="175cm" value="${esc(c.height || '')}"></div>
+        <div style="flex:1;"><label>出生地</label><input id="cc-cr-birthplace" placeholder="伦敦 / 苏格兰高地" value="${esc(c.birthplace||'')}"></div>
+      </div>
+      <div class="field"><label>成长经历 / 家庭背景</label><textarea id="cc-cr-upbringing" rows="2" placeholder="家庭构成、成长环境、重要经历；也可以留给随机生成">${esc(c.upbringing||'')}</textarea></div>
+      <div class="field"><label>性格与行为特征</label><textarea id="cc-cr-personality" rows="2" placeholder="例如：谨慎、好胜、善于观察，遇到冲突时倾向于……">${esc(c.personality||'')}</textarea></div>
+      <div class="field"><label>优势与弱点</label><input id="cc-cr-traits" placeholder="优势：记忆力强；弱点：不擅长团队合作" value="${esc(c.traits||'')}"></div>
       <div class="field"><label>外貌</label><textarea id="cc-cr-appearance" rows="2" placeholder="发色、瞳色、体态、特殊特征">${esc(c.appearance || '')}</textarea></div>
 
       ${isStudent ? `
@@ -5301,14 +5315,64 @@ function renderCreateStep(){
         <div class="field"><label>职业描述</label><textarea id="cc-cr-occupationdesc" rows="2" placeholder="日常做什么、上级是谁、有哪些同事...">${esc(c.occupationDesc || '')}</textarea></div>
       `}
 
-      <div style="display:flex;gap:6px;margin-top:10px;">
+      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;">
+        <button type="button" onclick="window.ccRandomizeCreate()" style="flex:1;min-width:125px;padding:10px;background:#edf1e9;border:1px solid #cbd5c7;color:#405b49;border-radius:10px;">✧ 随机生成全部设定</button>
         <button onclick="window.ccCreateBack()" style="flex:1;padding:10px;">← 返回</button>
         <button class="primary" onclick="window.ccConfirmCreate()" style="flex:2;padding:10px;">保存档案</button>
       </div>
+      <p style="font-size:11px;color:var(--text-dim);line-height:1.6;margin-top:8px;">随机生成会填充当前时代与身份下的所有可用字段；生成后仍可逐项修改，不会自动保存。</p>
     `;
     return;
   }
 }
+
+
+window.ccRandomizeCreate = () => {
+  const tl=TIMELINES.find(x=>x.id===ccCreateData.timeline)||TIMELINES.find(x=>x.id==='child');
+  const student=ccCreateData.identityType==='student';
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const put=(id,value)=>{const e=$(id);if(e)e.value=value==null?'':String(value);};
+  const names=['艾琳·沃克','西奥多·贝内特','伊芙琳·格雷','奥利弗·伍德','塞西莉亚·布莱克','阿德里安·莫里斯','薇奥莱特·里德','埃利奥特·格林','罗温·阿什顿','玛格丽特·芬奇','莱昂纳德·克劳奇','伊莎贝尔·霍桑'];
+  const surnames=['沃克','贝内特','格雷','莫里斯','阿什顿','芬奇','霍桑','辛克莱','罗齐尔','麦克米兰','韦斯莱','布莱克'];
+  const first=['艾琳','西奥多','伊芙琳','奥利弗','塞西莉亚','阿德里安','薇奥莱特','埃利奥特','罗温','玛格丽特','莱昂纳德','伊莎贝尔','朱利安','奥菲莉娅'];
+  const hair=['乌黑','深棕','栗色','金 blond','亚麻金','银灰','赤褐','浅棕'];const eyes=['灰蓝','祖母绿','深褐','琥珀','浅灰','海蓝','黑色'];
+  const woods=['白蜡木','白杨木','冬青木','山楂木','葡萄藤木','紫杉木','黑檀木','樱桃木','红橡木','胡桃木','接骨木','柏木','柳木','月桂木','榆木','英国橡木'];
+  const cores=['独角兽尾毛','凤凰尾羽','龙心弦','夜骐尾羽','雷鸟尾羽'];
+  const flex=['相当柔韧','柔韧','略有弹性','坚硬','异常坚硬'];
+  const patrons=['牝鹿','雄鹿','狐狸','水獭','猫','狼','白马','鹰','天鹅','野兔','黑犬'];
+  const pets=['猫头鹰','猫','蟾蜍','灰猫','雪鸮','渡鸦','暂时没有'];
+  const blood=['纯血','混血','麻瓜出身'];
+  const houses=['格兰芬多','斯莱特林','拉文克劳','赫奇帕奇'];
+  const personalities=['沉着谨慎，擅长观察细节，不轻易透露真实想法。','热情直率，富有好奇心，容易被新鲜事物吸引。','好胜而自律，对自己要求很高，不喜欢示弱。','温和敏锐，善于倾听，但有时会过度顾虑他人。','机敏健谈，幽默感强，面对压力时反而更加冷静。','独立固执，重视自由，对不公平的事缺乏耐心。','安静内敛，想象力丰富，熟悉之后会显露锋芒。'];
+  const backgrounds=['出身于古老但已经衰落的巫师家庭，从小被要求遵守家族礼仪。','成长于普通巫师家庭，父母经营一家小型魔法用品店。','麻瓜出身，在十一岁收到录取通知前一直不知道魔法世界存在。','由亲戚抚养长大，与原生家庭的联系并不密切。','来自混血家庭，童年往返于麻瓜社会与魔法社区之间。','在寄宿学校或亲属家中长大，很早便学会独立处理问题。'];
+  const birth=tl.birthRange[0]+Math.floor(Math.random()*(tl.birthRange[1]-tl.birthRange[0]+1));
+  const month=1+Math.floor(Math.random()*12),day=1+Math.floor(Math.random()*28);
+  const date=String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0');
+  const wood=pick(woods),core=pick(cores),length=(9+Math.floor(Math.random()*5))+'英寸',f=pick(flex);
+  const name=pick(first)+'·'+pick(surnames);
+  put('cc-cr-name',name);put('cc-cr-en',pick(['女','男','其他']));
+  put('cc-cr-house',pick(houses));put('cc-cr-blood',pick(blood));
+  put('cc-cr-family',pick(['古老纯血家族','混血巫师家庭','麻瓜出身','普通巫师家庭','没落贵族家庭']));
+  put('cc-cr-hair',pick(hair));put('cc-cr-eye',pick(eyes));
+  put('cc-cr-birthyear',birth);put('cc-cr-birthday',date);
+  put('cc-cr-patronus',pick(patrons));put('cc-cr-pet',pick(pets));
+  put('cc-cr-wand-wood',wood);put('cc-cr-wand-core',core);put('cc-cr-wand-length',length);put('cc-cr-wand-flex',f);
+  put('cc-cr-wand','外观与握柄纹饰与持有者的习惯相适应。');
+  put('cc-cr-mbti',pick(['INTJ','INTP','ENTJ','ENTP','INFJ','INFP','ENFJ','ENFP','ISTJ','ISFJ','ESTP','ESFP']));
+  put('cc-cr-zodiac',pick(['白羊座','金牛座','双子座','巨蟹座','狮子座','处女座','天秤座','天蝎座','射手座','摩羯座','水瓶座','双鱼座']));
+  put('cc-cr-height',(student?145+Math.floor(Math.random()*31):160+Math.floor(Math.random()*31))+'cm');
+  put('cc-cr-birthplace',pick(['伦敦','约克郡','苏格兰高地','康沃尔','爱丁堡','威尔士','奥地利','法国']);
+  put('cc-cr-upbringing',pick(backgrounds));
+  put('cc-cr-personality',pick(personalities));
+  put('cc-cr-traits',pick(['优势：记忆力出色；弱点：不擅长求助。','优势：行动果断；弱点：有时过于冲动。','优势：观察敏锐；弱点：容易多疑。','优势：富有创造力；弱点：缺乏耐心。','优势：意志坚定；弱点：不愿承认错误。']));
+  put('cc-cr-appearance',pick(['身形修长，举止克制，眉眼显得冷静。','面容柔和，笑起来很有亲和力，动作轻快。','肩背挺直，目光锐利，习惯先观察再开口。','肤色偏白，发色浓深，神情常带一点倦意。']));
+  if(student){put('cc-cr-enroll',birth+11);}else{
+    const jobs=['傲罗','治疗师','药剂师','教授','图书馆员','研究员','解咒员','古灵阁职员','魔杖制作师','神奇动物学家','作家','魔法部职员'];
+    put('cc-cr-occupation',pick(jobs));put('cc-cr-rank',pick(['初级','正式职员','资深','独立研究员']));put('cc-cr-workplace',pick(['魔法部','圣芒戈','对角巷','古灵阁','霍格沃茨','独立工作室']));put('cc-cr-yearsworked',1+Math.floor(Math.random()*15)+'年');put('cc-cr-occupationdesc',pick(['负责日常案件调查、文书与外勤工作。','从事专业研究与资料整理，偶尔参与实地任务。','为客户提供专业服务，并维护长期合作关系。']));
+  }
+  const body=$('cc-create-body');if(body)body.scrollTop=0;
+  const note=body&&body.querySelector('[data-random-note]');if(note)note.textContent='已随机生成。你可以继续修改任意字段。';
+};
 
 window.ccPickTimeline = (id) => { ccCreateData.timeline = id; ccCreateStep = 'identity'; renderCreateStep(); };
 window.ccPickIdentity = (type) => { ccCreateData.identityType = type; ccCreateStep = 'form'; renderCreateStep(); };
@@ -5742,6 +5806,17 @@ window.ccConfirmCreate = () => {
   c.patronus = $('cc-cr-patronus').value.trim();
   c.pet = $('cc-cr-pet').value.trim();
   c.wand = $('cc-cr-wand').value.trim();
+  c.wandWood = $('cc-cr-wand-wood').value;
+  c.wandCore = $('cc-cr-wand-core').value;
+  c.wandLength = $('cc-cr-wand-length').value.trim();
+  c.wandFlex = $('cc-cr-wand-flex').value;
+  c.birthplace = $('cc-cr-birthplace').value.trim();
+  c.upbringing = $('cc-cr-upbringing').value.trim();
+  c.personality = $('cc-cr-personality').value.trim();
+  c.traits = $('cc-cr-traits').value.trim();
+  if(c.wandWood || c.wandCore || c.wandLength || c.wandFlex){
+    c.wand = [c.wandWood,c.wandCore,c.wandLength,c.wandFlex,c.wand].filter(Boolean).join(' / ');
+  }
   c.family = $('cc-cr-family').value.trim();
   c.mbti = $('cc-cr-mbti').value.trim();
   c.zodiac = $('cc-cr-zodiac').value.trim();
