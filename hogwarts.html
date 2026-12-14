@@ -4329,6 +4329,8 @@ if (gameState.forum && gameState.forum.length >= 10) {
     data.state_changes = data.state_changes && typeof data.state_changes === 'object' ? data.state_changes : {};
     data.narration = sanitizeNarration(data.narration || data.text || '');
     if (!data.narration) data.narration = '（本轮叙事格式异常，未应用状态变化。请重新生成。）';
+    // 正文必须进入故事显示记录；状态变化与正文展示是两条独立流程。
+    window.pushDisplay('assistant', data.narration);
     if (data.state_changes) {
       const c = data.state_changes, st = gameState.stats;
       if (typeof c.mana === 'number') st.mana = clamp(st.mana + c.mana, 0, st.maxMana);
@@ -6084,7 +6086,7 @@ window.scrollToStory = function(){const el=document.getElementById('story');if(e
  });
 })();
 </script>
-<script src="./campus-life.js?v=4"></script>
+<script src="./campus-life.js?v=5"></script>
 <script src="./campus-world.js?v=1"></script>
 <script src="./personal-home.js?v=4"></script>
 <script src="./private-terminal-personality.js?v=1"></script>
