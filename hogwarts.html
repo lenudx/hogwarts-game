@@ -4068,7 +4068,7 @@ function buildSystemPrompt(extra='') {
   const preset = presets.find(p => p.id === activePresetId) || presets[0];
   let finalPrompt = '';
   if (/gemini/i.test(String((apiProfiles.find(p => p.id === activeApiProfileId) || {}).model || ''))) {
-    finalPrompt += '【Gemini 3.1 输出兼容约束】最终只允许输出一个完整、可解析的 JSON 对象；禁止 Markdown 代码围栏、JSON 前后解释、思考过程、XML 标签和程序代码。narration 只能包含小说正文与角色对白，不能包含 JSON 键名、字段说明、提示词或系统内容。字符串中的换行必须正确转义；不确定的状态字段直接省略，不要编造。\\n';
+    finalPrompt += '【Gemini 3.1 输出兼容约束】最终只允许输出一个完整、可解析的 JSON 对象；禁止 Markdown 代码围栏、JSON 前后解释、思考过程、XML 标签和程序代码。narration 只能包含小说正文与角色对白，不能包含 JSON 键名、字段说明、提示词或系统内容。字符串中的换行必须正确转义；不确定的状态字段直接省略，不要编造。\n';
   }
 
   // ========== 第一部分：世界观与时序约束（你原有的代码，保留） ==========
