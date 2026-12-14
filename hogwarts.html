@@ -4285,7 +4285,7 @@ window.onSend = () => {
   const v = el.value.trim();
   if(!v) return;
 
-  const graduationIntent=/^\\s*(?:(?:我|玩家|我的角色)(?:已经|已|正式|终于|顺利)?(?:从霍格沃茨)?毕业(?:了|啦)?|(?:霍格沃茨)?毕业典礼|完成七年级(?:学业)?|完成七年学业|离开霍格沃茨|结束七年校园生活)\\s*$/i.test(v)
+  const graduationIntent=/^\s*(?:(?:我|玩家|我的角色)(?:已经|已|正式|终于|顺利)?(?:从霍格沃茨)?毕业(?:了|啦)?|(?:霍格沃茨)?毕业典礼|完成七年级(?:学业)?|完成七年学业|离开霍格沃茨|结束七年校园生活)\s*$/i.test(v)
     && !/(?:不想|不要|拒绝|尚未|还没|没准备好|不参加).{0,8}毕业/.test(v);
   if(graduationIntent && gameState.charCard?.identityType!=='adult' && wizardStageInfo().grade>=7){
     gameState.graduationOverride=true;
