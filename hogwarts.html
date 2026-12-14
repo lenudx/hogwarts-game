@@ -505,10 +505,15 @@ header .pet-header-btn{position:relative;z-index:1;margin-top:13px;border-radius
 main{background:transparent}
 #sidebar{background:rgba(255,254,250,.96)!important;border-right:1px solid var(--border-dim)!important;box-shadow:4px 0 22px rgba(67,78,65,.045)!important;padding:14px!important}
 #main-content{background:transparent}
-#story{padding:24px clamp(14px,3vw,42px)!important;scrollbar-color:#d4dbd0 transparent}
-.msg{font-family:'Noto Serif SC',serif;font-size:14px;line-height:1.95}
-.msg.assistant{background:#fffefa!important;border:1px solid #e8e7df!important;border-radius:4px 17px 17px 17px!important;padding:18px 21px!important;box-shadow:0 5px 18px rgba(69,79,64,.045)!important;color:#424a42}
-.msg.user{background:#e9eee7!important;border:1px solid #dce5d9!important;border-radius:17px 4px 17px 17px!important;padding:13px 17px!important;color:#536a55!important;box-shadow:none!important}
+#main-content{width:100%;min-width:0;max-width:none}
+#story{width:100%;max-width:none;min-width:0;flex:1 1 auto;padding:clamp(16px,2.5vw,34px) clamp(12px,2.2vw,30px)!important;scrollbar-color:#d4dbd0 transparent;overscroll-behavior:contain}
+.msg-item{width:100%;max-width:none;margin-bottom:clamp(14px,2vw,22px)}
+.msg-item>.msg{width:100%;max-width:100%;box-sizing:border-box}
+.msg{font-family:'Noto Serif SC',serif;font-size:clamp(14px,1.15vw,16px);line-height:2.05;letter-spacing:.015em;word-break:normal;overflow-wrap:anywhere}
+.msg.assistant{background:rgba(255,254,250,.96)!important;border:1px solid #e8e7df!important;border-radius:5px 18px 18px 18px!important;padding:clamp(18px,2.6vw,30px) clamp(17px,3vw,38px)!important;box-shadow:0 5px 22px rgba(69,79,64,.045)!important;color:#424a42}
+.msg.user{width:fit-content!important;max-width:min(88%,900px)!important;background:#e9eee7!important;border:1px solid #dce5d9!important;border-radius:18px 5px 18px 18px!important;padding:13px 18px!important;color:#536a55!important;box-shadow:none!important}
+.hogwarts-reply-header{width:100%;max-width:none;margin:0 0 14px}
+@media(max-width:700px){#story{padding:12px 10px 18px!important}.msg.assistant{padding:17px 15px!important;border-radius:4px 14px 14px 14px!important}.msg{font-size:14px;line-height:1.95}.msg.user{max-width:92%!important}.msg-inline-actions{max-width:100%}}
 .msg.system{background:#efeee8!important;border:1px solid #e5e3d9!important;color:#899187!important;font:11px 'DM Sans',sans-serif;letter-spacing:.04em}
 
 
@@ -2580,33 +2585,10 @@ window.renderStory = () => {
     return;
   }
 
-  const visible = Math.max(20, Number(window.__arcanovaVisibleFloors) || 40);
-  const start = Math.max(0, displayHistory.length - visible);
-  const toolbar = document.createElement('div');
-  toolbar.style.cssText = 'position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;margin:0 0 8px;background:rgba(245,242,234,.94);border:1px solid rgba(145,125,91,.22);border-radius:10px;font-size:11px;color:#756b5b;backdrop-filter:blur(8px)';
-  const floorInfo = document.createElement('span');
-  floorInfo.textContent = '显示最近 ' + (displayHistory.length - start) + ' / ' + displayHistory.length + ' 条';
-  const settingsBtn = document.createElement('button');
-  settingsBtn.type = 'button';
-  settingsBtn.textContent = '楼层设置';
-  settingsBtn.style.cssText = 'border:1px solid #b9a783;background:#fffaf0;color:#69583d;border-radius:8px;padding:5px 9px;font-size:11px';
-  settingsBtn.onclick = () => window.configureArcanovaFloors();
-  toolbar.append(floorInfo, settingsBtn);
-  box.appendChild(toolbar);
-
-  if (start > 0) {
-    const older = document.createElement('button');
-    older.type = 'button';
-    older.textContent = '↑ 加载更早的 ' + Math.min(40, start) + ' 条楼层（不会删除）';
-    older.style.cssText = 'display:block;width:100%;margin:4px 0 12px;padding:10px;border:1px dashed #b9a783;border-radius:9px;background:rgba(255,250,240,.8);color:#756348;font-size:12px';
-    older.onclick = () => {
-      const oldHeight = box.scrollHeight;
-      window.__arcanovaVisibleFloors = visible + 40;
-      window.renderStory();
-      requestAnimationFrame(() => { box.scrollTop = Math.max(0, box.scrollHeight - oldHeight); });
-    };
-    box.appendChild(older);
-  }
+  let floorSetting='40';
+  try{floorSetting=localStorage.getItem('hp_arcanova_visible_floors')||'40';}catch(e){}
+  const visible=floorSetting==='all'?displayHistory.length:Math.max(20,Number(floorSetting)||40);
+  const start=Math.max(0,displayHistory.length-visible);
 
   for (let i = start; i < displayHistory.length; i++) {
     const m = displayHistory[i];
@@ -6226,5 +6208,15 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
 })();
 </script>
 
+<style id="arcanova-story-fullscreen-style">
+#app,#main-content{width:100%;max-width:none;min-width:0}
+#main-content{flex:1 1 auto}
+#story{width:100%;max-width:none;min-width:0;flex:1 1 auto}
+.msg-item{width:100%;max-width:none}
+.msg-item>.msg{max-width:100%;width:100%}
+.msg.assistant{width:100%;max-width:100%}
+#story>.msg-item.user>.msg{width:fit-content;max-width:min(88%,900px)}
+@media(max-width:700px){#story{padding:12px 10px 18px!important}.msg.assistant{padding:17px 15px!important}.msg{font-size:14px;line-height:1.95}}
+</style>
 </body>
 </html>
