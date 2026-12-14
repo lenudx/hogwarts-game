@@ -2468,7 +2468,7 @@ window.renderStatus = () => {
 };
 
 function parseNarrativeDialogue(raw){
-  const source=String(raw||'').replace(/\\r\\n?/g,'\\n');
+  const source=sanitizeNarration(raw).replace(/\\r\\n?/g,'\\n');
   const lines=source.split('\\n');
   const parts=[];let current=null;
   const known=new Set([...(Array.isArray(gameState.actors)?gameState.actors:[]),...Object.keys(gameState.characters||{}),gameState.charCard&&gameState.charCard.name].filter(Boolean).map(x=>String(x).trim()));
@@ -2875,7 +2875,7 @@ window.menuRegen = async () => {
       const res = await fetch(apiProfile.url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiProfile.key },
-        body: JSON.stringify({ model: apiProfile.model, messages, temperature: apiProfile.temperature }),
+        body: JSON.stringify(buildArcanovaChatPayload(apiProfile, messages)),
         signal: controller.signal
       });
       clearTimeout(timeoutId);
@@ -2907,7 +2907,7 @@ window.menuRegen = async () => {
       }
     }
 
-    const newText = data.narration || data.text || '（无叙述）';
+    const newText = sanitizeNarration(data.narration || data.text || '（无叙述）');
     m.versions.push(newText);
     m.activeVersion = m.versions.length - 1;
 
@@ -4003,6 +4003,27 @@ const HP_GLOBAL_NARRATIVE_STYLE = `
 十二、节奏与变化：重要交流留出空间，普通过场简洁处理；检查近期内容，避免重复相同的句式、动作、梗和收尾。不同模块仍须优先满足自身文体与字段格式。
 `;
 
+// 统一处理模型输出：思考过程和提示词残留绝不进入故事正文。
+function sanitizeNarration(value) {
+  let text = String(value == null ? '' : value).replace(/\r\n?/g, '\n');
+  text = text.replace(/<(?:think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/(?:think|thinking|analysis|reasoning)\s*>/gi, '');
+  const openThinking = /<(?:think|thinking|analysis|reasoning)\b[^>]*>/i.exec(text);
+  if (openThinking) {
+    const tail = text.slice(openThinking.index + openThinking[0].length);
+    const storyStart = tail.search(/【正文】|【角色台词】/);
+    text = storyStart >= 0 ? text.slice(0, openThinking.index) + tail.slice(storyStart) : text.slice(0, openThinking.index);
+  }
+  text = text.replace(/^\s*#{1,4}\s*(?:读取|分析|思考|推理)(?:<story>)?[^\n]*(?:\n|$)[\s\S]*?(?=【正文】|【角色台词】)/i, '');
+  text = text.replace(/<\/?(?:think|thinking|analysis|reasoning)\b[^>]*>/gi, '');
+  return text.trim();
+}
+function buildArcanovaChatPayload(apiProfile, messages) {
+  const payload = { model: apiProfile.model, messages, temperature: apiProfile.temperature };
+  // DeepSeek V3.1 是混合思考模型；剧情接口只消费最终答案，明确关闭思考输出。
+  if (/deepseek/i.test(String(apiProfile.model || ''))) payload.thinking = { type: 'disabled' };
+  return payload;
+}
+
 function buildSystemPrompt(extra='') {
   const preset = presets.find(p => p.id === activePresetId) || presets[0];
   let finalPrompt = '';
@@ -4237,7 +4258,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
         res = await fetch(apiProfile.url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiProfile.key },
-          body: JSON.stringify({ model: apiProfile.model, messages, temperature: apiProfile.temperature }),
+          body: JSON.stringify(buildArcanovaChatPayload(apiProfile, messages)),
           signal: controller.signal
         });
       } finally {
@@ -4257,7 +4278,10 @@ if (gameState.forum && gameState.forum.length >= 10) {
     let s = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
     const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
     let data; try { data = JSON.parse(s); } catch(e) { data = { narration: raw, state_changes: {},  }; }
-    window.pushDisplay('assistant', data.narration || data.text || '（无叙述）');
+    data.narration = sanitizeNarration(data.narration || data.text || '（无叙述）');
+    if (history.length && history[history.length - 1].role === 'assistant') history[history.length - 1] = { role: 'assistant', content: JSON.stringify(data) };
+    LS.set('hp_history', history);
+    window.pushDisplay('assistant', data.narration);
     window.dungeonCountdown(); // 副本轮数自动计数
     // 把状态变化提取成单独的气泡
 if (data.state_changes) {
