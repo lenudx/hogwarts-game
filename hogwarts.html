@@ -2635,6 +2635,7 @@ window.renderStory = () => {
   box.innerHTML = '';
   if (!displayHistory.length) {
     box.innerHTML = '<div style="text-align:center;color:#4c5e7d;font-size:12px;padding:40px 10px;">还没有开始。</div>';
+    if(window._graduationInlineOpen&&typeof window.mountGraduationInline==='function')window.mountGraduationInline();
     return;
   }
 
@@ -2662,6 +2663,7 @@ window.renderStory = () => {
     attachMsgGestures(el.bubble, i);
     box.appendChild(el);
   }
+  if(window._graduationInlineOpen&&typeof window.mountGraduationInline==='function')window.mountGraduationInline();
   requestAnimationFrame(() => box.scrollTop = box.scrollHeight);
 };
 window.showLoading = () => {
@@ -4283,12 +4285,12 @@ window.onSend = () => {
   const v = el.value.trim();
   if(!v) return;
 
-  const graduationCommand=v.replace(/[（）()【】\[\]「」『』\s，。！？!?,.]/g,'');
-  if(/^(?:霍格沃茨)?(?:七年(?:级)?(?:学业)?(?:已经|已)?(?:正式)?毕业了?|七年结束了?|完成七年级了?|霍格沃茨毕业了?|正式毕业了?)$/i.test(graduationCommand)){
-    if(gameState.charCard?.identityType==='adult'){el.value='';return;}
+  const graduationIntent=/(?:我|玩家)?(?:已经|已|正式|终于|顺利)?(?:从霍格沃茨)?毕业(?:了|啦)?|毕业典礼|完成七年级(?:学业)?|完成七年学业|离开霍格沃茨|结束七年校园生活/i.test(v)
+    && !/(?:不想|不要|拒绝|尚未|还没|没准备好|不参加).{0,8}毕业/.test(v);
+  if(graduationIntent && gameState.charCard?.identityType!=='adult' && wizardStageInfo().grade>=7){
     gameState.graduationOverride=true;
     gameState.graduationDraft=Object.assign({},gameState.graduationDraft||{},{playerDeclaredGraduation:true,declaredAt:Date.now()});
-    LS.set('hp_state',gameState);el.value='';window.graduateWizard();return;
+    LS.set('hp_state',gameState);el.value='';window.openGraduationModal();return;
   }
 
   if (window.isCheatingAttempt(v)) {
@@ -4373,7 +4375,6 @@ if (gameState.forum && gameState.forum.length >= 10) {
     data.state_changes = data.state_changes && typeof data.state_changes === 'object' ? data.state_changes : {};
     data.narration = sanitizeNarration(data.narration || data.text || '');
     if (!data.narration) data.narration = '（本轮叙事格式异常，未应用状态变化。请重新生成。）';
-    const __graduationDetected = wizardStageInfo().grade>=7 && gameState.charCard?.identityType!=='adult' && (data.state_changes.graduation_event===true || /(?:你|玩家).{0,18}(?:正式)?(?:从霍格沃茨)?毕业|霍格沃茨毕业典礼|七年级毕业典礼/.test(data.narration));
     const __turnStateBefore = JSON.parse(JSON.stringify(gameState));
     if (data.state_changes) {
       const c = data.state_changes, st = gameState.stats;
@@ -4458,6 +4459,12 @@ if (Array.isArray(data.forum_posts)) {
       }
       LS.set('hp_state', gameState); window.renderStatus();
     }
+    // 毕业触发在本轮状态结算之后判断，避免读取到更新前的年级。
+    const __graduationDetected = wizardStageInfo().grade>=7
+      && gameState.charCard?.identityType!=='adult'
+      && !gameState.graduationDraft?.graduated
+      && (data.state_changes?.graduation_event===true
+        || /(?:你|玩家).{0,18}(?:正式)?(?:从霍格沃茨)?毕业(?:了)?/.test(data.narration));
     // 状态先更新，再绘制正文顶部的天气、时间与场景信息。
     window.pushDisplay('assistant', data.narration);
     const __assistantEntry = displayHistory[displayHistory.length - 1];
@@ -5301,9 +5308,37 @@ function wizardStageInfo(){const c=gameState.charCard||{},y=ccGetCurrentYear();i
 function ensureWizardGrowth(){const d={schema:1,xp:0,level:1,health:100,stress:0,morale:75,attributes:{magicControl:12,stamina:16,focus:15,willpower:15,knowledge:12,social:12,agility:12,composure:14},skills:{},career:{path:'',experience:0,reputation:0,rank:'初入行',milestones:[]},history:[]};if(!gameState.characterProgress||typeof gameState.characterProgress!=='object')gameState.characterProgress=JSON.parse(JSON.stringify(d));const p=gameState.characterProgress;p.attributes=Object.assign({},d.attributes,{charisma:10},p.attributes||{});p.skills=Object.assign({},p.skills||{});if(!p.legacyStatsMerged){const legacy=gameState.stats||{};if(Number.isFinite(Number(legacy.charm)))p.attributes.charisma=Math.max(Number(p.attributes.charisma)||10,Number(legacy.charm));if(Number.isFinite(Number(legacy.agility)))p.attributes.agility=Math.max(Number(p.attributes.agility)||0,Number(legacy.agility));if(Number.isFinite(Number(legacy.social)))p.attributes.social=Math.max(Number(p.attributes.social)||0,Number(legacy.social));if(Number.isFinite(Number(legacy.intellect)))p.attributes.knowledge=Math.max(Number(p.attributes.knowledge)||0,Number(legacy.intellect));p.legacyStatsMerged=true;}p.career=Object.assign({},d.career,p.career||{});if(gameState.charCard&&gameState.charCard.identityType==='adult'&&!p.career.initialized){p.attributes=Object.assign({},p.attributes,{magicControl:48,stamina:45,focus:52,willpower:50,knowledge:55,social:42,agility:40,composure:48});const job=String(gameState.charCard.occupation||'');if(/傲罗|打击手/.test(job)){p.skills.defense=65;p.skills.dueling=60;p.skills.charms=48;}else if(/治疗师/.test(job)){p.skills.healing=70;p.skills.potions=55;}else if(/药剂师|魔药/.test(job)){p.skills.potions=68;p.skills.herbology=48;}else if(/教授|研究员/.test(job)){p.skills.history=55;p.skills.charms=50;p.skills.runes=45;}else{p.skills.charms=48;p.skills.defense=42;}p.xp=Math.max(p.xp,700);p.level=Math.max(p.level,5);p.career.initialized=true;}if(!p.career.path&&gameState.charCard&&gameState.charCard.identityType==='adult')p.career.path=gameState.charCard.occupation||'';p.history=Array.isArray(p.history)?p.history:[];['xp','level','health','stress','morale'].forEach(k=>{if(!Number.isFinite(Number(p[k])))p[k]=d[k];});WIZARD_SKILLS.forEach(k=>{if(!Number.isFinite(Number(p.skills[k])))p.skills[k]=0;});const st=wizardStageInfo();Object.keys(p.attributes).forEach(k=>p.attributes[k]=clamp(Number(p.attributes[k])||0,0,st.cap));WIZARD_SKILLS.forEach(k=>p.skills[k]=clamp(Number(p.skills[k])||0,0,st.skillCap));p.health=clamp(p.health,0,100);p.stress=clamp(p.stress,0,100);p.morale=clamp(p.morale,0,100);p.xp=Math.max(0,Number(p.xp)||0);p.level=Math.max(Number(p.level)||1,1+Math.floor(Math.sqrt(p.xp/35)));return p;}
 function wizardRecordGrowth(label,detail){const p=ensureWizardGrowth();p.history.unshift({label:String(label||'成长记录').slice(0,60),detail:String(detail||'').slice(0,140),time:gameState.time||'',ts:Date.now()});p.history=p.history.slice(0,30);}
 function applyWizardGrowthChanges(c){if(!c||typeof c!=='object')return [];const p=ensureWizardGrowth(),st=wizardStageInfo(),notes=[];const add=(o,k,d,min,max,label)=>{if(typeof d!=='number'||!Number.isFinite(d))return;const old=Number(o[k])||0;o[k]=clamp(old+clamp(d,-12,12),min,max);if(o[k]!==old)notes.push(label+' '+(o[k]>old?'+':'')+(o[k]-old));};Object.keys(WIZARD_ATTRIBUTE_LABELS).forEach(k=>add(p.attributes,k,c.attributes&&c.attributes[k],0,st.cap,WIZARD_ATTRIBUTE_LABELS[k]));WIZARD_SKILLS.forEach(k=>add(p.skills,k,c.skills&&c.skills[k],0,st.skillCap,WIZARD_SKILL_LABELS[k]));add(p,'health',c.health,0,100,'健康');add(p,'stress',c.stress,0,100,'压力');add(p,'morale',c.morale,0,100,'精神状态');const xp=typeof c.xp==='number'?clamp(c.xp,0,120):0;if(xp){p.xp+=xp;notes.push('成长经验 +'+xp);}if(st.key==='adult'){add(p.career,'experience',c.careerExperience,0,10000,'职业经验');add(p.career,'reputation',c.careerReputation,-100,1000,'职业声望');if(typeof c.careerMilestone==='string'&&c.careerMilestone.trim()&&!p.career.milestones.includes(c.careerMilestone.trim()))p.career.milestones.unshift(c.careerMilestone.trim().slice(0,80));if(typeof c.careerRank==='string'&&c.careerRank.length<40)p.career.rank=c.careerRank;}if(notes.length)wizardRecordGrowth(st.label,notes.join(' · '));p.level=Math.max(p.level,1+Math.floor(Math.sqrt(p.xp/35)));return notes;}
-window.graduateWizard=()=>{const stage=wizardStageInfo();if(gameState.charCard?.identityType==='adult')return;if(stage.grade<7&&!gameState.graduationOverride){alert('完成七年级与毕业考试后，才能进入毕业流程。');return;}window.openGraduationModal();};
-window.openGraduationModal=()=>{const modal=$('modal-graduation');if(!modal)return;const thoughts=$('graduation-thoughts'),result=$('graduation-result'),status=$('graduation-status');if(thoughts)thoughts.value=gameState.graduationDraft?.thoughts||'';if(result)result.innerHTML='';if(status)status.textContent='七年的校园经历将作为毕业档案的依据。';modal.classList.add('show');};
-window.closeGraduationModal=()=>{const m=$('modal-graduation');if(m)m.classList.remove('show');};
+window.graduateWizard=()=>{const stage=wizardStageInfo();if(gameState.charCard?.identityType==='adult')return;if(stage.grade<7&&!gameState.graduationOverride){alert('完成七年级学业后，才能进入毕业流程。');return;}window.openGraduationModal();};
+window._graduationInlineOpen=false;
+window._graduationInlineBox=null;
+window._graduationInlineWrap=null;
+window.mountGraduationInline=()=>{
+ const story=$('story'),modal=$('modal-graduation');if(!story||!modal||!window._graduationInlineOpen)return;
+ let box=window._graduationInlineBox||modal.querySelector('.graduation-box');if(!box)return;
+ if(!window._graduationInlineWrap){const wrap=document.createElement('div');wrap.className='graduation-inline-wrap';wrap.id='graduation-inline-wrap';window._graduationInlineWrap=wrap;}
+ const wrap=window._graduationInlineWrap;if(box.parentNode!==wrap)wrap.appendChild(box);if(wrap.parentNode!==story)story.appendChild(wrap);
+ box.style.width='100%';box.style.maxWidth='100%';box.style.maxHeight='none';box.style.height='auto';box.style.margin='0 auto';box.style.overflow='visible';
+ const body=box.querySelector('.graduation-body');if(body){body.style.maxHeight='none';body.style.overflow='visible';}
+ story.scrollTop=story.scrollHeight;
+};
+window.openGraduationModal=()=>{
+ const modal=$('modal-graduation');if(!modal)return;
+ const thoughts=$('graduation-thoughts'),result=$('graduation-result'),status=$('graduation-status');
+ if(thoughts)thoughts.value=gameState.graduationDraft?.thoughts||'';
+ if(result)result.innerHTML='';
+ if(status)status.textContent='七年的校园经历将作为毕业档案的依据。';
+ window._graduationInlineBox=window._graduationInlineBox||modal.querySelector('.graduation-box');
+ if(!$('#graduation-inline-style')){const st=document.createElement('style');st.id='graduation-inline-style';st.textContent='.graduation-inline-wrap{width:100%;max-width:780px;margin:18px auto;padding:0 10px;box-sizing:border-box}.graduation-inline-wrap .graduation-box{background:#fffdf7;border:1px solid #d8dfd3;border-radius:18px;box-shadow:0 12px 36px #2433231c}.graduation-inline-wrap .graduation-body{padding:18px;box-sizing:border-box}@media(max-width:600px){.graduation-inline-wrap{padding:0 4px;margin:12px auto}.graduation-inline-wrap .graduation-body{padding:13px}}';document.head.appendChild(st);}
+ window._graduationInlineOpen=true;window.mountGraduationInline();
+ if(!window._graduationInlineWrap||!window._graduationInlineWrap.parentNode)modal.classList.add('show');
+};
+window.closeGraduationModal=()=>{
+ window._graduationInlineOpen=false;
+ const modal=$('modal-graduation'),box=window._graduationInlineBox,wrap=window._graduationInlineWrap;
+ if(wrap&&wrap.parentNode)wrap.parentNode.removeChild(wrap);
+ if(modal&&box&&box.parentNode!==modal)modal.appendChild(box);
+ if(modal)modal.classList.remove('show');
+};
 window.generateGraduationReview=async()=>{const stage=wizardStageInfo(),c=gameState.charCard||{};if(c.identityType==='adult'||(stage.grade<7&&!gameState.graduationOverride)){alert('当前角色尚未达到毕业阶段。');return;}const thoughts=(($('graduation-thoughts')||{}).value||'').trim();gameState.graduationDraft=Object.assign({},gameState.graduationDraft||{},{thoughts});LS.set('hp_state',gameState);const profile=apiProfiles.find(p=>p.id===activeApiProfileId),status=$('graduation-status'),result=$('graduation-result'),btn=$('graduation-review-btn');if(!profile||!profile.key||!profile.url){if(status)status.textContent='请先在设置中配置可用的 AI API，再生成毕业档案。';return;}if(btn)btn.disabled=true;if(status)status.textContent='正在整理七年的校园记录，请稍候……';if(result)result.innerHTML='<div class="graduation-loading">正在翻阅你的七年档案……</div>';try{const records=(Array.isArray(displayHistory)?displayHistory:[]).filter(m=>m&&m.role!=='system').map(m=>({role:m.role==='user'?'玩家':'剧情',text:(typeof getMsgText==='function'?getMsgText(m):(m.versions?.[m.activeVersion||0]||m.text||''))})).filter(x=>x.text).slice(-100);const p=ensureWizardGrowth();const context={player:{name:c.name||gameState.name||'玩家',house:c.house||'',blood:c.blood||'',timeline:c.timeline||'',age:stage.age,year:ccGetCurrentYear()},sevenYearProgress:{grade:stage.grade,playerDeclaredGraduation:!!gameState.graduationOverride,courseProgress:gameState.courseProgress||{},achievements:gameState.achievements||[],memories:gameState.memories||[],growthHistory:p.history||[],attributes:p.attributes||{},skills:p.skills||{},xp:p.xp,houseCup:gameState.houseCup||{}},npcProfiles:gameState.characters||{},relationships:gameState.relations||{},relationshipTags:gameState.relationsTags||{},playerFutureThoughts:thoughts,selectedStoryRecords:records};const prompt='你是霍格沃茨毕业生涯顾问。只根据提供的存档与当前采用的剧情记录整理校园经历，并结合玩家对未来的想法给出职业建议。若 playerDeclaredGraduation 为 true，视为玩家明确确认已完成七年学业；但仍不得虚构缺失的年级经历、考试成绩、关系或技能，资料缺失写“档案未记录”。职业建议尊重玩家意愿，不得把属性数值当作职业门槛。只输出单个 JSON 对象，字段：school_summary（150-250字）、academic_profile（数组3-6项）、personal_growth（数组3-6项）、important_people（数组最多6项，每项含name与relationship）、notable_experiences（数组最多8项）、attribute_assessment（九项基础能力逐项一句话）、career_recommendation（对象含primary、reason、alternatives数组最多3项、first_steps数组最多4项）、player_intent_reflection（100字以内）。没有职业偏好时明确指出，不要擅自决定。\n\n存档资料：\n'+JSON.stringify(context).slice(0,26000);const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),65000);let response;try{response=await fetch(profile.url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+profile.key},body:JSON.stringify(buildArcanovaChatPayload(profile,[{role:'system',content:'你负责生成严谨、尊重玩家选择的毕业档案。只输出合法 JSON。'},{role:'user',content:prompt}])),signal:controller.signal});}finally{clearTimeout(timer);}if(!response.ok)throw new Error('AI 请求失败：HTTP '+response.status);const payload=await response.json(),raw=extractArcanovaAssistantText(payload),parsed=parseArcanovaGameJSON(raw);if(!parsed||typeof parsed!=='object')throw new Error('AI 返回的毕业档案格式无法解析，请重试。');gameState.graduationDraft=Object.assign({},gameState.graduationDraft||{},{thoughts,review:parsed,generatedAt:Date.now()});LS.set('hp_state',gameState);window.renderGraduationReview(parsed);if(status)status.textContent='毕业档案已整理完成。请检查建议，并决定自己的职业方向。';}catch(err){if(status)status.textContent=(err&&err.message)||'毕业档案生成失败，请检查 API 后重试。';if(result)result.innerHTML='';}finally{if(btn)btn.disabled=false;}};
 window.renderGraduationReview=(r)=>{const box=$('graduation-result');if(!box)return;const escText=x=>esc(Array.isArray(x)?x.join('、'):String(x||'档案未记录'));const list=arr=>Array.isArray(arr)&&arr.length?'<ul>'+arr.map(x=>'<li>'+escText(typeof x==='object'?JSON.stringify(x):x)+'</li>').join('')+'</ul>':'<p>档案未记录</p>';const rec=r.career_recommendation||{},choices=[rec.primary,...(Array.isArray(rec.alternatives)?rec.alternatives:[])].filter(Boolean).slice(0,4);const choiceHtml=choices.map((x,i)=>'<button type="button" class="graduation-choice '+(i===0?'selected':'')+'" data-career="'+esc(String(x).replace(/"/g,'&quot;'))+'" onclick="window.selectGraduationCareer(this)">'+(i===0?'AI 首选 · ':'')+esc(x)+'</button>').join('');box.innerHTML='<section class="graduation-report"><div class="graduation-report-kicker">YOUR SEVEN YEARS AT HOGWARTS</div><h4>校园经历</h4><p>'+escText(r.school_summary)+'</p><h4>学业与专长</h4>'+list(r.academic_profile)+'<h4>个人成长</h4>'+list(r.personal_growth)+'<h4>重要的人</h4>'+list((r.important_people||[]).map(x=>typeof x==='object'?(x.name||'未知人物')+'：'+(x.relationship||'关系未记录'):x))+'<h4>值得铭记的经历</h4>'+list(r.notable_experiences)+'<h4>基础能力评估</h4><div class="graduation-attributes">'+Object.entries(r.attribute_assessment||{}).map(([k,v])=>'<div><b>'+esc(k)+'</b><span>'+esc(v)+'</span></div>').join('')+'</div><h4>关于你的未来</h4><p>'+escText(r.player_intent_reflection)+'</p><h4>职业方向建议</h4><p>'+escText(rec.reason)+'</p><div class="graduation-career-choices">'+choiceHtml+'</div><h4>初入社会可以考虑</h4>'+list(rec.first_steps)+'</section>';const custom=$('graduation-custom-career');if(custom)custom.value='';window._graduationSelectedCareer=choices[0]||'待选择职业';};
 window.selectGraduationCareer=(button)=>{if(!button)return;document.querySelectorAll('.graduation-choice').forEach(x=>x.classList.toggle('selected',x===button));window._graduationSelectedCareer=button.dataset.career||button.textContent.trim();const custom=$('graduation-custom-career');if(custom)custom.value='';};
