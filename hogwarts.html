@@ -4172,7 +4172,8 @@ For ordinary roleplay dialogue, genuine gift-giving, shopping, training and earn
   finalPrompt += '\n\n' + HP_GLOBAL_NARRATIVE_STYLE + '\n';
   const arcanovaMemoryContext = window.ArcanovaMemory ? window.ArcanovaMemory.buildPromptContext() : '';
   const arcanovaCoreContext = window.ArcanovaCorePreset ? window.ArcanovaCorePreset.build() : '';
-  return (finalPrompt.trim() || 'You are a text adventure game GM.') + arcanovaMemoryContext + '\n\n' + arcanovaCoreContext;
+  const arcanovaCampusContext = window.ArcanovaCampus && window.ArcanovaCampus.buildPromptContext ? window.ArcanovaCampus.buildPromptContext() : '';
+  return (finalPrompt.trim() || 'You are a text adventure game GM.') + arcanovaMemoryContext + '\n\n' + arcanovaCoreContext + arcanovaCampusContext;
 }
   
 window.onSend = () => {
@@ -4204,6 +4205,7 @@ window.onSend = () => {
 };
 window.sendAction = async (text, sendOptions = {}) => {
   if(busy) return;
+  if (window.ArcanovaCampus && typeof window.ArcanovaCampus.onPlayerTurn === 'function') window.ArcanovaCampus.onPlayerTurn();
   busy = true;
   window._busySince = Date.now();
   $('send-btn').disabled = true; $('user-input').disabled = true; const optionBox = $('options'); if (optionBox) optionBox.innerHTML = '';
