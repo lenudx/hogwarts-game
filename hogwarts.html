@@ -2881,7 +2881,7 @@ window.menuRegen = async () => {
       clearTimeout(timeoutId);
       if (!res.ok) throw new Error(`HTTP ${res.status} ${res.statusText}`);
       const json = await res.json();
-      raw = json?.choices?.[0]?.message?.content;
+      raw = extractArcanovaAssistantText(json);
       if (!raw) throw new Error('接口返回格式异常');
     }
 
@@ -4006,16 +4006,33 @@ const HP_GLOBAL_NARRATIVE_STYLE = `
 // 统一处理模型输出：思考过程和提示词残留绝不进入故事正文。
 function sanitizeNarration(value) {
   let text = String(value == null ? '' : value).replace(/\r\n?/g, '\n');
+  // DeepSeek V3.1 等混合思考模型可能把思考区或内部提示词混入最终 content。
   text = text.replace(/<(?:think|thinking|analysis|reasoning)\b[^>]*>[\s\S]*?<\/(?:think|thinking|analysis|reasoning)\s*>/gi, '');
   const openThinking = /<(?:think|thinking|analysis|reasoning)\b[^>]*>/i.exec(text);
   if (openThinking) {
     const tail = text.slice(openThinking.index + openThinking[0].length);
     const storyStart = tail.search(/【正文】|【角色台词】/);
-    text = storyStart >= 0 ? text.slice(0, openThinking.index) + tail.slice(storyStart) : text.slice(0, openThinking.index);
+    text = storyStart >= 0 ? tail.slice(storyStart) : text.slice(0, openThinking.index);
+  }
+  const leak = /(?:^|\n)\s*#\s*读取\s*<story>|决策者输入：|当前场景中角色状态：|记忆检查：|分析以下每个内容：/i.exec(text);
+  if (leak) {
+    const tail = text.slice(leak.index);
+    const storyStart = tail.search(/【正文】|【角色台词】/);
+    text = storyStart >= 0 ? tail.slice(storyStart) : '';
   }
   text = text.replace(/^\s*#{1,4}\s*(?:读取|分析|思考|推理)(?:<story>)?[^\n]*(?:\n|$)[\s\S]*?(?=【正文】|【角色台词】)/i, '');
   text = text.replace(/<\/?(?:think|thinking|analysis|reasoning)\b[^>]*>/gi, '');
+  text = text.replace(/(?:^|\n)\s*(?:提示词|系统指令|内部规则|幕后分析)\s*[:：][\s\S]*$/i, '');
   return text.trim();
+}
+function extractArcanovaAssistantText(response) {
+  const message = response && response.choices && response.choices[0] && response.choices[0].message;
+  if (!message) return '';
+  const content = message.content;
+  if (typeof content === 'string') return content;
+  if (Array.isArray(content)) return content.map(part => typeof part === 'string' ? part : (part && (part.text || part.content) || '')).filter(Boolean).join('\n');
+  if (typeof message.output_text === 'string') return message.output_text;
+  return '';
 }
 function buildArcanovaChatPayload(apiProfile, messages) {
   const payload = { model: apiProfile.model, messages, temperature: apiProfile.temperature };
@@ -4270,7 +4287,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
         throw new Error('HTTP ' + res.status + ' · ' + detail.slice(0, 200));
       }
       const json = await res.json();
-      raw = json?.choices?.[0]?.message?.content;
+      raw = extractArcanovaAssistantText(json);
       if (!raw) throw new Error('接口返回格式异常');
     }
 
