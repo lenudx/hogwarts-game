@@ -6421,6 +6421,138 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
   #story .msg.assistant .msg-content{gap:12px!important;padding:0!important}
 }
 
+
+/* Refined rounded story cards with balanced mobile proportions */
+#story{
+  width:100%!important;
+  max-width:920px!important;
+  margin:0 auto!important;
+  box-sizing:border-box!important;
+  padding:18px clamp(14px,3.2vw,30px)!important;
+}
+#story .msg-item{
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  margin:0 0 16px!important;
+}
+#story .msg-item>.msg.assistant,
+#story .msg.assistant{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  margin:0 0 16px!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+#story .msg.assistant .msg-content{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:13px!important;
+  width:100%!important;
+  max-width:100%!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#story .story-narration-block{
+  width:100%!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+  padding:15px 18px!important;
+  margin:0!important;
+  background:#fffefa!important;
+  border:1px solid #dfe4da!important;
+  border-radius:14px!important;
+  box-shadow:0 3px 12px rgba(57,70,58,.045)!important;
+}
+#story .story-narration{
+  margin:0!important;
+  font-family:"Noto Serif SC","Songti SC",serif!important;
+  font-size:15.5px!important;
+  line-height:1.95!important;
+  letter-spacing:.018em!important;
+  color:#39463a!important;
+  text-align:justify!important;
+  overflow-wrap:anywhere!important;
+}
+#story .story-dialogue{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  border:0!important;
+}
+#story .story-dialogue-portrait{
+  width:40px!important;
+  height:40px!important;
+  flex:0 0 40px!important;
+}
+#story .story-dialogue-body{
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+  padding:12px 16px!important;
+  background:#fffefa!important;
+  border:1px solid #dfe4da!important;
+  border-radius:14px!important;
+  box-shadow:0 3px 12px rgba(57,70,58,.045)!important;
+}
+#story .story-dialogue-name{
+  margin:0 0 6px!important;
+  font-size:12px!important;
+  line-height:1.5!important;
+}
+#story .story-dialogue-text{
+  font-family:"Noto Serif SC","Songti SC",serif!important;
+  font-size:15.5px!important;
+  line-height:1.9!important;
+  letter-spacing:.015em!important;
+  color:#39463a!important;
+  overflow-wrap:anywhere!important;
+}
+#story .msg-item.user{
+  align-items:flex-end!important;
+  width:100%!important;
+  max-width:100%!important;
+}
+#story .msg-item.user>.msg.user{
+  width:fit-content!important;
+  max-width:86%!important;
+  box-sizing:border-box!important;
+  padding:12px 16px!important;
+  background:#e9eee7!important;
+  border:1px solid #dce5d9!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+  line-height:1.9!important;
+}
+@media(max-width:700px){
+  #story{padding:12px 12px 18px!important}
+  #story .msg.assistant .msg-content{gap:12px!important}
+  #story .story-narration-block{padding:13px 15px!important;border-radius:13px!important}
+  #story .story-narration{font-size:15px!important;line-height:1.9!important}
+  #story .story-dialogue{gap:8px!important}
+  #story .story-dialogue-portrait{width:36px!important;height:36px!important;flex-basis:36px!important}
+  #story .story-dialogue-body{padding:11px 13px!important;border-radius:13px!important}
+  #story .story-dialogue-text{font-size:15px!important;line-height:1.85!important}
+  #story .msg-item.user>.msg.user{max-width:88%!important}
+}
 </style>
 </body>
 </html>
