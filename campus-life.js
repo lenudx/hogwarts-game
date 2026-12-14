@@ -22,32 +22,31 @@ function roster(){let s=gs(),a=[];Object.keys(s.characters||{}).forEach(n=>{if(n
 function schedule(){
  let a=acad(),c=clock(),d=new Date(c.date+'T00:00:00Z'),day=d.getUTCDay()||7;
  d.setUTCDate(d.getUTCDate()-day+1);
- let wk=iso(d),key=year()+'|'+(gs().term||'秋季学期')+'|'+wk+'|v2';
+ let wk=iso(d),key=year()+'|'+(gs().term||'秋季学期')+'|'+wk+'|light-v2';
  a.schedule.archive=a.schedule.archive||{};
  if(a.schedule.archive[key]){a.schedule.key=key;a.schedule.classes=a.schedule.archive[key];return a.schedule.classes}
- let r=rng(hash(key)),pool=(COURSES[year()]||COURSES[1]).filter(x=>x!=='天文学').slice().sort(()=>r()-.5);
- let people=roster(),h=HK[gs().house]||'',pair=PAIR[h]||'其他学院',out=[];
- // 每周只有8节日间课：2、2、1、2、1节，顺序每周变化；另有一节夜间天文学。
- let counts=[2,2,1,2,1].sort(()=>r()-.5),slots=[[540,645],[540,810],[645,810],[645,915],[810,915]];
- let astronomyDay=1+Math.floor(r()*5),subjectIndex=0;
+ let r=rng(hash(key)),pool=COURSES[year()].filter(x=>x!=='天文学').slice(),people=roster(),h=HK[gs().house]||'',pair=PAIR[h]||'其他学院',out=[];
+ const shuffle=list=>{let x=list.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
+ const slots=[{period:1,start:540},{period:2,start:660},{period:3,start:810},{period:4,start:930}];
+ let subjects=shuffle(pool),subjectIndex=0;
  for(let wd=1;wd<=5;wd++){
-   let base=new Date(d);base.setUTCDate(base.getUTCDate()+wd-1);
-   let dayKey=iso(base),dayClasses=[],count=counts[wd-1],chosen=[];
-   if(count===1){chosen=[[540,645,810,915][Math.floor(r()*4)]];}
-   else {chosen=slots[Math.floor(r()*slots.length)].slice();}
-   chosen.sort((x,y)=>x-y);
-   function add(start,sub,double){
-     let period=dayClasses.length+1;
-     dayClasses.push({id:key+'-'+wd+'-'+period,date:dayKey,period:period,start:start,end:start+(double?90:45),subject:sub,room:ROOMS[sub]||'指定教室',double:double,periodUnits:double?2:1,group:(gs().house||'本学院')+' + '+pair,classmates:people.slice().sort(()=>r()-.5).slice(0,4)});
-   }
-   chosen.forEach(start=>{
-     let sub=pool[subjectIndex++%Math.max(1,pool.length)]||'魔咒学';
-     let double=(sub==='魔药学'||sub==='变形术')&&r()<.18;
-     add(start,sub,double);
+   let base=new Date(d);base.setUTCDate(base.getUTCDate()+wd-1);let dayKey=iso(base);
+   // 每天随机1—2节常规课；一周保留自习、午休和完整空档。
+   let count=(wd===2||wd===4)?1:2;
+   let morning=slots[Math.floor(r()*2)],afternoon=slots[2+Math.floor(r()*2)];
+   let chosen=shuffle(count===1?(r()<.5?[morning]:[afternoon]):[morning,afternoon]);
+   chosen.forEach(slot=>{
+     let sub=subjects[subjectIndex++%subjects.length]||pool[Math.floor(r()*pool.length)];
+     let double=(sub==='魔药学'||sub==='变形术')&&r()<.16;
+     let start=slot.start,end=start+(double?90:50);
+     out.push({id:key+'-'+wd+'-'+slot.period,date:dayKey,period:slot.period,start,end,subject:sub,room:ROOMS[sub]||'指定教室',double,periodUnits:double?2:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
    });
-   if(wd===astronomyDay)add(1200,'天文学',false);
-   out.push(...dayClasses);
  }
+ // 天文学每周只安排一个随机夜晚，不再每晚强制上课。
+ let astronomyDay=1+Math.floor(r()*5),nightDate=new Date(d);nightDate.setUTCDate(nightDate.getUTCDate()+astronomyDay-1);
+ let nightStart=1200+Math.floor(r()*3)*30;
+ out.push({id:key+'-'+astronomyDay+'-5',date:iso(nightDate),period:5,start:nightStart,end:nightStart+60,subject:'天文学',room:ROOMS['天文学'],double:false,periodUnits:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
+ out.sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start);
  a.schedule.key=key;a.schedule.classes=out;a.schedule.archive[key]=out;save();return out
 }
 function ensureSemesterSchedule(){
@@ -62,7 +61,7 @@ function ensureSemesterSchedule(){
 function current(){let c=clock(),d=new Date(c.date+'T00:00:00Z'),w=d.getUTCDay();if(w===0||w===6)return null;return schedule().find(x=>x.date===c.date&&c.minutes>=x.start&&c.minutes<x.end)||null}
 function points(n){let k=HK[gs().house];if(!k)return;let s=gs();s.houseCup=s.houseCup||{};['gryffindor','slytherin','ravenclaw','hufflepuff'].forEach(x=>{if(typeof s.houseCup[x]!=='number')s.houseCup[x]=0});if(!s.houseCup.reputation)s.houseCup.reputation={good:0,evil:0};s.houseCup[k]=Math.max(0,(+s.houseCup[k]||0)+n)}
 function mark(cl,status){let a=acad();if(!cl||a.attendance[cl.id])return;a.attendance[cl.id]={subject:cl.subject,date:cl.date,status:status,periodUnits:cl.periodUnits};if(status==='absent')points(-10);if(status==='excused')points(-3);save()}
-function check(){let c=clock(),d=new Date(c.date+'T00:00:00Z');if([0,6].includes(d.getUTCDay()))return;schedule().filter(x=>x.date===c.date).forEach(cl=>{if(acad().attendance[cl.id])return;if(c.minutes>=cl.end)mark(cl,'absent')})}
+function check(){let c=clock(),d=new Date(c.date+'T00:00:00Z');if([0,6].includes(d.getUTCDay()))return;schedule().filter(x=>x.date===c.date).forEach(cl=>{if(acad().attendance[cl.id])return;if(c.minutes>=cl.end)mark(cl,'absent');else if(c.minutes>cl.start+5)mark(cl,'late')})}
 function weather(){let s=gs(),c=clock(),m=+c.date.slice(5,7),opts=m<=2||m===12?['寒雾','小雪','阴冷有风','细雨']:m<=5?['春雨','多云微风','晴朗','晨雾']:m<=8?['温暖晴朗','阵雨','潮湿多云','雷雨将至']:['秋雨','凉爽晴朗','晨雾','多云'];if(!s.weather||s.campusWeatherDate!==c.date){s.weather=opts[hash(c.date)%opts.length];s.campusWeatherDate=c.date}}
 function tick(){clock().minutes+=10;syncTime();weather();check();save();if(window.renderStatus)window.renderStatus()}
 function scores(sub){ensureSemesterSchedule();let a=acad(),archive=a.schedule.archive||{},prefix=year()+'|'+(gs().term||'秋季学期')+'|',weeks=Object.keys(archive).filter(k=>k.indexOf(prefix)===0),total=weeks.reduce((n,k)=>n+(archive[k]||[]).filter(x=>x.subject===sub).reduce((v,x)=>v+x.periodUnits,0),0),rec=Object.values(a.attendance).filter(x=>x.subject===sub),abs=rec.filter(x=>x.status==='absent').reduce((n,x)=>n+x.periodUnits,0),late=rec.filter(x=>x.status==='late').length,p=a.performance[sub]||{},base=Math.min(40,(p.homework||0)+(p.activities||0)),eff=abs+Math.floor(late/3),result=a.examResults[sub]||{},exam=result.score||0,penalty=total?eff*60/total:0,final=result.ticket?100:Math.max(0,Math.round((base+exam-penalty)*10)/10);return {total,abs,late,eff,base,exam,penalty,final}}
