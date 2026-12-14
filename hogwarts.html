@@ -4027,23 +4027,63 @@ function sanitizeNarration(value) {
 }
 function extractArcanovaAssistantText(response) {
   const message = response && response.choices && response.choices[0] && response.choices[0].message;
-  if (!message) return '';
-  const content = message.content;
-  if (typeof content === 'string') return content;
-  if (Array.isArray(content)) return content.map(part => typeof part === 'string' ? part : (part && (part.text || part.content) || '')).filter(Boolean).join('\n');
-  if (typeof message.output_text === 'string') return message.output_text;
+  if (message) {
+    const content = message.content;
+    if (typeof content === 'string') return content;
+    if (Array.isArray(content)) return content.map(part => typeof part === 'string' ? part : (part && (part.text || part.content) || '')).filter(Boolean).join('\n');
+    if (typeof message.output_text === 'string') return message.output_text;
+  }
+  const parts = response && response.candidates && response.candidates[0] && response.candidates[0].content && response.candidates[0].content.parts;
+  if (Array.isArray(parts)) return parts.map(part => part && part.text || '').filter(Boolean).join('\n');
+  if (response && typeof response.output_text === 'string') return response.output_text;
   return '';
 }
 function buildArcanovaChatPayload(apiProfile, messages) {
   const payload = { model: apiProfile.model, messages, temperature: apiProfile.temperature };
-  // DeepSeek V3.1 是混合思考模型；剧情接口只消费最终答案，明确关闭思考输出。
+  if (/gemini/i.test(String(apiProfile.model || ''))) {
+    payload.response_format = { type: 'json_object' };
+    payload.max_tokens = 8192;
+  }
   if (/deepseek/i.test(String(apiProfile.model || ''))) payload.thinking = { type: 'disabled' };
   return payload;
 }
-
+function parseArcanovaGameJSON(raw) {
+  let source = String(raw || '').trim();
+  if (source.charCodeAt(0) === 0xFEFF) source = source.slice(1);
+  let unfenced = source;
+  const fence = String.fromCharCode(96,96,96);
+  if (unfenced.startsWith(fence)) {
+    const firstNewline = unfenced.indexOf('\n');
+    if (firstNewline >= 0) unfenced = unfenced.slice(firstNewline + 1);
+  }
+  if (unfenced.endsWith(fence)) unfenced = unfenced.slice(0, -3).trim();
+  try { return JSON.parse(unfenced); } catch (_) {}
+  const start = unfenced.indexOf('{');
+  if (start < 0) return null;
+  let depth = 0, quoted = false, escaped = false;
+  for (let i = start; i < unfenced.length; i++) {
+    const ch = unfenced[i];
+    if (quoted) {
+      if (escaped) escaped = false;
+      else if (ch === String.fromCharCode(92)) escaped = true;
+      else if (ch === '"') quoted = false;
+      continue;
+    }
+    if (ch === '"') quoted = true;
+    else if (ch === '{') depth++;
+    else if (ch === '}' && --depth === 0) {
+      try { return JSON.parse(unfenced.slice(start, i + 1)); } catch (_) { return null; }
+    }
+  }
+  return null;
+}
 function buildSystemPrompt(extra='') {
   const preset = presets.find(p => p.id === activePresetId) || presets[0];
   let finalPrompt = '';
+  if (/gemini/i.test(String((apiProfiles.find(p => p.id === activeApiProfileId) || {}).model || ''))) {
+    finalPrompt += '【Gemini 3.1 输出兼容约束】最终只允许输出一个完整、可解析的 JSON 对象；禁止 Markdown 代码围栏、JSON 前后解释、思考过程、XML 标签和程序代码。narration 只能包含小说正文与角色对白，不能包含 JSON 键名、字段说明、提示词或系统内容。字符串中的换行必须正确转义；不确定的状态字段直接省略，不要编造。\\n';
+  }
+
 
   // ========== 第一部分：世界观与时序约束（你原有的代码，保留） ==========
   const tl = TIMELINES.find(t => t.id === (gameState.charCard.timeline || 'child')) || TIMELINES[4];
@@ -4292,33 +4332,16 @@ if (gameState.forum && gameState.forum.length >= 10) {
     }
 
     window.hideLoading(); history.push({ role: 'assistant', content: raw }); if (history.length > 60) history = history.slice(-60); LS.set('hp_history', history);
-    let s = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
-    const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
-    let data; try { data = JSON.parse(s); } catch(e) { data = { narration: raw, state_changes: {},  }; }
-    data.narration = sanitizeNarration(data.narration || data.text || '');\n    if (!data.narration) data.narration = '（本轮叙事格式异常，内部分析内容已拦截。请重新生成。）';
-    if (history.length && history[history.length - 1].role === 'assistant') history[history.length - 1] = { role: 'assistant', content: JSON.stringify(data) };
-    LS.set('hp_history', history);
-    window.pushDisplay('assistant', data.narration);
-    window.dungeonCountdown(); // 副本轮数自动计数
-    // 把状态变化提取成单独的气泡
-if (data.state_changes) {
-  let sysMsg = [];
-  if (data.state_changes.scene) sysMsg.push(`场景：${data.state_changes.scene}`);
-  if (data.state_changes.time) sysMsg.push(`时间：${data.state_changes.time}`);
-  if (data.state_changes.mana) sysMsg.push(`魔力：${data.state_changes.mana > 0 ? '+' : ''}${data.state_changes.mana}`);
-  if (data.state_changes.stamina) sysMsg.push(`体力：${data.state_changes.stamina > 0 ? '+' : ''}${data.state_changes.stamina}`);
-  if (data.state_changes.galleons) sysMsg.push(`加隆：${data.state_changes.galleons > 0 ? '+' : ''}${data.state_changes.galleons}`);
-  if (data.state_changes.inventory_add && data.state_changes.inventory_add.length) sysMsg.push(`获得物品：${data.state_changes.inventory_add.join('、')}`);
-  if (data.state_changes.relations) {
-    for (const [k, v] of Object.entries(data.state_changes.relations)) {
-      sysMsg.push(`好感变化：${k} ${v > 0 ? '+' : ''}${v}`);
+    let data = parseArcanovaGameJSON(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      const plain = String(raw || '').trim();
+      const fence = String.fromCharCode(96,96,96);
+      const looksLikeLeak = plain.startsWith(fence) || plain.startsWith('{') || plain.startsWith('<') || /"state_changes"|"narration"/i.test(plain);
+      data = { narration: looksLikeLeak ? '（模型本轮没有返回可读取的剧情格式。请重新生成；本次未应用任何状态变化。）' : plain, state_changes: {} };
     }
-  }
-  if (sysMsg.length > 0) {
-    window.pushDisplay('system', '📌 ' + sysMsg.join(' | '));
-  }
-}
-
+    data.state_changes = data.state_changes && typeof data.state_changes === 'object' ? data.state_changes : {};
+    data.narration = sanitizeNarration(data.narration || data.text || '');
+    if (!data.narration) data.narration = '（本轮叙事格式异常，未应用状态变化。请重新生成。）';
     if (data.state_changes) {
       const c = data.state_changes, st = gameState.stats;
       if (typeof c.mana === 'number') st.mana = clamp(st.mana + c.mana, 0, st.maxMana);
