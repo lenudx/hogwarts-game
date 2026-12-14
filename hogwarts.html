@@ -6043,8 +6043,22 @@ window.resetGame = () => {
 
 window.addEventListener('DOMContentLoaded', async () => {
   try {
-    if(window.ArcanovaArchive){const restored=await window.ArcanovaArchive.init(getArcanovaArchiveOwner(),displayHistory);displayHistory=restored.entries;arcanovaArchiveMode=restored.mode;if(restored.mode==='localstorage')console.warn('[Arcanova Archive] 当前使用兼容存储：',restored.error||'');}
+    // 先绘制主界面，再恢复长对话归档；避免 IndexedDB/归档初始化卡住时整块故事区空白。
     window.renderStatus(); window.renderStory();
+    if(window.ArcanovaArchive){
+      let restoreTimer;
+      try {
+        const restorePromise=window.ArcanovaArchive.init(getArcanovaArchiveOwner(),displayHistory);
+        const timeoutPromise=new Promise((_,reject)=>{restoreTimer=setTimeout(()=>reject(new Error('对话归档恢复超时')),5000)});
+        const restored=await Promise.race([restorePromise,timeoutPromise]);
+        displayHistory=Array.isArray(restored.entries)?restored.entries:displayHistory;
+        arcanovaArchiveMode=restored.mode;
+        if(restored.mode==='localstorage')console.warn('[Arcanova Archive] 当前使用兼容存储：',restored.error||'');
+        window.renderStory();
+      } catch(archiveError) {
+        console.warn('[Arcanova Archive] 恢复未完成，先使用本地对话缓存继续运行：',archiveError);
+      } finally { if(restoreTimer)clearTimeout(restoreTimer); }
+    }
     window.applyBeautifyTheme(beautifySettings.theme||'sage');
     document.documentElement.style.setProperty('--app-brightness', beautifySettings.brightness + '%');
     document.documentElement.style.setProperty('--app-contrast', beautifySettings.contrast + '%');
