@@ -22,30 +22,26 @@ function roster(){let s=gs(),a=[];Object.keys(s.characters||{}).forEach(n=>{if(n
 function schedule(){
  let a=acad(),c=clock(),d=new Date(c.date+'T00:00:00Z'),day=d.getUTCDay()||7;
  d.setUTCDate(d.getUTCDate()-day+1);
- let wk=iso(d),key=year()+'|'+(gs().term||'秋季学期')+'|'+wk+'|light-v2';
+ let wk=iso(d),key=year()+'|'+(gs().term||'秋季学期')+'|'+wk+'|light-v3';
  a.schedule.archive=a.schedule.archive||{};
  if(a.schedule.archive[key]){a.schedule.key=key;a.schedule.classes=a.schedule.archive[key];return a.schedule.classes}
  let r=rng(hash(key)),pool=COURSES[year()].filter(x=>x!=='天文学').slice(),people=roster(),h=HK[gs().house]||'',pair=PAIR[h]||'其他学院',out=[];
  const shuffle=list=>{let x=list.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x};
  const slots=[{period:1,start:540},{period:2,start:660},{period:3,start:810},{period:4,start:930}];
+ // 每周只安排四个日间课时：每天最多一节，随机留出一个完整无课日。
+ // 每节50分钟；上午、午休、下午之间保留空档，不安排连堂。
+ let classDays=shuffle([1,2,3,4,5]).slice(0,4).sort((x,y)=>x-y);
  let subjects=shuffle(pool),subjectIndex=0;
- for(let wd=1;wd<=5;wd++){
+ classDays.forEach(wd=>{
    let base=new Date(d);base.setUTCDate(base.getUTCDate()+wd-1);let dayKey=iso(base);
-   // 每天随机1—2节常规课；一周保留自习、午休和完整空档。
-   let count=(wd===2||wd===4)?1:2;
-   let morning=slots[Math.floor(r()*2)],afternoon=slots[2+Math.floor(r()*2)];
-   let chosen=shuffle(count===1?(r()<.5?[morning]:[afternoon]):[morning,afternoon]);
-   chosen.forEach(slot=>{
-     let sub=subjects[subjectIndex++%subjects.length]||pool[Math.floor(r()*pool.length)];
-     let double=(sub==='魔药学'||sub==='变形术')&&r()<.16;
-     let start=slot.start,end=start+(double?90:50);
-     out.push({id:key+'-'+wd+'-'+slot.period,date:dayKey,period:slot.period,start,end,subject:sub,room:ROOMS[sub]||'指定教室',double,periodUnits:double?2:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
-   });
- }
- // 天文学每周只安排一个随机夜晚，不再每晚强制上课。
+   let slot=slots[Math.floor(r()*slots.length)];
+   let sub=subjects[subjectIndex++%subjects.length]||pool[Math.floor(r()*pool.length)];
+   out.push({id:key+'-'+wd+'-'+slot.period,date:dayKey,period:slot.period,start:slot.start,end:slot.start+50,subject:sub,room:ROOMS[sub]||'指定教室',double:false,periodUnits:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
+ });
+ // 天文学每周仅一节夜课；其余夜晚与周末均为自由时间。
  let astronomyDay=1+Math.floor(r()*5),nightDate=new Date(d);nightDate.setUTCDate(nightDate.getUTCDate()+astronomyDay-1);
- let nightStart=1200+Math.floor(r()*3)*30;
- out.push({id:key+'-'+astronomyDay+'-5',date:iso(nightDate),period:5,start:nightStart,end:nightStart+60,subject:'天文学',room:ROOMS['天文学'],double:false,periodUnits:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
+ let nightStart=1200+Math.floor(r()*2)*30;
+ out.push({id:key+'-'+astronomyDay+'-5',date:iso(nightDate),start:nightStart,end:nightStart+50,subject:'天文学',room:ROOMS['天文学'],double:false,periodUnits:1,group:(gs().house||'本学院')+' + '+pair,classmates:shuffle(people).slice(0,4)});
  out.sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start);
  a.schedule.key=key;a.schedule.classes=out;a.schedule.archive[key]=out;save();return out
 }
@@ -79,7 +75,7 @@ function tableHTML(){
    let cards=list.length?list.map(cl=>'<article class="campus-class"><b>'+esc(cl.subject)+(cl.double?' · 双课时连堂':'')+'</b><small>'+fmt(cl.start)+'—'+fmt(cl.end)+' · '+esc(cl.room)+'</small><small>合班：'+esc(cl.group)+'</small><small>同学：'+esc((cl.classmates||[]).join('、')||'待剧情确认')+'</small></article>').join(''):'<div class="campus-day-empty">自由安排<br>没有课程</div>';
    return '<td class="'+(date===c.date?'today':'')+'"><div class="campus-day-list">'+cards+'</div></td>'
  }).join('');
- return '<div class="campus-table-wrap"><table class="campus-table"><thead><tr>'+heads+'</tr></thead><tbody><tr>'+cells+'</tr></tbody></table></div><p class="campus-muted">本周共8节日间课程，分布在周一至周五；每天安排1—2节，上午与下午之间留出午休，课间至少留有休息时间。天文学每周安排一次夜间课程。周末不排课，可自由探索、社交或补做作业。课表按年级、学期与周次随机生成，本周固定；魔药学、变形术有机会安排双课时连堂。</p>'
+ return '<div class="campus-table-wrap"><table class="campus-table"><thead><tr>'+heads+'</tr></thead><tbody><tr>'+cells+'</tr></tbody></table></div><p class="campus-muted">本周共4节日间课程，每个上课日最多一节，另有1节夜间天文学；每周随机安排一个完整无课日。课程为50分钟，上午与下午之间保留午休，其他时段可自习、用餐、社交或自由活动。周末不排课。课表按年级、学期与周次生成并固定，不安排连堂。</p>'
 }
 function attendanceHTML(){let list=Object.values(acad().attendance).slice(-40).reverse();return list.map(x=>'<div class=\"campus-row\"><b>'+esc(x.subject)+'</b><span>'+esc(x.date)+' · '+({attended:'出席',late:'迟到',absent:'旷课',excused:'请假'}[x.status]||x.status)+'</span></div>').join('')||'<p class=\"campus-muted\">尚无记录。超过上课时间5分钟记迟到，超过下课时间仍未出席则记旷课。</p>'}
 function gradeHTML(){return COURSES[year()].map(sub=>{let x=scores(sub),done=!!acad().examResults[sub];return '<div class=\"campus-row\"><div><b>'+esc(sub)+'</b><div class=\"campus-muted\">总课时 '+x.total+' · 旷课 '+x.abs+' · 迟到 '+x.late+'（折算 '+x.eff+'）</div><div class=\"campus-muted\">平时 '+x.base+'/40 · 卷面 '+x.exam+'/60 · 缺勤扣 '+x.penalty.toFixed(1)+'</div><button data-exam=\"'+esc(sub)+'\" style=\"margin-top:6px\">'+(done?'查看考试结果':'参加期末考试')+'</button>'+(done?'<div class=\"campus-muted\">'+esc(acad().examResults[sub].feedback||'已完成')+'</div>':'')+'</div><strong>'+x.final+'/100</strong></div>'}).join('')}
