@@ -1731,10 +1731,10 @@ html[data-hp-theme="starlight"] input::placeholder,html[data-hp-theme="starlight
   <nav class="mobile-tabbar" aria-label="主导航">
     <button class="active" onclick="window.scrollToStory()"><span>✧</span><small>故事</small></button>
     <button onclick="window.toggleSidebar()"><span>♙</span><small>角色</small></button>
-    <button onclick="window.openCampusLife()"><span>⌂</span><small>校园生活</small></button>
-    <button onclick="window.openCampusSchedule()"><span>▦</span><small>课程表</small></button>
+    <button onclick="window.ArcanovaMemory && window.ArcanovaMemory.open()"><span>▤</span><small>记忆池</small></button>
+    <button onclick="window.openCampusLife()"><span>⌂</span><small>校园</small></button>
     <button onclick="window.openPersonalTerminal()"><span>▣</span><small>终端</small></button>
-    <button onclick="window.openModal('modal-settings')"><span>⚙</span><small>更多</small></button>
+    <button onclick="window.openModal('modal-settings')"><span>⚙</span><small>设置</small></button>
   </nav>
 </div>
 <div class="msg-menu-overlay" id="msg-menu-overlay" onclick="if(event.target===this) window.hideMesMenu()">
