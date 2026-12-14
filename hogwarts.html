@@ -4206,7 +4206,6 @@ window.onSend = () => {
 };
 window.sendAction = async (text, sendOptions = {}) => {
   if(busy) return;
-  if (window.ArcanovaCampus && typeof window.ArcanovaCampus.onPlayerTurn === 'function') window.ArcanovaCampus.onPlayerTurn();
   busy = true;
   window._busySince = Date.now();
   $('send-btn').disabled = true; $('user-input').disabled = true; const optionBox = $('options'); if (optionBox) optionBox.innerHTML = '';
@@ -4362,6 +4361,7 @@ if (Array.isArray(data.forum_posts)) {
       }
       LS.set('hp_state', gameState); window.renderStatus();
     }
+    if (window.ArcanovaCampus && typeof window.ArcanovaCampus.onPlayerTurn === 'function') window.ArcanovaCampus.onPlayerTurn();
     if (window.ArcanovaMemory) window.ArcanovaMemory.recordTurn(text, data, gameState);
     // 如果触发了自动清空，自动请求生成新论坛
 if (window._autoRefreshForum) {
