@@ -2507,10 +2507,15 @@ function appendNarrativeParts(container,raw){
       else portrait.textContent=part.name.slice(0,1)||'·';
       const body=document.createElement('div');body.className='story-dialogue-body';
       const name=document.createElement('div');name.className='story-dialogue-name';name.textContent=part.name;
-      const speech=document.createElement('div');speech.className='story-dialogue-text';speech.textContent=part.text;
+      const speech=document.createElement('div');speech.className='story-dialogue-text';
+      const spoken=String(part.text||'').trim();
+      speech.textContent=/^[“「『]/.test(spoken)&&/[”」』]$/.test(spoken)?spoken:'“'+spoken.replace(/^["“「『]|["”」』]$/g,'')+'”';
       body.append(name,speech);row.append(portrait,body);fragment.appendChild(row);
     }else{
-      const p=document.createElement('p');p.className='story-narration';p.textContent=part.text;fragment.appendChild(p);
+      const block=document.createElement('section');block.className='story-narration-block';
+      const label=document.createElement('div');label.className='story-narration-label';label.textContent='正文';
+      const p=document.createElement('p');p.className='story-narration';p.textContent=part.text;
+      block.append(label,p);fragment.appendChild(block);
     }
   });
   container.appendChild(fragment);
@@ -4184,14 +4189,14 @@ narration 字段必须把叙事正文与人物台词清楚分开，不能把所�
 严格在 narration 字符串内部使用以下格式：
 【正文】
 这里写连续的环境、动作、神态、心理可观察描写与叙事段落。正文中不要夹入带姓名前缀的直接对白。
-【角色台词】哈利·波特：【话语】这里是哈利实际说出口的话。
+【角色台词】哈利·波特：【话语】“这里是哈利实际说出口的话。”
 【正文】
 接下来继续写动作、环境和叙事。
 【角色台词】赫敏·格兰杰：【话语】这里是赫敏说的话。
 【角色台词】赫敏·格兰杰：【话语】同一角色连续说话也可以分成多条，不要强行合并。
 【输出规则】
 1. 只把角色真正说出口的内容放入【角色台词】；动作、表情、心声、环境、叙述全部放入【正文】。
-2. 每条台词必须标注准确角色姓名，使用“【角色台词】姓名：【话语】台词内容”这一完整格式；不要省略标签，不要用“他/她”代替姓名。
+2. 每条台词必须标注准确角色姓名，使用“【角色台词】姓名：【话语】“台词内容””这一完整格式；所有人物实际说出口的话必须使用中文弯引号“”，不得把对白裸露在正文段落里，不要省略标签，不要用“他/她”代替姓名。
 3. 正文可分成多个自然段；每次人物开口前后按叙事节奏切换正文与台词。禁止把数个人的对白塞进同一个台词块。
 4. 台词原文、语气、标点和角色个性必须保留；不得为了排版改写对白含义。
 5. narration 之外的 JSON 字段协议完全不变，state_changes、options 等仍按原要求输出。整个回答仍只输出合法 JSON。
@@ -6356,16 +6361,18 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
 @media(max-width:700px){#story{padding:12px 10px 18px!important}.msg.assistant{padding:17px 15px!important}.msg{font-size:14px;line-height:1.95}}
 </style>
 <style id="arcanova-dialogue-layout">
-.msg.assistant .msg-content{display:block;width:100%}
-.story-narration{margin:0 0 1.05em;white-space:pre-wrap;line-height:2.05;letter-spacing:.012em}
+.msg.assistant .msg-content{display:flex;flex-direction:column;gap:15px;width:100%}
+.story-narration-block{display:block;width:100%;box-sizing:border-box;border:1px solid #d9dfd4;border-radius:0;background:#fffefa;padding:13px 15px 14px}
+.story-narration-label{font-family:Georgia,"Noto Serif SC",serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:#71836e;padding:0 0 8px;margin:0 0 8px;border-bottom:1px solid #e7e9e1}
+.story-narration{margin:0;white-space:pre-wrap;line-height:2.0;letter-spacing:.012em;color:#39463a;overflow-wrap:anywhere}
 .story-narration:last-child{margin-bottom:0}
-.story-dialogue{display:flex;align-items:flex-start;gap:11px;margin:15px 0 18px;padding:12px 14px;border:1px solid rgba(133,151,125,.22);border-left:3px solid #91a58a;border-radius:5px 13px 13px 5px;background:linear-gradient(110deg,rgba(237,242,233,.82),rgba(250,249,244,.9));}
-.story-dialogue-portrait{width:42px;height:42px;flex:0 0 42px;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #d7ddcf;background:#e8eee4;color:#647a62;font:600 17px Georgia,serif;box-shadow:0 2px 7px rgba(45,60,42,.1)}
+.story-dialogue{display:flex;align-items:center;gap:11px;margin:0;padding:0;background:transparent;border:0;border-radius:0}
+.story-dialogue-portrait{width:44px;height:44px;flex:0 0 44px;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #d7ddcf;background:#e8eee4;color:#647a62;font:600 17px Georgia,serif;box-shadow:none}
 .story-dialogue-portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.story-dialogue-body{min-width:0;flex:1}
-.story-dialogue-name{font-size:12px;font-weight:700;letter-spacing:.06em;color:#62765e;margin:1px 0 5px}
-.story-dialogue-text{font-size:1em;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit}
-@media(max-width:600px){.story-dialogue{gap:9px;margin:12px 0 15px;padding:10px 11px}.story-dialogue-portrait{width:36px;height:36px;flex-basis:36px}.story-dialogue-text{line-height:1.85}}
+.story-dialogue-body{min-width:0;flex:1;box-sizing:border-box;border:1px solid #d9dfd4;border-radius:0;background:#fffefa;padding:11px 14px}
+.story-dialogue-name{font-size:12px;font-weight:700;letter-spacing:.06em;color:#62765e;margin:0 0 6px}
+.story-dialogue-text{font-size:1em;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#39463a}
+@media(max-width:600px){.msg.assistant .msg-content{gap:12px}.story-narration-block{padding:11px 12px}.story-dialogue{gap:8px}.story-dialogue-portrait{width:38px;height:38px;flex-basis:38px}.story-dialogue-body{padding:10px 11px}.story-dialogue-text{line-height:1.85}}
 </style>
 </body>
 </html>
