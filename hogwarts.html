@@ -2075,7 +2075,7 @@ const DEFAULT_PRESETS = [{
     { id: uid(), name: '主持原则', enabled: true, content: '1. 用第二人称「你」叙述，沉浸式、有画面感。\n2. 每次只推进一小段剧情，绝不替玩家做决定。\n3. 玩家做出违背设定的行动时，让世界给出合理反馈（失败、扣分、被训斥）。\n4. NPC 台词与反应要符合原著性格。', role: 'system' },
     { id: uid(), name: '状态注入', enabled: true, content: '当前游戏状态：\n{{state}}\n\n相关设定（世界书）：\n{{worldbook}}', role: 'system' },
     { id: uid(), name: '文风禁令', enabled: true, content: '【强制文风约束】\n- 禁止使用比喻词：像、仿佛、宛如、犹如、如同。\n- 禁止使用对比句式：不是……而是……、那不是……更像是……。\n- 禁止使用八股意象：石子、涟漪、羽毛、手术刀、针、烙铁、泛白。\n- 禁止用抽象词汇堆砌情绪（如“不容置疑的”“一丝”“不易察觉的”）。\n- 情绪必须从具体动作、感官细节、物理变化中自然浮现，禁止直接命名情绪。\n- 对话必须生活化、口语化，禁止书面语腔调。\n- 每一轮结尾必须以角色的一句台词或一个未完成的动作收束，禁止升华、总结或封口。', role: 'system' },
-    { id: uid(), name: '输出格式', enabled: true, content: '你必须只输出一个合法的 JSON 对象，不要输出任何其他文字，不要用 markdown 代码块包裹。\n格式如下：\n{\n  "narration": "剧情叙述正文，第二人称，200~400字，可包含 NPC 对话",\n  "state_changes": { "mana": -5, "stamina": -3, "galleons": -7, "scene": "霍格沃茨特快列车 · 车厢内", "time": "1991年9月1日 · 中午", "inventory_add": ["巧克力蛙"], "inventory_remove": [], "relations": {"罗恩·韦斯莱": 5}, "flags": {"已认识罗恩": true}, "actors": ["罗恩·韦斯莱", "你"] },\n  "options": ["观察窗外的风景", "问罗恩关于魁地奇的事", "拿出课本预习"]\n}\n说明：\n- state_changes 所有字段均可选，没变化就省略；数值字段表示「增量」，正数为增加。\n- 可用的数值字段：mana、stamina、galleons、maxMana、maxStamina。\n- 可用的字符串字段：scene、time、house、name。\n- actors 为当前场景的在场人物列表（包含玩家自己，如 "你"）。\n', role: 'system' }
+    { id: uid(), name: '输出格式', enabled: true, content: '你必须只输出一个合法的 JSON 对象，不要输出任何其他文字，不要用 markdown 代码块包裹。\n格式如下：\n{\n  "narration": "剧情叙述正文，第二人称，200~400字，可包含 NPC 对话",\n  "state_changes": { "mana": -5, "stamina": -3, "galleons": -7, "scene": "霍格沃茨特快列车 · 车厢内", "inventory_add": ["巧克力蛙"], "inventory_remove": [], "relations": {"罗恩·韦斯莱": 5}, "flags": {"已认识罗恩": true}, "actors": ["罗恩·韦斯莱", "你"] },\n  "options": ["观察窗外的风景", "问罗恩关于魁地奇的事", "拿出课本预习"]\n}\n说明：\n- state_changes 所有字段均可选，没变化就省略；数值字段表示「增量」，正数为增加。\n- 可用的数值字段：mana、stamina、galleons、maxMana、maxStamina。\n- 可用的字符串字段：scene、time、house、name。\n- actors 为当前场景的在场人物列表（包含玩家自己，如 "你"）。\n', role: 'system' }
   ]
 }];
 
@@ -4096,6 +4096,8 @@ function buildSystemPrompt(extra='') {
 const currentYear = ccGetCurrentYear();
 const playerGrade = ccGetGrade();
 const playerGender = gameState.charCard.gender || '未定';
+const selectedTimeline = TIMELINES.find(t => t.id === gameState.charCard.timeline) || null;
+finalPrompt += `\n【唯一且不可更改的世界时间线】玩家选择的开场时代：${selectedTimeline ? selectedTimeline.name+'（'+selectedTimeline.range+'）' : '尚未选择'}。当前世界日期：${gameState.time || '尚未开始'}。当前年份：${currentYear || '尚未确定'}。角色出生年份：${gameState.charCard.birthYear || '未提供'}；入学年份：${gameState.charCard.enrollYear || '未提供'}；预计毕业年份：${gameState.charCard.gradYear || '未提供'}；当前年级：${gameState.charCard.identityType==='adult'?'成年巫师':playerGrade+'年级'}。所有剧情、NPC年龄年级、新闻、课程、事件与时间推进必须服从这些字段。不得将其他世代的默认年份（尤其1991年）套用到当前存档；只有玩家明确要求时间跳转时才能改变时代日期。\n`;
 
 let addressRules = '';
 if (gameState.actors && Array.isArray(gameState.actors)) {
@@ -5572,6 +5574,7 @@ function ccGetCurrentYear() {
   }
   if(birth)return birth+(c.identityType==='adult'?22:11);
   const tl=TIMELINES.find(x=>x.id===c.timeline)||TIMELINES.find(x=>x.id==='child');
+  if(!c.created)return 0;
   return tl&&tl.birthRange?Number(tl.birthRange[0])+11:0;
 }
 function ccGetBirthYear() {
@@ -5589,7 +5592,15 @@ function ccGetGrade() {
 }
 function ccNormalizeOpeningTimeline(){
   const c=gameState.charCard||{};
-  if(!c.created)return false;
+  if(!c.created){
+    if(!gameState.time||gameState.time==='1991年9月1日 · 上午'){
+      gameState.time='';
+      gameState.scene='待选择开场';
+      LS.set('hp_state',gameState);
+      return true;
+    }
+    return false;
+  }
   const tl=TIMELINES.find(x=>x.id===c.timeline);
   if(!tl)return false;
   const raw=String(gameState.time||'');
