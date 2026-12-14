@@ -2468,25 +2468,31 @@ window.renderStatus = () => {
 };
 
 function parseNarrativeDialogue(raw){
-  const source=sanitizeNarration(raw).replace(/\\r\\n?/g,'\\n');
-  const lines=source.split('\\n');
-  const parts=[];let current=null;
-  const known=new Set([...(Array.isArray(gameState.actors)?gameState.actors:[]),...Object.keys(gameState.characters||{}),gameState.charCard&&gameState.charCard.name].filter(Boolean).map(x=>String(x).trim()));
-  const flush=()=>{if(current&&current.text.trim())parts.push({type:current.type,name:current.name||'',text:current.text.trim()});current=null;};
-  lines.forEach(line=>{
-    const trimmed=line.trim();
-    if(!trimmed){if(current)current.text+='\\n';return;}
-    if(/^【正文】/.test(trimmed)){flush();const t=trimmed.replace(/^【正文】\\s*/,'');if(t)current={type:'narration',text:t};return;}
-    if(/^【角色台词】/.test(trimmed)){flush();const t=trimmed.replace(/^【角色台词】\\s*/,'');const m=t.match(/^(.{1,24}?)[：:]\\s*(?:【话语】)?\\s*(.*)$/);if(m){current={type:'dialogue',name:m[1].trim(),text:m[2]};}else if(t)current={type:'narration',text:t};return;}
-    const tagged=trimmed.match(/^([^：:【]{1,24})[：:]\\s*【话语】\\s*(.*)$/);
-    if(tagged){flush();current={type:'dialogue',name:tagged[1].trim(),text:tagged[2]};return;}
-    const knownLine=trimmed.match(/^([^：:【]{1,24})[：:]\\s*[「『“"](.+?)[」』”"]?$/);
-    if(knownLine&&known.has(knownLine[1].trim())){flush();current={type:'dialogue',name:knownLine[1].trim(),text:knownLine[2]};return;}
-    if(current)current.text+=(current.text.endsWith('\\n')?'':'\\n')+trimmed;
-    else current={type:'narration',text:trimmed};
+  const source = sanitizeNarration(raw).replace(/\r\n?/g, '\n');
+  const lines = source.split('\n');
+  const parts = [];
+  let current = null;
+  const known = new Set([...(Array.isArray(gameState.actors) ? gameState.actors : []), ...Object.keys(gameState.characters || {}), gameState.charCard && gameState.charCard.name].filter(Boolean).map(x => String(x).trim()));
+  const flush = () => { if (current && current.text.trim()) parts.push({type:current.type,name:current.name || '',text:current.text.trim()}); current = null; };
+  const addText = (type, text, name='') => { flush(); if (text && text.trim()) current = {type,name,text:text.trim()}; };
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    if (!trimmed) { if (current && !current.text.endsWith('\n')) current.text += '\n'; return; }
+    const heading = trimmed.match(/^【\s*(正文|旁白|叙述)\s*】\s*(.*)$/);
+    if (heading) { addText('narration', heading[2]); return; }
+    const taggedDialogue = trimmed.match(/^【\s*(?:角色台词|角色对白)\s*】\s*(.{1,32}?)[：:]\s*(?:【\s*话语\s*】\s*)?(.*)$/);
+    if (taggedDialogue) { addText('dialogue', taggedDialogue[2], taggedDialogue[1].trim()); return; }
+    const dialogueTag = trimmed.match(/^([^：:【]{1,32})[：:]\s*【\s*话语\s*】\s*(.*)$/);
+    if (dialogueTag) { addText('dialogue', dialogueTag[2], dialogueTag[1].trim()); return; }
+    const bareHeading = trimmed.match(/^【\s*(角色台词|角色对白)\s*】\s*$/);
+    if (bareHeading) { flush(); return; }
+    const knownDialogue = trimmed.match(/^([^：:【]{1,32})[：:]\s*[「『“\"](.+?)[」』”\"]?$/);
+    if (knownDialogue && known.has(knownDialogue[1].trim())) { addText('dialogue', knownDialogue[2], knownDialogue[1].trim()); return; }
+    if (current) current.text += (current.text.endsWith('\n') ? '' : '\n') + trimmed;
+    else current = {type:'narration',name:'',text:trimmed};
   });
   flush();
-  return parts.length?parts:[{type:'narration',text:source}];
+  return parts.length ? parts : [{type:'narration',name:'',text:source}];
 }
 function appendNarrativeParts(container,raw){
   const parts=parseNarrativeDialogue(raw);
