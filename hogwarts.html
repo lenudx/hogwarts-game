@@ -4030,11 +4030,11 @@ function extractArcanovaAssistantText(response) {
   if (message) {
     const content = message.content;
     if (typeof content === 'string') return content;
-    if (Array.isArray(content)) return content.map(part => typeof part === 'string' ? part : (part && (part.text || part.content) || '')).filter(Boolean).join('\\n');
+    if (Array.isArray(content)) return content.map(part => typeof part === 'string' ? part : (part && (part.text || part.content) || '')).filter(Boolean).join('\n');
     if (typeof message.output_text === 'string') return message.output_text;
   }
   const parts = response && response.candidates && response.candidates[0] && response.candidates[0].content && response.candidates[0].content.parts;
-  if (Array.isArray(parts)) return parts.map(part => part && part.text || '').filter(Boolean).join('\\n');
+  if (Array.isArray(parts)) return parts.map(part => part && part.text || '').filter(Boolean).join('\n');
   if (response && typeof response.output_text === 'string') return response.output_text;
   return '';
 }
@@ -4048,8 +4048,15 @@ function buildArcanovaChatPayload(apiProfile, messages) {
   return payload;
 }
 function parseArcanovaGameJSON(raw) {
-  const source = String(raw || '').replace(/^\\uFEFF/, '').trim();
-  const unfenced = source.replace(/^\\s*```(?:json)?\\s*/i, '').replace(/\\s*```\\s*$/i, '').trim();
+  let source = String(raw || '').trim();
+  if (source.charCodeAt(0) === 0xFEFF) source = source.slice(1);
+  let unfenced = source;
+  const fence = String.fromCharCode(96,96,96);
+  if (unfenced.startsWith(fence)) {
+    const firstNewline = unfenced.indexOf('\n');
+    if (firstNewline >= 0) unfenced = unfenced.slice(firstNewline + 1);
+  }
+  if (unfenced.endsWith(fence)) unfenced = unfenced.slice(0, -3).trim();
   try { return JSON.parse(unfenced); } catch (_) {}
   const start = unfenced.indexOf('{');
   if (start < 0) return null;
@@ -4058,7 +4065,7 @@ function parseArcanovaGameJSON(raw) {
     const ch = unfenced[i];
     if (quoted) {
       if (escaped) escaped = false;
-      else if (ch === '\\\\') escaped = true;
+      else if (ch === String.fromCharCode(92)) escaped = true;
       else if (ch === '"') quoted = false;
       continue;
     }
