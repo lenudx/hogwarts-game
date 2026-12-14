@@ -2467,14 +2467,57 @@ window.renderStatus = () => {
   if(terminalModal&&terminalModal.classList.contains('show'))window.renderPersonalTerminal();
 };
 
+function parseNarrativeDialogue(raw){
+  const source=String(raw||'').replace(/\\r\\n?/g,'\\n');
+  const lines=source.split('\\n');
+  const parts=[];let current=null;
+  const known=new Set([...(Array.isArray(gameState.actors)?gameState.actors:[]),...Object.keys(gameState.characters||{}),gameState.charCard&&gameState.charCard.name].filter(Boolean).map(x=>String(x).trim()));
+  const flush=()=>{if(current&&current.text.trim())parts.push({type:current.type,name:current.name||'',text:current.text.trim()});current=null;};
+  lines.forEach(line=>{
+    const trimmed=line.trim();
+    if(!trimmed){if(current)current.text+='\\n';return;}
+    if(/^【正文】/.test(trimmed)){flush();const t=trimmed.replace(/^【正文】\\s*/,'');if(t)current={type:'narration',text:t};return;}
+    if(/^【角色台词】/.test(trimmed)){flush();const t=trimmed.replace(/^【角色台词】\\s*/,'');const m=t.match(/^(.{1,24}?)[：:]\\s*(?:【话语】)?\\s*(.*)$/);if(m){current={type:'dialogue',name:m[1].trim(),text:m[2]};}else if(t)current={type:'narration',text:t};return;}
+    const tagged=trimmed.match(/^([^：:【]{1,24})[：:]\\s*【话语】\\s*(.*)$/);
+    if(tagged){flush();current={type:'dialogue',name:tagged[1].trim(),text:tagged[2]};return;}
+    const knownLine=trimmed.match(/^([^：:【]{1,24})[：:]\\s*[「『“"](.+?)[」』”"]?$/);
+    if(knownLine&&known.has(knownLine[1].trim())){flush();current={type:'dialogue',name:knownLine[1].trim(),text:knownLine[2]};return;}
+    if(current)current.text+=(current.text.endsWith('\\n')?'':'\\n')+trimmed;
+    else current={type:'narration',text:trimmed};
+  });
+  flush();
+  return parts.length?parts:[{type:'narration',text:source}];
+}
+function appendNarrativeParts(container,raw){
+  const parts=parseNarrativeDialogue(raw);
+  const fragment=document.createDocumentFragment();
+  parts.forEach(part=>{
+    if(part.type==='dialogue'){
+      const row=document.createElement('div');row.className='story-dialogue';
+      const portrait=document.createElement('div');portrait.className='story-dialogue-portrait';
+      const profile=(gameState.characters||{})[part.name]||{};
+      const src=profile.portrait||profile.photo||profile.avatar||profile.image||'';
+      if(src){const img=document.createElement('img');img.src=src;img.alt=part.name;img.loading='lazy';img.onerror=()=>{img.remove();portrait.textContent=part.name.slice(0,1)||'·';};portrait.appendChild(img);}
+      else portrait.textContent=part.name.slice(0,1)||'·';
+      const body=document.createElement('div');body.className='story-dialogue-body';
+      const name=document.createElement('div');name.className='story-dialogue-name';name.textContent=part.name;
+      const speech=document.createElement('div');speech.className='story-dialogue-text';speech.textContent=part.text;
+      body.append(name,speech);row.append(portrait,body);fragment.appendChild(row);
+    }else{
+      const p=document.createElement('p');p.className='story-narration';p.textContent=part.text;fragment.appendChild(p);
+    }
+  });
+  container.appendChild(fragment);
+}
 function makeMsgEl(role, text) {
   const item = document.createElement('div');
   item.className = 'msg-item ' + role;
   const bubble = document.createElement('div');
   bubble.className = 'msg ' + role;
-  const content = document.createElement('span');
+  const content = document.createElement('div');
   content.className = 'msg-content';
-  content.textContent = text;
+  if(role==='assistant') appendNarrativeParts(content,text);
+  else content.textContent = text;
   bubble.appendChild(content);
   if (role === 'assistant') {
     const header = document.createElement('div');
@@ -4063,6 +4106,24 @@ if (addressRules) {
 - npc_profiles 必须是 JSON 对象，字段值均为字符串；不要把它放在 narration 文本里。
 `; // 👈 必须要有这个反引号，它是闭合字符串的！
 
+  finalPrompt += `
+【小说正文与角色对白分轨输出｜强制格式】
+narration 字段必须把叙事正文与人物台词清楚分开，不能把所有内容混成一整段，也不要用 Markdown 引用块。
+严格在 narration 字符串内部使用以下格式：
+【正文】
+这里写连续的环境、动作、神态、心理可观察描写与叙事段落。正文中不要夹入带姓名前缀的直接对白。
+【角色台词】哈利·波特：【话语】这里是哈利实际说出口的话。
+【正文】
+接下来继续写动作、环境和叙事。
+【角色台词】赫敏·格兰杰：【话语】这里是赫敏说的话。
+【角色台词】赫敏·格兰杰：【话语】同一角色连续说话也可以分成多条，不要强行合并。
+【输出规则】
+1. 只把角色真正说出口的内容放入【角色台词】；动作、表情、心声、环境、叙述全部放入【正文】。
+2. 每条台词必须标注准确角色姓名，使用“【角色台词】姓名：【话语】台词内容”这一完整格式；不要省略标签，不要用“他/她”代替姓名。
+3. 正文可分成多个自然段；每次人物开口前后按叙事节奏切换正文与台词。禁止把数个人的对白塞进同一个台词块。
+4. 台词原文、语气、标点和角色个性必须保留；不得为了排版改写对白含义。
+5. narration 之外的 JSON 字段协议完全不变，state_changes、options 等仍按原要求输出。整个回答仍只输出合法 JSON。
+`;
   // 将已有 NPC 档案与好感度注入上下文，保证模型能延续记忆而不是每轮重新编造
   const npcNames = new Set([
     ...Object.keys(gameState.characters || {}),
@@ -6217,6 +6278,18 @@ import { createAuthClient } from 'https://esm.sh/@neon/neon-js@latest/auth';
 .msg.assistant{width:100%;max-width:100%}
 #story>.msg-item.user>.msg{width:fit-content;max-width:min(88%,900px)}
 @media(max-width:700px){#story{padding:12px 10px 18px!important}.msg.assistant{padding:17px 15px!important}.msg{font-size:14px;line-height:1.95}}
+</style>
+<style id="arcanova-dialogue-layout">
+.msg.assistant .msg-content{display:block;width:100%}
+.story-narration{margin:0 0 1.05em;white-space:pre-wrap;line-height:2.05;letter-spacing:.012em}
+.story-narration:last-child{margin-bottom:0}
+.story-dialogue{display:flex;align-items:flex-start;gap:11px;margin:15px 0 18px;padding:12px 14px;border:1px solid rgba(133,151,125,.22);border-left:3px solid #91a58a;border-radius:5px 13px 13px 5px;background:linear-gradient(110deg,rgba(237,242,233,.82),rgba(250,249,244,.9));}
+.story-dialogue-portrait{width:42px;height:42px;flex:0 0 42px;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #d7ddcf;background:#e8eee4;color:#647a62;font:600 17px Georgia,serif;box-shadow:0 2px 7px rgba(45,60,42,.1)}
+.story-dialogue-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.story-dialogue-body{min-width:0;flex:1}
+.story-dialogue-name{font-size:12px;font-weight:700;letter-spacing:.06em;color:#62765e;margin:1px 0 5px}
+.story-dialogue-text{font-size:1em;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:inherit}
+@media(max-width:600px){.story-dialogue{gap:9px;margin:12px 0 15px;padding:10px 11px}.story-dialogue-portrait{width:36px;height:36px;flex-basis:36px}.story-dialogue-text{line-height:1.85}}
 </style>
 </body>
 </html>
