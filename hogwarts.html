@@ -2907,7 +2907,7 @@ window.menuRegen = async () => {
       }
     }
 
-    const newText = sanitizeNarration(data.narration || data.text || '（无叙述）');
+    const newText = sanitizeNarration(data.narration || data.text || '') || '（本轮叙事格式异常，内部分析内容已拦截。请重新生成。）';
     m.versions.push(newText);
     m.activeVersion = m.versions.length - 1;
 
@@ -4295,7 +4295,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
     let s = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
     const a = s.indexOf('{'), b = s.lastIndexOf('}'); if (a >= 0 && b > a) s = s.slice(a, b + 1);
     let data; try { data = JSON.parse(s); } catch(e) { data = { narration: raw, state_changes: {},  }; }
-    data.narration = sanitizeNarration(data.narration || data.text || '（无叙述）');
+    data.narration = sanitizeNarration(data.narration || data.text || '');\n    if (!data.narration) data.narration = '（本轮叙事格式异常，内部分析内容已拦截。请重新生成。）';
     if (history.length && history[history.length - 1].role === 'assistant') history[history.length - 1] = { role: 'assistant', content: JSON.stringify(data) };
     LS.set('hp_history', history);
     window.pushDisplay('assistant', data.narration);
