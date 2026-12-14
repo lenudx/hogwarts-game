@@ -2610,7 +2610,7 @@ function ensureVersions(m) {
 // API 状态、错误和普通功能提示均不插入剧情对话流。
 function shouldShowSystemNotice(text) {
   const value = String(text || '');
-  return /世界(?:书)?(?:已)?(?:载入|加载|导入成功)|(?:游戏开始|开始游戏)/.test(value);
+  return /世界(?:书)?(?:已)?(?:载入|加载|导入成功)|(?:游戏开始|开始游戏)|霍格沃茨七年生活正式落幕/.test(value);
 }
 
 window.pushDisplay = (role, text) => {
