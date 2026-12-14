@@ -2946,7 +2946,7 @@ window.menuRegen = async () => {
         st.galleons = Math.max(0, st.galleons + safeGalleons);
       }
       if (c.scene) gameState.scene = c.scene;
-      if (c.time) gameState.time = c.time;
+      if (c.time && ccCanApplyWorldTime(c.time)) gameState.time = c.time;
       if (c.weather) gameState.weather = c.weather;
       if (c.year !== undefined && c.year !== null && c.year !== '') gameState.year = c.year;
       if (c.term) gameState.term = c.term;
@@ -4346,7 +4346,7 @@ if (gameState.forum && gameState.forum.length >= 10) {
         const safeGalleons = Math.max(-500, Math.min(100, c.galleons));
         st.galleons = Math.max(0, st.galleons + safeGalleons);
       }
-      if (c.scene) gameState.scene = c.scene; if (c.time) gameState.time = c.time;
+      if (c.scene) gameState.scene = c.scene; if (c.time && ccCanApplyWorldTime(c.time)) gameState.time = c.time;
       if (c.house) gameState.house = c.house;
       if (Array.isArray(c.inventory_add)) c.inventory_add.forEach(i => { if(!gameState.inventory.includes(i)) gameState.inventory.push(i); });
       // 消耗/赠送物品必须同步扣除背包；未持有的物品不会造成负库存。
@@ -5562,6 +5562,15 @@ window.ccCreateBack = () => {
   renderCreateStep();
 };
 window.ccChangeTimeline = () => { ccCreateStep='timeline'; renderCreateStep(); };
+function ccCanApplyWorldTime(candidate){
+  const yearMatch=String(candidate||'').match(/(?:^|[^0-9])(\d{4})\s*年?/);
+  if(!yearMatch)return true;
+  const incomingYear=Number(yearMatch[1]);
+  const selected=String((gameState.charCard||{}).timeline||'');
+  // 1991 是子世代默认年份；其他时间线不能被模型无故跳回子世代。
+  if(incomingYear===1991&&selected&&selected!=='child')return false;
+  return true;
+}
 function ccGetCurrentYear() {
   const raw=String(gameState.time||'');
   const m=raw.match(/(?:^|[^0-9])(\d{4})\s*年?/);
